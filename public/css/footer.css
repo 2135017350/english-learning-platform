@@ -1,0 +1,218 @@
+/* 页脚样式 */
+.site-footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 50px 0 0 0;
+    font-family: 'Arial', sans-serif;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* 页脚各部分 */
+.footer-section {
+    flex: 1 1 250px;
+    margin-bottom: 30px;
+    padding: 0 15px;
+}
+
+.footer-section h3 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 2px;
+    background-color: #3498db;
+}
+
+/* 关于我们部分 */
+.footer-section.about p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-right: 10px;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 50%;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: #3498db;
+    transform: translateY(-3px);
+}
+
+/* 快速链接部分 */
+.footer-section.links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section.links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section.links ul li a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 3px 0;
+}
+
+.footer-section.links ul li a:hover {
+    color: #3498db;
+    padding-left: 5px;
+}
+
+/* 联系我们部分 */
+.footer-section.contact p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.footer-section.contact p i {
+    margin-right: 10px;
+    color: #3498db;
+}
+
+/* 订阅部分 */
+.footer-section.subscribe p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.footer-section.subscribe form {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.footer-section.subscribe input {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.footer-section.subscribe button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.footer-section.subscribe button:hover {
+    background-color: #2980b9;
+}
+
+#subscribe-message {
+    margin-top: 10px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+#subscribe-message.success {
+    color: #2ecc71;
+}
+
+#subscribe-message.error {
+    color: #e74c3c;
+}
+
+/* 页脚底部 */
+.footer-bottom {
+    background-color: #1a252f;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+.footer-bottom .footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    margin: 5px 0;
+}
+
+.footer-links a {
+    color: #bdc3c7;
+    margin-left: 15px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #3498db;
+}
+
+.scroll-top {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.scroll-top i {
+    margin-right: 5px;
+}
+
+.scroll-top:hover {
+    color: #3498db;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .footer-section {
+        flex: 1 1 100%;
+    }
+    
+    .footer-bottom .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-links {
+        margin: 10px 0;
+    }
+    
+    .footer-links a {
+        margin: 0 7px;
+    }
+    
+    .scroll-top {
+        margin-top: 10px;
+        justify-content: center;
+    }
+} 

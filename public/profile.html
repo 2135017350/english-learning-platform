@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 英语学习平台</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="js/routes/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/forum.css">
+    <style>
+        .profile-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-image: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+        }
+        
+        .stats-card {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .stats-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stats-label {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
+        }
+        
+        .nav-pills .nav-link {
+            color: #333;
+            padding: 10px 15px;
+        }
+        
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: rgba(78, 115, 223, 0.1);
+        }
+        
+        .content-tab {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .achievement-badge {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        
+        .achievement-badge:hover {
+            transform: translateY(-5px);
+        }
+        
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .badge-locked {
+            opacity: 0.5;
+        }
+        
+        .badge-locked .badge-icon {
+            color: var(--secondary-color);
+        }
+        
+        .learning-progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="/index.html">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login.html">登录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register.html">注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="container py-5">
+        <!-- 用户未登录提示 -->
+        <div id="notLoggedIn" class="alert alert-warning text-center d-none">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            您尚未登录，请先<a href="/login.html" class="alert-link">登录</a>后查看个人中心
+        </div>
+        
+        <!-- 个人中心内容 -->
+        <div id="profileContent" class="d-none">
+            <!-- 个人信息头部 -->
+            <div class="profile-header d-flex flex-column flex-md-row align-items-center">
+                <div class="profile-avatar mb-3 mb-md-0" id="profileAvatar"></div>
+                <div>
+                    <h2 class="mb-2" id="profileUsername">用户名</h2>
+                    <p class="text-muted mb-1" id="profileEmail">邮箱：loading@example.com</p>
+                    <p class="text-muted mb-3" id="profileJoined">加入时间：正在加载...</p>
+                    <a href="/settings.html" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-pencil me-1"></i>编辑个人资料
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 学习统计信息 -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <div class="card stats-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-book stats-icon"></i>
+                            <div class="stats-number" id="learnedWords">0</div>
+                            <div class="stats-label">已学单词</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <div class="card stats-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-mic stats-icon"></i>
+                            <div class="stats-number" id="speakingExercises">0</div>
+                            <div class="stats-label">口语练习次数</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <div class="card stats-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-chat-left-text stats-icon"></i>
+                            <div class="stats-number" id="forumTopics">0</div>
+                            <div class="stats-label">论坛发帖数</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-trophy stats-icon"></i>
+                            <div class="stats-number" id="achievements">0</div>
+                            <div class="stats-label">获得成就</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 学习进度 -->
+            <div class="card mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-graph-up me-2"></i>学习进度
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>单词掌握</span>
+                            <span id="wordProgressPercent">0%</span>
+                        </div>
+                        <div class="progress learning-progress">
+                            <div id="wordProgressBar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>口语水平</span>
+                            <span id="speakingProgressPercent">0%</span>
+                        </div>
+                        <div class="progress learning-progress">
+                            <div id="speakingProgressBar" class="progress-bar bg-info" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>整体完成度</span>
+                            <span id="overallProgressPercent">0%</span>
+                        </div>
+                        <div class="progress learning-progress">
+                            <div id="overallProgressBar" class="progress-bar bg-primary" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 内容标签页 -->
+            <ul class="nav nav-pills mb-3" id="profileTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="activity-tab" data-bs-toggle="pill" data-bs-target="#activity" type="button" role="tab" aria-controls="activity" aria-selected="true">
+                        <i class="bi bi-activity me-1"></i>近期活动
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="posts-tab" data-bs-toggle="pill" data-bs-target="#posts" type="button" role="tab" aria-controls="posts" aria-selected="false">
+                        <i class="bi bi-file-text me-1"></i>我的帖子
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="achievements-tab" data-bs-toggle="pill" data-bs-target="#achievements-content" type="button" role="tab" aria-controls="achievements-content" aria-selected="false">
+                        <i class="bi bi-award me-1"></i>学习成就
+                    </button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="profileTabsContent">
+                <!-- 近期活动标签页 -->
+                <div class="tab-pane fade show active content-tab" id="activity" role="tabpanel" aria-labelledby="activity-tab">
+                    <h5 class="mb-4">最近活动</h5>
+                    <div id="activityList">
+                        <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                            <div class="me-3">
+                                <span class="badge bg-primary p-2">
+                                    <i class="bi bi-person-check"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div>登录了英语学习平台</div>
+                                <small class="text-muted">今天 08:30</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                            <div class="me-3">
+                                <span class="badge bg-success p-2">
+                                    <i class="bi bi-book"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div>学习了10个新单词</div>
+                                <small class="text-muted">昨天 15:20</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                            <div class="me-3">
+                                <span class="badge bg-info p-2">
+                                    <i class="bi bi-mic"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div>完成了一次口语练习</div>
+                                <small class="text-muted">昨天 14:45</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <span class="badge bg-warning p-2">
+                                    <i class="bi bi-trophy"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div>获得了"学习初探"成就</div>
+                                <small class="text-muted">2023-11-20 09:15</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 我的帖子标签页 -->
+                <div class="tab-pane fade content-tab" id="posts" role="tabpanel" aria-labelledby="posts-tab">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="mb-0">我的帖子</h5>
+                        <a href="/forum.html" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-plus-circle me-1"></i>发布新帖子
+                        </a>
+                    </div>
+                    <div id="userPostsList">
+                        <!-- 这里会通过JavaScript填充用户的帖子 -->
+                        <div class="text-center py-5 text-muted" id="noPostsMessage">
+                            <i class="bi bi-file-earmark-text fs-1"></i>
+                            <p class="mt-3">您还没有发布过帖子</p>
+                            <a href="/forum.html" class="btn btn-primary mt-2">
+                                去论坛发布第一篇帖子
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 学习成就标签页 -->
+                <div class="tab-pane fade content-tab" id="achievements-content" role="tabpanel" aria-labelledby="achievements-tab">
+                    <h5 class="mb-4">我的成就</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="achievement-badge">
+                                <div class="badge-icon">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <h6>学习初探</h6>
+                                <p class="text-muted small mb-0">首次登录学习平台</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="achievement-badge">
+                                <div class="badge-icon">
+                                    <i class="bi bi-book-half"></i>
+                                </div>
+                                <h6>单词收藏家</h6>
+                                <p class="text-muted small mb-0">学习了100个单词</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="achievement-badge badge-locked">
+                                <div class="badge-icon">
+                                    <i class="bi bi-mic"></i>
+                                </div>
+                                <h6>演讲达人</h6>
+                                <p class="text-muted small mb-0">完成20次口语练习</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="achievement-badge badge-locked">
+                                <div class="badge-icon">
+                                    <i class="bi bi-chat-quote"></i>
+                                </div>
+                                <h6>社区活跃者</h6>
+                                <p class="text-muted small mb-0">在论坛发布10篇帖子</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="achievement-badge badge-locked">
+                                <div class="badge-icon">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <h6>坚持不懈</h6>
+                                <p class="text-muted small mb-0">连续学习7天</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="achievement-badge badge-locked">
+                                <div class="badge-icon">
+                                    <i class="bi bi-emoji-smile"></i>
+                                </div>
+                                <h6>英语达人</h6>
+                                <p class="text-muted small mb-0">掌握500个单词</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>英语学习平台</h5>
+                    <p class="text-muted">帮助中国学习者高效掌握英语，成就语言梦想</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>快速链接</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-decoration-none">首页</a></li>
+                        <li><a href="/forum.html" class="text-decoration-none">论坛</a></li>
+                        <li><a href="/resources.html" class="text-decoration-none">学习资源</a></li>
+                        <li><a href="/practice.html" class="text-decoration-none">口语练习</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>联系我们</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-envelope me-2"></i>contact@englishlearning.com</li>
+                        <li><i class="bi bi-telephone me-2"></i>400-123-4567</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>北京市海淀区中关村</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">© 2023 英语学习平台 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查用户登录状态
+            const userInfo = JSON.parse(localStorage.getItem('user')) || null;
+            const notLoggedInElement = document.getElementById('notLoggedIn');
+            const profileContentElement = document.getElementById('profileContent');
+            const navUsername = document.getElementById('navUsername');
+            const navUserAvatar = document.getElementById('navUserAvatar');
+            
+            // 如果未登录，显示未登录提示
+            if (!userInfo) {
+                notLoggedInElement.classList.remove('d-none');
+                return;
+            }
+            
+            // 已登录，显示个人中心内容
+            profileContentElement.classList.remove('d-none');
+            
+            // 设置头像和用户名
+            navUsername.textContent = userInfo.username;
+            if (userInfo.username && userInfo.username.length > 0) {
+                navUserAvatar.textContent = userInfo.username.charAt(0);
+            }
+            
+            // 设置个人资料信息
+            const profileUsername = document.getElementById('profileUsername');
+            const profileEmail = document.getElementById('profileEmail');
+            const profileJoined = document.getElementById('profileJoined');
+            const profileAvatar = document.getElementById('profileAvatar');
+            
+            profileUsername.textContent = userInfo.username;
+            profileEmail.textContent = `邮箱：${userInfo.email || '未设置'}`;
+            
+            // 格式化注册时间
+            if (userInfo.created_at) {
+                const createdDate = new Date(userInfo.created_at);
+                profileJoined.textContent = `加入时间：${createdDate.toLocaleDateString('zh-CN')}`;
+            } else {
+                profileJoined.textContent = '加入时间：未知';
+            }
+            
+            // 设置头像
+            if (userInfo.username && userInfo.username.length > 0) {
+                profileAvatar.textContent = userInfo.username.charAt(0);
+            }
+            
+            // 加载用户统计数据
+            loadUserStats();
+            
+            // 加载用户帖子
+            loadUserPosts();
+            
+            // 退出登录
+            const logoutBtn = document.getElementById('logoutBtn');
+            logoutBtn.addEventListener('click', logout);
+            
+            // 模拟数据 - 实际项目中应从后端API获取
+            function loadUserStats() {
+                // 在真实项目中，这里应该是一个API请求
+                setTimeout(() => {
+                    // 模拟一些统计数据
+                    document.getElementById('learnedWords').textContent = '125';
+                    document.getElementById('speakingExercises').textContent = '8';
+                    document.getElementById('forumTopics').textContent = '3';
+                    document.getElementById('achievements').textContent = '2';
+                    
+                    // 设置进度条
+                    setProgress('wordProgressBar', 'wordProgressPercent', 25); // 25%
+                    setProgress('speakingProgressBar', 'speakingProgressPercent', 16); // 16%
+                    setProgress('overallProgressBar', 'overallProgressPercent', 20); // 20%
+                }, 500);
+            }
+            
+            // 设置进度条
+            function setProgress(barId, percentId, value) {
+                const progressBar = document.getElementById(barId);
+                const progressPercent = document.getElementById(percentId);
+                
+                progressBar.style.width = `${value}%`;
+                progressPercent.textContent = `${value}%`;
+            }
+            
+            // 加载用户帖子
+            async function loadUserPosts() {
+                const userPostsList = document.getElementById('userPostsList');
+                const noPostsMessage = document.getElementById('noPostsMessage');
+                
+                try {
+                    // 从API获取用户帖子
+                    const response = await fetch(`/api/forum/topics/user/${userInfo.id || userInfo.userId}`);
+                    
+                    if (!response.ok) {
+                        throw new Error('获取帖子失败');
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (data.topics && data.topics.length > 0) {
+                        // 清空无帖子提示
+                        noPostsMessage.classList.add('d-none');
+                        
+                        // 清空用户帖子列表内容
+                        userPostsList.innerHTML = '';
+                        
+                        // 添加帖子内容
+                        data.topics.forEach(topic => {
+                            const topicDate = new Date(topic.created_at);
+                            const formattedDate = topicDate.toLocaleDateString('zh-CN');
+                            
+                            const topicElement = document.createElement('div');
+                            topicElement.className = 'card mb-3';
+                            topicElement.innerHTML = `
+                                <div class="card-body">
+                                    <h5 class="card-title">${escapeHtml(topic.title)}</h5>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="badge badge-category me-2">${escapeHtml(topic.category)}</span>
+                                        <span class="badge badge-level">${escapeHtml(topic.level)}</span>
+                                    </div>
+                                    <p class="card-text text-muted">
+                                        <small>
+                                            <i class="bi bi-calendar me-1"></i>${formattedDate}
+                                            <i class="bi bi-chat-dots ms-3 me-1"></i>${topic.replies || 0} 回复
+                                            <i class="bi bi-eye ms-3 me-1"></i>${topic.views || 0} 浏览
+                                        </small>
+                                    </p>
+                                    <a href="/topic-detail.html?id=${topic.id}" class="btn btn-sm btn-outline-primary">
+                                        查看详情
+                                    </a>
+                                </div>
+                            `;
+                            
+                            userPostsList.appendChild(topicElement);
+                        });
+                    } else {
+                        // 显示无帖子提示
+                        noPostsMessage.classList.remove('d-none');
+                    }
+                } catch (error) {
+                    console.error('加载用户帖子失败:', error);
+                    userPostsList.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i>加载帖子失败: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+            
+            // 退出登录
+            async function logout() {
+                try {
+                    const response = await fetch('/api/auth/logout', {
+                        method: 'POST',
+                        credentials: 'include'
+                    });
+                    
+                    // 清除本地存储的用户信息
+                    localStorage.removeItem('user');
+                    localStorage.removeItem('token');
+                    
+                    // 重定向到登录页
+                    window.location.href = '/login.html';
+                } catch (error) {
+                    console.error('退出错误:', error);
+                    
+                    // 强制清除本地存储并重定向
+                    localStorage.removeItem('user');
+                    localStorage.removeItem('token');
+                    window.location.href = '/login.html';
+                }
+            }
+            
+            // HTML转义函数
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        });
+    </script>
+</body>
+</html> 

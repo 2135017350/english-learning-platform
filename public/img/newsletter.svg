@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background shape -->
+    <rect x="50" y="50" width="300" height="200" rx="15" fill="#E0E7FF" opacity="0.5"/>
+
+    <!-- Envelope base -->
+    <rect x="100" y="100" width="200" height="140" rx="10" fill="white" stroke="#4F46E5" stroke-width="3"/>
+
+    <!-- Envelope flap (open) -->
+    <path d="M100 110L200 170L300 110" stroke="#4F46E5" stroke-width="3" fill="none"/>
+
+    <!-- Decorative elements -->
+    <rect x="120" y="140" width="160" height="10" rx="5" fill="#F97316" opacity="0.7"/>
+    <rect x="120" y="160" width="140" height="10" rx="5" fill="#F97316" opacity="0.7"/>
+    <rect x="120" y="180" width="120" height="10" rx="5" fill="#F97316" opacity="0.7"/>
+    <rect x="120" y="200" width="100" height="10" rx="5" fill="#F97316" opacity="0.7"/>
+
+    <!-- Floating elements -->
+    <circle cx="320" cy="70" r="15" fill="#F97316" opacity="0.7"/>
+    <circle cx="80" cy="230" r="12" fill="#4F46E5" opacity="0.7"/>
+    <circle cx="340" cy="210" r="10" fill="#10B981" opacity="0.7"/>
+    <circle cx="70" cy="80" r="8" fill="#F59E0B" opacity="0.7"/>
+
+    <!-- Notification bell -->
+    <path d="M320 150C320 138.954 311.046 130 300 130C288.954 130 280 138.954 280 150V160L275 170H325L320 160V150Z" fill="#4F46E5"/>
+    <circle cx="300" cy="180" r="5" fill="#4F46E5"/>
+</svg>

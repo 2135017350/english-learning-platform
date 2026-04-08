@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语技能提升 - 英语学习平台</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/skills.css">
+    <!-- 在head部分添加以下样式 -->
+    
+</head>
+<body>
+    <!-- 在body标签开始后添加页面背景装饰 -->
+    <div class="page-decoration"></div>
+
+    <!-- 添加装饰性字母 -->
+    <div class="decorative-letter letter-l">L</div>
+    <div class="decorative-letter letter-r">R</div>
+    <div class="decorative-letter letter-w">W</div>
+
+    <!-- 添加装饰性点阵 -->
+    <div class="decorative-dots dots-1"></div>
+    <div class="decorative-dots dots-2"></div>
+    <div class="decorative-dots dots-3"></div>
+    <!-- 修改核心技能标题为居中样式 -->
+    <div class="section-title-centered" id="skills">
+        <h2>核心技能</h2>
+        <p>提升您的英语能力，掌握这些关键技能</p>
+    </div>
+
+
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="#">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login.html">
+                            <span class="hover-effect"></span>
+                            登录
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register.html">
+                            <span class="hover-effect"></span>
+                            注册
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+    
+    <!-- 添加导航栏交互效果的脚本 -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.dazzling-navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-shrink');
+            } else {
+                navbar.classList.remove('navbar-shrink');
+            }
+        });
+        
+        // 为当前页面导航项添加active类
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname;
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage || 
+                    (currentPage === '/' && link.getAttribute('href') === '/index.html')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 添加链接hover特效
+            const links = document.querySelectorAll('.dazzling-navbar .nav-link');
+            links.forEach(link => {
+                link.addEventListener('mouseenter', function(e) {
+                    const hoverEffect = this.querySelector('.hover-effect');
+                    if (hoverEffect) {
+                        const rect = this.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        hoverEffect.style.left = `${x}px`;
+                        hoverEffect.style.top = `${y}px`;
+                    }
+                });
+            });
+            
+            // 初始化光标跟踪效果
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            
+            if (cursorDot && cursorOutline && window.innerWidth > 991) {
+                document.addEventListener('mousemove', function(e) {
+                    if (!cursorDot.style.opacity) {
+                        cursorDot.style.opacity = '1';
+                        cursorOutline.style.opacity = '1';
+                    }
+                    
+                    // 使用requestAnimationFrame来优化性能
+                    window.requestAnimationFrame(function() {
+                        cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                        cursorOutline.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                    });
+                });
+                
+                // 鼠标进入链接时的效果
+                document.querySelectorAll('a, button').forEach(item => {
+                    item.addEventListener('mouseenter', function() {
+                        cursorOutline.style.width = '60px';
+                        cursorOutline.style.height = '60px';
+                        cursorDot.style.backgroundColor = '#0056b3';
+                    });
+                    
+                    item.addEventListener('mouseleave', function() {
+                        cursorOutline.style.width = '40px';
+                        cursorOutline.style.height = '40px';
+                        cursorDot.style.backgroundColor = '#007bff';
+                    });
+                });
+                
+                // 鼠标离开页面时隐藏
+                document.addEventListener('mouseleave', function() {
+                    cursorDot.style.opacity = '0';
+                    cursorOutline.style.opacity = '0';
+                });
+                
+                // 鼠标进入页面时显示
+                document.addEventListener('mouseenter', function() {
+                    cursorDot.style.opacity = '1';
+                    cursorOutline.style.opacity = '1';
+                });
+            }
+        });
+    </script>
+    <!-- 英雄区域 -->
+    <section class="hero-section">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">开启英语学习冒险</h1>
+                    <p class="lead mb-5">通过有趣的任务和挑战，解锁新技能，收集成就徽章！</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#skills" class="btn btn-gradient">
+                            开始冒险
+                            <i class="fas fa-dragon ms-2"></i>
+                        </a>
+                        <div class="achievement-badge">
+                            <i class="fas fa-trophy me-2"></i>
+                            新手冒险家
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能卡片区域 -->
+    <section class="skills-section py-5 bg-light rounded-3 mb-5" style="height: 465px;">
+        <div class="container">
+            <!-- 使用自定义样式的居中标题 -->
+            <div class="section-title-centered">
+                <h2>核心技能</h2>
+                <p>提升您的英语能力，掌握这些关键技能</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- 听力达人卡片 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-card" onclick="showListeningExercises()">
+                        <div class="skill-card-front">
+                            <div class="skill-icon">
+                                <i class="fas fa-headphones"></i>
+                            </div>
+                            <h4>听力达人</h4>
+                            <p class="text-muted">提升听力理解能力，掌握地道发音</p>
+                            <div class="xp-progress">
+                                <div class="xp-bar" style="width: 75%">
+                                    <div class="xp-sparkle"></div>
+                                </div>
+                                <div class="xp-milestones">
+                                    <span class="milestone" style="left: 25%">25%</span>
+                                    <span class="milestone" style="left: 50%">50%</span>
+                                    <span class="milestone" style="left: 75%">75%</span>
+                                    <span class="milestone" style="left: 100%">100%</span>
+                            </div>
+                                <div class="next-level-info">距离等级 8 还需 25%</div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>等级 7</span>
+                                <span class="fw-bold">750 XP</span>
+                            </div>
+                        </div>
+                        <div class="skill-card-back">
+                            <h4 class="text-white">已解锁成就</h4>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-3">
+                                    <i class="fas fa-star me-2"></i>
+                                    听力测试满分
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-star me-2"></i>
+                                    连续听写7天
+                                </li>
+                                <li>
+                                    <i class="fas fa-lock me-2"></i>
+                                    听力大师（未解锁）
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 阅读专家卡片 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-card" onclick="showReadingExercises()">
+                        <div class="skill-card-front">
+                            <div class="skill-icon">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <h4>阅读专家</h4>
+                            <p class="text-muted">提升阅读理解能力，掌握文章要点</p>
+                            <div class="xp-progress">
+                                <div class="xp-bar" style="width: 60%">
+                                    <div class="xp-sparkle"></div>
+                                </div>
+                                <div class="xp-milestones">
+                                    <span class="milestone" style="left: 25%">25%</span>
+                                    <span class="milestone" style="left: 50%">50%</span>
+                                    <span class="milestone" style="left: 75%">75%</span>
+                                    <span class="milestone" style="left: 100%">100%</span>
+                                </div>
+                                <div class="next-level-info">距离等级 6 还需 40%</div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>等级 5</span>
+                                <span class="fw-bold">600 XP</span>
+                            </div>
+                        </div>
+                        <div class="skill-card-back">
+                            <h4 class="text-white">已解锁成就</h4>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-3">
+                                    <i class="fas fa-star me-2"></i>
+                                    连续阅读7天
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-star me-2"></i>
+                                    完成20篇阅读理解
+                                </li>
+                                <li>
+                                    <i class="fas fa-lock me-2"></i>
+                                    阅读理解满分（未解锁）
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 写作大师卡片 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-card" onclick="showWritingExercises()">
+                        <div class="skill-card-front">
+                            <div class="skill-icon">
+                                <i class="fas fa-pen-fancy"></i>
+                            </div>
+                            <h4>写作大师</h4>
+                            <p class="text-muted">提升写作能力，表达更加流畅</p>
+                            <div class="xp-progress">
+                                <div class="xp-bar" style="width: 45%">
+                                    <div class="xp-sparkle"></div>
+                                </div>
+                                <div class="xp-milestones">
+                                    <span class="milestone" style="left: 25%">25%</span>
+                                    <span class="milestone" style="left: 50%">50%</span>
+                                    <span class="milestone" style="left: 75%">75%</span>
+                                    <span class="milestone" style="left: 100%">100%</span>
+                                </div>
+                                <div class="next-level-info">距离等级 5 还需 55%</div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>等级 4</span>
+                                <span class="fw-bold">450 XP</span>
+                            </div>
+                        </div>
+                        <div class="skill-card-back">
+                            <h4 class="text-white">已解锁成就</h4>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-3">
+                                    <i class="fas fa-star me-2"></i>
+                                    完成10篇短文写作
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-star me-2"></i>
+                                    掌握基础写作技巧
+                                </li>
+                                <li>
+                                    <i class="fas fa-lock me-2"></i>
+                                    高级写作技巧（未解锁）
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- 在feature-section后添加新的学习工具区域 -->
+    <section class="tools-section py-5" style="height: 467px;">
+        <div class="container">
+            <h2 class="text-center mb-5">实用学习工具</h2>
+            <div class="row g-4">
+                <!-- 词汇测试工具 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h4>词汇量测试</h4>
+                        <p class="text-muted mb-4">快速评估你的词汇量水平</p>
+                        <div class="tool-actions">
+                            <button class="btn btn-gradient w-100" onclick="startVocabTest()">
+                                开始测试
+                                <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 口语评分工具 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-card" onclick="flipCard(this)">
+                        <div class="skill-card-front">
+                        <div class="skill-icon">
+                                <i class="fas fa-language"></i>
+                        </div>
+                            <h4>译海试炼</h4>
+                            <p class="text-muted mb-4">精准汉英互译实战</p>
+                        <div class="tool-actions">
+                                <button class="btn btn-gradient w-100" onclick="event.stopPropagation(); openTranslationChallenge()">
+                                    开始挑战
+                                    <i class="fas fa-exchange-alt ms-2"></i>
+                            </button>
+                            </div>
+                        </div>
+                        <div class="skill-card-back">
+                            <h4 class="text-white">译海试炼</h4>
+                            <p class="text-white mb-4">
+                                通过翻译句子、文本、图片和文档，提升你的中英文互译能力。每完成一项翻译任务，获得经验值和成就徽章！
+                            </p>
+                            <div class="d-flex flex-column gap-2">
+                                <button class="btn-white" onclick="event.stopPropagation(); openTranslationChallenge()">
+                                    <i class="fas fa-play-circle me-2"></i>开始挑战
+                                </button>
+                                <button class="btn-outline-white" onclick="event.stopPropagation(); window.location.href='#'">
+                                    <i class="fas fa-info-circle me-2"></i>翻译指南
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 写作助手 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <h4>写作助手</h4>
+                        <p class="text-muted mb-4">智能语法检查和写作建议</p>
+                        <div class="tool-actions">
+                            <button class="btn btn-gradient w-100" onclick="openWritingAssistant()">
+                                开始写作
+                                <i class="fas fa-pen-fancy ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 添加新的游戏化学习区域 -->
+    <section class="gamification-section py-5 bg-light" style="height: 471px;">
+        <div class="container">
+            <h2 class="text-center mb-5">今日挑战</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="skill-card">
+                        <div class="daily-challenge">
+                            <!-- 修改连续学习标题，添加动态火焰图标 -->
+                            <h3 class="challenge-title">
+                                <span class="streak-flame"><i class="fas fa-fire"></i></span>
+                                连续学习第3天
+                            </h3>
+                            <div class="challenge-tasks">
+                                <div class="task-item d-flex align-items-center mb-3">
+                                    <!-- 修改任务勾选框，使用彩色样式 -->
+                                    <label class="colorful-checkbox">
+                                        <input type="checkbox" id="listeningTask">
+                                        <span class="colorful-checkmark"></span>
+                                        <span class="task-text">完成一次听力练习</span>
+                                        <div class="confetti-container"></div>
+                                    </label>
+                                    <div class="ms-auto">
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-bolt me-1"></i>
+                                            +10 XP
+                                        </span>
+                                </div>
+                                </div>
+                                <!-- 添加更多任务... -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 阅读练习模态框 -->
+    <div class="modal fade" id="readingModal" tabindex="-1" aria-labelledby="readingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="readingModalLabel">阅读理解练习</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-4" id="readingTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="passage1-tab" data-bs-toggle="tab" data-bs-target="#passage1" type="button" role="tab" aria-controls="passage1" aria-selected="true">文章一</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="passage2-tab" data-bs-toggle="tab" data-bs-target="#passage2" type="button" role="tab" aria-controls="passage2" aria-selected="false">文章二</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="passage3-tab" data-bs-toggle="tab" data-bs-target="#passage3" type="button" role="tab" aria-controls="passage3" aria-selected="false">文章三</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="readingTabContent">
+                        <!-- 文章一 -->
+                        <div class="tab-pane fade show active" id="passage1" role="tabpanel" aria-labelledby="passage1-tab">
+                            <div class="reading-passage p-3 mb-4 bg-light rounded">
+                                <h5 class="mb-3">The Benefits of Learning a Second Language</h5>
+                                <p>Learning a second language offers numerous benefits beyond just being able to communicate with people from different countries. Research has shown that bilingual individuals often have improved cognitive abilities, including better problem-solving skills and enhanced creativity.</p>
+                                <p>Studies have found that people who speak more than one language are better at focusing on relevant information and filtering out irrelevant details. This improved attention control is believed to result from the practice of switching between languages, which requires the brain to constantly manage two competing language systems.</p>
+                                <p>Additionally, learning a new language can delay the onset of dementia and Alzheimer's disease by several years. The mental exercise involved in language learning helps build cognitive reserve, which allows the brain to better cope with age-related decline.</p>
+                                <p>From a career perspective, being bilingual can open up more job opportunities and potentially lead to higher salaries. In our increasingly globalized world, employers value candidates who can communicate with international clients and partners.</p>
+                                <p>Finally, learning a new language provides insight into different cultures and ways of thinking. Each language has unique expressions and concepts that reflect the values and history of its speakers. By learning these expressions, you gain a deeper understanding of how others see the world.</p>
+                            </div>
+
+                            <div class="reading-questions">
+                                <h6 class="mb-3">1. According to the passage, what cognitive skill is improved in bilingual individuals due to switching between languages?</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question1" id="q1a" value="A">
+                                        <label class="form-check-label" for="q1a">
+                                            Memory retention
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question1" id="q1b" value="B">
+                                        <label class="form-check-label" for="q1b">
+                                            Attention control
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question1" id="q1c" value="C">
+                                        <label class="form-check-label" for="q1c">
+                                            Mathematical ability
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question1" id="q1d" value="D">
+                                        <label class="form-check-label" for="q1d">
+                                            Physical coordination
+                                        </label>
+                        </div>
+                    </div>
+                    
+                                <h6 class="mb-3">2. What health benefit does learning a new language provide according to the passage?</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question2" id="q2a" value="A">
+                                        <label class="form-check-label" for="q2a">
+                                            It improves cardiovascular health
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question2" id="q2b" value="B">
+                                        <label class="form-check-label" for="q2b">
+                                            It reduces stress levels
+                                        </label>
+                            </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question2" id="q2c" value="C">
+                                        <label class="form-check-label" for="q2c">
+                                            It delays the onset of dementia
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question2" id="q2d" value="D">
+                                        <label class="form-check-label" for="q2d">
+                                            It improves sleep quality
+                                        </label>
+                            </div>
+                                </div>
+
+                                <h6 class="mb-3">3. The passage suggests that learning a new language helps you understand:</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question3" id="q3a" value="A">
+                                        <label class="form-check-label" for="q3a">
+                                            Political systems
+                                        </label>
+                            </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question3" id="q3b" value="B">
+                                        <label class="form-check-label" for="q3b">
+                                            Different cultures and ways of thinking
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question3" id="q3c" value="C">
+                                        <label class="form-check-label" for="q3c">
+                                            Economic principles
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question3" id="q3d" value="D">
+                                        <label class="form-check-label" for="q3d">
+                                            Scientific theories
+                                        </label>
+                            </div>
+                        </div>
+                        
+                                <h6 class="mb-3">4. Based on the passage, what is one career benefit of being bilingual?</h6>
+                        <div class="mb-4">
+                                    <textarea class="form-control" id="question4" rows="3" placeholder="请输入您的答案..."></textarea>
+                        </div>
+                        
+                                <h6 class="mb-3">5. What does the term "cognitive reserve" refer to in the passage?</h6>
+                        <div class="mb-4">
+                                    <textarea class="form-control" id="question5" rows="3" placeholder="请输入您的答案..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                        <!-- 文章二 -->
+                        <div class="tab-pane fade" id="passage2" role="tabpanel" aria-labelledby="passage2-tab">
+                            <div class="reading-passage p-3 mb-4 bg-light rounded">
+                                <h5 class="mb-3">The Future of Work: Remote and Hybrid Models</h5>
+                                <p>The way we work has undergone a dramatic transformation in recent years. While remote work was already gaining traction before 2020, the COVID-19 pandemic accelerated this shift, forcing companies worldwide to adopt work-from-home policies almost overnight.</p>
+                                <p>This sudden change revealed both benefits and challenges of remote work. On the positive side, many employees reported increased productivity, better work-life balance, and reduced commuting stress. Companies discovered they could reduce office space costs while maintaining or even improving output. However, challenges emerged too, including feelings of isolation among workers, difficulties in collaboration, and the blurring of boundaries between work and personal life.</p>
+                                <p>As we move forward, most experts predict that a hybrid model—combining remote and in-office work—will become the norm. This approach aims to capture the benefits of both worlds: the flexibility and focus of remote work alongside the collaboration and social connection of in-person interaction.</p>
+                                <p>Technology continues to evolve to support these new work models. Video conferencing platforms, project management tools, and cloud-based collaboration software have become essential infrastructure for modern businesses. Virtual reality and augmented reality technologies are also being developed to create more immersive remote collaboration experiences.</p>
+                                <p>The perception of remote work has also shifted significantly. Once viewed with skepticism by many managers who questioned whether employees would remain productive without direct supervision, remote work is now recognized as a viable and often preferable arrangement for many roles. This represents a fundamental change in workplace culture that will likely persist long after the pandemic that accelerated it.</p>
+                            </div>
+
+                            <div class="reading-questions">
+                                <h6 class="mb-3">1. According to the passage, what was the main catalyst for the widespread adoption of remote work?</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question6" id="q6a" value="A">
+                                        <label class="form-check-label" for="q6a">
+                                            Technological advancements
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question6" id="q6b" value="B">
+                                        <label class="form-check-label" for="q6b">
+                                            The COVID-19 pandemic
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question6" id="q6c" value="C">
+                                        <label class="form-check-label" for="q6c">
+                                            Employee demands
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question6" id="q6d" value="D">
+                                        <label class="form-check-label" for="q6d">
+                                            Cost-cutting measures
+                                        </label>
+                            </div>
+                        </div>
+                        
+                                <h6 class="mb-3">2. What challenge of remote work does the passage mention?</h6>
+                        <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question7" id="q7a" value="A">
+                                        <label class="form-check-label" for="q7a">
+                                            Decreased productivity
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question7" id="q7b" value="B">
+                                        <label class="form-check-label" for="q7b">
+                                            Higher costs
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question7" id="q7c" value="C">
+                                        <label class="form-check-label" for="q7c">
+                                            Feelings of isolation
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question7" id="q7d" value="D">
+                                        <label class="form-check-label" for="q7d">
+                                            Technological limitations
+                                        </label>
+                                </div>
+                                    </div>
+
+                                <h6 class="mb-3">3. What future work model does the passage predict will become the norm?</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question8" id="q8a" value="A">
+                                        <label class="form-check-label" for="q8a">
+                                            Fully remote work
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question8" id="q8b" value="B">
+                                        <label class="form-check-label" for="q8b">
+                                            Traditional office work
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question8" id="q8c" value="C">
+                                        <label class="form-check-label" for="q8c">
+                                            Hybrid model
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question8" id="q8d" value="D">
+                                        <label class="form-check-label" for="q8d">
+                                            Flexible schedules
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <h6 class="mb-3">4. What technology has enabled remote work according to the passage?</h6>
+                                <div class="mb-4">
+                                    <textarea class="form-control" id="question9" rows="3" placeholder="请输入您的答案..."></textarea>
+                                    </div>
+
+                                <h6 class="mb-3">5. How has the perception of remote work changed over time?</h6>
+                                <div class="mb-4">
+                                    <textarea class="form-control" id="question10" rows="3" placeholder="请输入您的答案..."></textarea>
+                                </div>
+                                    </div>
+                                </div>
+
+                        <!-- 文章三 -->
+                        <div class="tab-pane fade" id="passage3" role="tabpanel" aria-labelledby="passage3-tab">
+                            <div class="reading-passage p-3 mb-4 bg-light rounded">
+                                <h5 class="mb-3">The Impact of Social Media on Society</h5>
+                                <p>Social media has fundamentally transformed how people connect, communicate, and consume information in the 21st century. What began as simple platforms for keeping in touch with friends and family have evolved into powerful tools that influence nearly every aspect of modern life.</p>
+                                <p>On the positive side, social media has democratized information sharing, allowing anyone with internet access to publish content and reach a global audience. This has given voice to marginalized communities and facilitated social movements around the world. During natural disasters and emergencies, these platforms have proven invaluable for coordinating relief efforts and disseminating critical information.</p>
+                                <p>However, concerns about social media's negative effects have grown in recent years. Studies suggest excessive use may contribute to mental health issues, particularly among young people. The constant exposure to carefully curated representations of others' lives can foster unhealthy social comparison and feelings of inadequacy.</p>
+                                <p>Additionally, the algorithmic nature of content delivery on these platforms has created "filter bubbles" where users primarily encounter information that reinforces their existing beliefs. This phenomenon has been linked to increased polarization and the spread of misinformation, raising questions about social media's impact on democratic discourse.</p>
+                                <p>As society continues to grapple with these complex issues, many experts advocate for a balanced approach that acknowledges both the benefits and risks of social media. Digital literacy education, improved platform design, and thoughtful regulation may help maximize the positive potential of these technologies while mitigating their harmful effects.</p>
+                                    </div>
+
+                            <div class="reading-questions">
+                                <h6 class="mb-3">1. According to the passage, what positive impact has social media had?</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question11" id="q11a" value="A">
+                                        <label class="form-check-label" for="q11a">
+                                            Improved mental health
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question11" id="q11b" value="B">
+                                        <label class="form-check-label" for="q11b">
+                                            Democratized information sharing
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question11" id="q11c" value="C">
+                                        <label class="form-check-label" for="q11c">
+                                            Reduced political polarization
+                                        </label>
+                                </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question11" id="q11d" value="D">
+                                        <label class="form-check-label" for="q11d">
+                                            Eliminated misinformation
+                                        </label>
+                            </div>
+                        </div>
+
+                                <h6 class="mb-3">2. What term does the passage use to describe the phenomenon where users mainly see content that aligns with their existing beliefs?</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question12" id="q12a" value="A">
+                                        <label class="form-check-label" for="q12a">
+                                            Echo chambers
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question12" id="q12b" value="B">
+                                        <label class="form-check-label" for="q12b">
+                                            Filter bubbles
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question12" id="q12c" value="C">
+                                        <label class="form-check-label" for="q12c">
+                                            Content silos
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question12" id="q12d" value="D">
+                                        <label class="form-check-label" for="q12d">
+                                            Information tunnels
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <h6 class="mb-3">3. According to the passage, what group may be particularly affected by mental health issues related to social media?</h6>
+                                <div class="mb-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question13" id="q13a" value="A">
+                                        <label class="form-check-label" for="q13a">
+                                            Elderly people
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question13" id="q13b" value="B">
+                                        <label class="form-check-label" for="q13b">
+                                            Young people
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question13" id="q13c" value="C">
+                                        <label class="form-check-label" for="q13c">
+                                            Business professionals
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="question13" id="q13d" value="D">
+                                        <label class="form-check-label" for="q13d">
+                                            Political activists
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <h6 class="mb-3">4. What solutions does the passage suggest for addressing the negative impacts of social media?</h6>
+                                <div class="mb-4">
+                                    <textarea class="form-control" id="question14" rows="3" placeholder="请输入您的答案..."></textarea>
+                                </div>
+
+                                <h6 class="mb-3">5. How has the purpose of social media platforms evolved according to the passage?</h6>
+                                <div class="mb-4">
+                                    <textarea class="form-control" id="question15" rows="3" placeholder="请输入您的答案..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-gradient" onclick="submitReadingAnswers()">提交答案</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 写作练习模态框 -->
+    <div class="modal fade" id="writingModal" tabindex="-1" aria-labelledby="writingModalLabel" aria-hidden="false">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="writingModalLabel">写作练习</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                <div class="modal-body">
+                    <div class="writing-exercises">
+                        <ul class="nav nav-tabs mb-4" id="writingTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="essay-tab" data-bs-toggle="tab" data-bs-target="#essay" type="button" role="tab" aria-controls="essay" aria-selected="true">短文写作</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="sentence-tab" data-bs-toggle="tab" data-bs-target="#sentence" type="button" role="tab" aria-controls="sentence" aria-selected="false">句子改写</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="error-tab" data-bs-toggle="tab" data-bs-target="#error" type="button" role="tab" aria-controls="error" aria-selected="false">错误修正</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="writingTabContent">
+                            <!-- 短文写作 -->
+                            <div class="tab-pane fade show active" id="essay" role="tabpanel" aria-labelledby="essay-tab">
+                                <div class="writing-prompt mb-3">
+                                    <h6 class="mb-3">题目：The Importance of Technology in Education</h6>
+                                    <p class="mb-3">Write an essay discussing how technology has changed education. Include at least three specific examples of how technology is used in classrooms today and whether you think these changes are positive or negative.</p>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">建议字数：150-200词</span>
+                                        <span class="text-muted">时间：30分钟</span>
+                            </div>
+                                    </div>
+
+                                <div class="form-group">
+                                    <textarea class="form-control" id="essayAnswer" rows="10" placeholder="在此处输入您的作文..."></textarea>
+                                    <div class="d-flex justify-content-between mt-2">
+                                        <span id="essayWordCount" class="text-muted">0 词</span>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="checkGrammar('essayAnswer')">
+                                            <i class="fas fa-spell-check me-1"></i>语法检查
+                                        </button>
+                                </div>
+                            </div>
+
+                                <div class="writing-tips mt-4">
+                                    <h6>写作提示：</h6>
+                                    <ul>
+                                        <li>确保您的文章有清晰的开头、主体和结尾</li>
+                                        <li>使用具体例子支持您的观点</li>
+                                        <li>注意段落之间的连贯性和过渡</li>
+                                        <li>检查拼写和语法错误</li>
+                                    </ul>
+                        </div>
+                    </div>
+
+                            <!-- 句子改写 -->
+                            <div class="tab-pane fade" id="sentence" role="tabpanel" aria-labelledby="sentence-tab">
+                                <h6 class="mb-4">请用不同的方式改写以下句子，保持原意不变：</h6>
+
+                                <div class="sentence-exercise mb-4">
+                                    <p class="original-sentence p-2 bg-light rounded">1. The movie was so boring that I fell asleep.</p>
+                                    <textarea class="form-control mb-2" id="sentence1" rows="2" placeholder="改写句子..."></textarea>
+                </div>
+
+                                <div class="sentence-exercise mb-4">
+                                    <p class="original-sentence p-2 bg-light rounded">2. Despite the rain, they decided to go for a walk.</p>
+                                    <textarea class="form-control mb-2" id="sentence2" rows="2" placeholder="改写句子..."></textarea>
+            </div>
+
+                                <div class="sentence-exercise mb-4">
+                                    <p class="original-sentence p-2 bg-light rounded">3. She has been studying English for five years.</p>
+                                    <textarea class="form-control mb-2" id="sentence3" rows="2" placeholder="改写句子..."></textarea>
+        </div>
+
+                                <div class="sentence-exercise mb-4">
+                                    <p class="original-sentence p-2 bg-light rounded">4. If I had known about the party, I would have attended it.</p>
+                                    <textarea class="form-control mb-2" id="sentence4" rows="2" placeholder="改写句子..."></textarea>
+                                </div>
+
+                                <div class="sentence-exercise mb-4">
+                                    <p class="original-sentence p-2 bg-light rounded">5. The teacher explained the concept clearly so that everyone could understand.</p>
+                                    <textarea class="form-control mb-2" id="sentence5" rows="2" placeholder="改写句子..."></textarea>
+        </div>
+                            </div>
+
+                            <!-- 错误修正 -->
+                            <div class="tab-pane fade" id="error" role="tabpanel" aria-labelledby="error-tab">
+                                <h6 class="mb-4">以下句子中包含语法或表达错误，请找出并修正：</h6>
+
+                                <div class="error-exercise mb-4">
+                                    <p class="error-sentence p-2 bg-light rounded">1. She don't like to eat vegetables.</p>
+                                    <textarea class="form-control mb-2" id="error1" rows="2" placeholder="修正句子..."></textarea>
+                                </div>
+
+                                <div class="error-exercise mb-4">
+                                    <p class="error-sentence p-2 bg-light rounded">2. I have been to New York last summer.</p>
+                                    <textarea class="form-control mb-2" id="error2" rows="2" placeholder="修正句子..."></textarea>
+                                </div>
+
+                                <div class="error-exercise mb-4">
+                                    <p class="error-sentence p-2 bg-light rounded">3. The children was playing in the garden when it started to rain.</p>
+                                    <textarea class="form-control mb-2" id="error3" rows="2" placeholder="修正句子..."></textarea>
+                                </div>
+
+                                <div class="error-exercise mb-4">
+                                    <p class="error-sentence p-2 bg-light rounded">4. She is more taller than her sister.</p>
+                                    <textarea class="form-control mb-2" id="error4" rows="2" placeholder="修正句子..."></textarea>
+                                </div>
+
+                                <div class="error-exercise mb-4">
+                                    <p class="error-sentence p-2 bg-light rounded">5. If I would have more time, I will learn another language.</p>
+                                    <textarea class="form-control mb-2" id="error5" rows="2" placeholder="修正句子..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-gradient" onclick="submitWritingExercise()">提交答案</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+   
+
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/modal-fix.js"></script>
+    <script>
+        // 添加滚动时的渐入效果
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.skill-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            observer.observe(card);
+        });
+
+        // 添加鼠标移动时的光影效果
+        document.querySelectorAll('.skill-card, .feature-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.background = `
+                    linear-gradient(
+                        145deg,
+                        rgba(255, 255, 255, 0.9) ${x / rect.width * 100}%,
+                        rgba(243, 244, 246, 0.9) ${y / rect.height * 100}%
+                    )
+                `;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'linear-gradient(145deg, #ffffff, #f3f4f6)';
+            });
+        });
+
+        // 词汇测试功能
+        function startVocabTest() {
+            window.location.href = 'vocab-test.html';
+        }
+
+        // 口语评分功能
+        function startSpeakingTest() {
+            // 实现口语评分逻辑
+            alert('请允许使用麦克风进行口语练习');
+        }
+
+        // 写作助手功能
+        function openWritingAssistant() {
+            window.location.href = 'writing-assistant.html';
+        }
+
+        // 任务完成处理
+        document.querySelectorAll('.task-item input').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    // 更新任务完成状态
+                    updateProgress(this);
+                }
+            });
+        });
+
+        function updateProgress(checkbox) {
+            const taskText = checkbox.nextElementSibling;
+            const experiencePoints = checkbox.parentElement.querySelector('.badge').textContent;
+            
+            // 添加完成动画
+            taskText.style.transition = 'all 0.3s ease';
+            taskText.style.textDecoration = 'line-through';
+            
+            // 显示完成提示
+            showToast(`任务完成！获得${experiencePoints}`);
+        }
+
+        function showToast(message) {
+            // 创建toast提示
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            // 3秒后移除toast
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        function completeTask(checkbox) {
+            if (checkbox.checked) {
+                const taskText = checkbox.nextElementSibling;
+                const xpBadge = checkbox.parentElement.querySelector('.badge');
+                
+                // 添加完成动画
+                taskText.style.transition = 'all 0.3s ease';
+                taskText.style.textDecoration = 'line-through';
+                
+                // 显示XP获得动画
+                const xp = xpBadge.textContent.match(/\d+/)[0];
+                showXPGain(xp);
+            }
+        }
+
+        function showXPGain(xp) {
+            const xpPopup = document.createElement('div');
+            xpPopup.className = 'xp-popup';
+            xpPopup.innerHTML = `+${xp} XP!`;
+            document.body.appendChild(xpPopup);
+
+            setTimeout(() => {
+                xpPopup.remove();
+            }, 2000);
+        }
+
+        // 添加成就解锁动画
+        function unlockAchievement(achievementName) {
+            const achievement = document.createElement('div');
+            achievement.className = 'achievement-unlock';
+            achievement.innerHTML = `
+                <i class="fas fa-trophy"></i>
+                成就解锁：${achievementName}
+            `;
+            document.body.appendChild(achievement);
+
+            setTimeout(() => {
+                achievement.remove();
+            }, 3000);
+        }
+
+        function showReadingExercises() {
+            // 使用Bootstrap的Modal方法显示阅读练习模态框
+            const readingModal = new bootstrap.Modal(document.getElementById('readingModal'));
+            readingModal.show();
+        }
+
+        function openTranslationChallenge() {
+            window.location.href = 'translation-challenge.html';
+        }
+
+        function checkBasicAnswer() {
+            // 获取用户选择的答案
+            const selectedOption = document.querySelector('input[name="basic-question"]:checked');
+            
+            if (!selectedOption) {
+                alert('请选择一个答案');
+                return;
+            }
+            
+            const answer = selectedOption.value;
+            const resultElement = document.getElementById('basic-result');
+            
+            // 检查答案
+            if (answer === 'correct') {
+                resultElement.innerHTML = '<div class="alert alert-success">正确！</div>';
+            } else {
+                resultElement.innerHTML = '<div class="alert alert-danger">不正确，请再试一次。</div>';
+            }
+            
+            resultElement.style.display = 'block';
+        }
+
+        // 添加正确答案对象
+        const correctAnswers = {
+            // 文章一的答案
+            q1: 'B',  // 假设B是正确答案
+            q2: 'A',
+            q3: 'C',
+            q4: '这是问题4的参考答案',
+            q5: '这是问题5的参考答案',
+            // 文章二的答案
+            q6: 'B',
+            q7: 'C',
+            q8: 'A',
+            q9: '这是问题9的参考答案',
+            q10: '这是问题10的参考答案',
+            // 文章三的答案
+            q11: 'A',
+            q12: 'B',
+            q13: 'C',
+            q14: '这是问题14的参考答案',
+            q15: '这是问题15的参考答案'
+        };
+
+        function submitReadingAnswers() {
+            // 获取所有答案
+            const answers = {
+                // 文章一的答案
+                q1: document.querySelector('input[name="question1"]:checked')?.value,
+                q2: document.querySelector('input[name="question2"]:checked')?.value,
+                q3: document.querySelector('input[name="question3"]:checked')?.value,
+                q4: document.getElementById('question4').value,
+                q5: document.getElementById('question5').value,
+                // 文章二的答案
+                q6: document.querySelector('input[name="question6"]:checked')?.value,
+                q7: document.querySelector('input[name="question7"]:checked')?.value,
+                q8: document.querySelector('input[name="question8"]:checked')?.value,
+                q9: document.getElementById('question9').value,
+                q10: document.getElementById('question10').value,
+                // 文章三的答案
+                q11: document.querySelector('input[name="question11"]:checked')?.value,
+                q12: document.querySelector('input[name="question12"]:checked')?.value,
+                q13: document.querySelector('input[name="question13"]:checked')?.value,
+                q14: document.getElementById('question14').value,
+                q15: document.getElementById('question15').value
+            };
+
+            // 检查是否所有问题都已回答
+            const unansweredQuestions = Object.entries(answers).filter(([key, value]) => !value);
+
+            if (unansweredQuestions.length > 0) {
+                Swal.fire({
+                    title: '提示',
+                    text: '请确保回答所有问题后再提交！',
+                    icon: 'warning',
+                    confirmButtonText: '确定'
+                });
+                return;
+            }
+
+            // 计算选择题得分
+            let score = 0;
+            let totalQuestions = 15;
+            let feedback = '';
+
+            // 检查选择题答案
+            for (let i = 1; i <= 13; i++) {
+                const questionKey = `q${i}`;
+                if (answers[questionKey] === correctAnswers[questionKey]) {
+                    score++;
+                    feedback += `问题${i}: 正确\n`;
+                } else {
+                    feedback += `问题${i}: 错误，正确答案是 ${correctAnswers[questionKey]}\n`;
+                }
+            }
+
+            // 开放性问题的反馈
+            for (let i = 14; i <= 15; i++) {
+                const questionKey = `q${i}`;
+                feedback += `\n问题${i}的参考答案：\n${correctAnswers[questionKey]}\n`;
+            }
+
+            // 计算百分比得分
+            const percentageScore = Math.round((score / totalQuestions) * 100);
+            
+            // 显示结果
+            Swal.fire({
+                title: '测试结果',
+                html: `
+                    <div class="text-left">
+                        <p>你的得分：${percentageScore}%</p>
+                        <p>详细反馈：</p>
+                        <pre style="text-align: left; white-space: pre-wrap;">${feedback}</pre>
+                    </div>
+                `,
+                icon: 'info',
+                confirmButtonText: '确定'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // 关闭模态框
+                    const readingModal = bootstrap.Modal.getInstance(document.getElementById('readingModal'));
+                    readingModal.hide();
+
+                    // 根据得分显示不同的经验值
+                    const expGained = Math.round(percentageScore / 2);
+                    showToast(`获得 ${expGained} 经验值！`);
+                }
+            });
+        }
+
+        // 在现有脚本后添加
+        function showAllAchievements() {
+            Swal.fire({
+                title: '所有可获得的成就',
+                html: `
+                    <div class="all-achievements">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-headphones me-2"></i>
+                                    <span>听力坚持者 - 连续7天完成听力练习</span>
+                    </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-headphones me-2"></i>
+                                    <span>听力大师 - 听力测试连续3次满分</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-book-reader me-2"></i>
+                                    <span>阅读达人 - 完成20篇阅读理解</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-book-reader me-2"></i>
+                                    <span>阅读理解满分 - 阅读理解测试满分</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-pen-fancy me-2"></i>
+                                    <span>写作新星 - 完成10篇短文写作</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-pen-fancy me-2"></i>
+                                    <span>高级写作技巧 - 掌握高级写作技巧</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-fire me-2"></i>
+                                    <span>学习热情 - 连续30天登录学习</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="achievement-item">
+                                    <i class="fas fa-star me-2"></i>
+                                    <span>全能学者 - 所有技能达到5级以上</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                width: '800px',
+                confirmButtonText: '关闭',
+                confirmButtonColor: '#4f46e5',
+                customClass: {
+                    htmlContainer: 'text-start'
+                }
+            });
+        }
+
+        // 为听力练习任务添加事件监听
+        document.addEventListener('DOMContentLoaded', function() {
+            const listeningTaskCheckbox = document.getElementById('listeningTask');
+            if (listeningTaskCheckbox) {
+                listeningTaskCheckbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        // 显示XP奖励
+                        const taskItem = this.closest('.challenge-item');
+                        const motivationEl = taskItem.querySelector('.task-motivation');
+
+                        // 显示鼓励性话语
+                        if (motivationEl) {
+                            motivationEl.style.display = 'block';
+                            motivationEl.classList.add('animate__animated', 'animate__fadeIn');
+
+                            // 添加闪光效果
+                            taskItem.classList.add('task-completed');
+
+                            // 如果有语音反馈功能
+                            if (window.speechSynthesis) {
+                                const speech = new SpeechSynthesisUtterance();
+                                speech.text = "恭喜完成听力练习！解锁更多听力技巧，向高手迈进！";
+                                speech.lang = 'zh-CN';
+                                window.speechSynthesis.speak(speech);
+                            }
+                        }
+                    } else {
+                        // 隐藏鼓励性话语
+                        const taskItem = this.closest('.challenge-item');
+                        const motivationEl = taskItem.querySelector('.task-motivation');
+                        if (motivationEl) {
+                            motivationEl.style.display = 'none';
+                            taskItem.classList.remove('task-completed');
+                        }
+                    }
+                });
+            }
+        });
+
+        // 为彩色勾选框添加粒子效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.colorful-checkbox input[type="checkbox"]');
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        createConfetti(this.closest('.colorful-checkbox'));
+                    }
+                });
+            });
+
+            function createConfetti(element) {
+                const confettiContainer = element.querySelector('.confetti-container');
+                const colors = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b'];
+
+                for (let i = 0; i < 30; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = Math.random() * 100 + '%';
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+                    confettiContainer.appendChild(confetti);
+
+                    // 动画
+                    const animation = confetti.animate([
+                        {
+                            transform: `translate(0, 0) rotate(${Math.random() * 360}deg)`,
+                            opacity: 1
+                        },
+                        {
+                            transform: `translate(${(Math.random() - 0.5) * 200}px, ${(Math.random() - 0.5) * 200}px) rotate(${Math.random() * 360}deg)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: 1000 + Math.random() * 1000,
+                        easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        fill: 'forwards'
+                    });
+
+                    animation.onfinish = function() {
+                        confetti.remove();
+                    };
+                }
+            }
+        });
+
+        // 为所有任务复选框添加事件监听
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.challenge-item input[type="checkbox"]');
+            const progressBar = document.querySelector('.progress-bar');
+            const progressText = document.querySelector('.progress-text'); // 修改选择器
+
+            if (checkboxes.length > 0 && progressBar && progressText) { // 添加检查
+                checkboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            // 显示鼓励性话语
+                            const taskItem = this.closest('.challenge-item');
+                            if (taskItem) { // 添加检查
+                                const motivationEl = taskItem.querySelector('.task-motivation');
+
+                                if (motivationEl) {
+                                    motivationEl.style.display = 'block';
+                                    // 检查是否支持animate__animated类
+                                    if ('animate__animated' in document.documentElement.classList) {
+                                        motivationEl.classList.add('animate__animated', 'animate__fadeIn');
+                                    }
+
+                                    // 添加完成效果
+                                    taskItem.classList.add('task-completed');
+                                }
+                            }
+                        } else {
+                            // 隐藏鼓励性话语
+                            const taskItem = this.closest('.challenge-item');
+                            if (taskItem) { // 添加检查
+                                const motivationEl = taskItem.querySelector('.task-motivation');
+                                if (motivationEl) {
+                                    motivationEl.style.display = 'none';
+                                    taskItem.classList.remove('task-completed');
+                                }
+                            }
+                        }
+
+                        // 更新进度条
+                        updateProgress();
+                    });
+                });
+
+                function updateProgress() {
+                    const total = checkboxes.length;
+                    const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+                    const percentage = (completed / total) * 100;
+
+                    progressBar.style.width = percentage + '%';
+                    progressText.textContent = `${completed}/${total} 完成`;
+
+                    // 如果全部完成，显示祝贺信息
+                    if (completed === total) {
+                        setTimeout(() => {
+                            if (typeof Swal !== 'undefined') { // 检查Swal是否存在
+                                Swal.fire({
+                                    title: '恭喜您!',
+                                    text: '今日所有挑战已完成，您获得了额外10点XP奖励!',
+                                    icon: 'success',
+                                    confirmButtonColor: '#4f46e5'
+                                });
+                            } else {
+                                alert('恭喜您! 今日所有挑战已完成，您获得了额外10点XP奖励!');
+                            }
+                        }, 500);
+                    }
+                }
+            }
+        });
+
+        // 修复updateProgress函数，添加元素存在性检查
+        function updateProgress(skillType, value) {
+            const progressBar = document.getElementById(skillType + '-progress');
+            const progressText = document.getElementById(skillType + '-progress-text');
+            
+            if (progressBar) {
+                progressBar.style.width = value + '%';
+            }
+            
+            if (progressText) {
+                progressText.textContent = value + '%';
+            }
+        }
+        
+        // 初始化进度条
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置初始进度值
+            updateProgress('listening', 25);
+            updateProgress('reading', 40);
+            updateProgress('writing', 15);
+            
+            // 修复submitAnswers函数中的错误
+            window.submitListeningAnswers = function() {
+                const form = document.querySelector('#listening-exercise');
+                if (!form) return;
+                
+                // 获取答案
+                const q1 = document.querySelector('input[name="q1"]:checked');
+                const q2 = document.querySelector('input[name="q2"]:checked');
+                const q3 = document.querySelector('input[name="q3"]:checked');
+                
+                // 检查是否所有问题都已回答
+                if (!q1 || !q2 || !q3) {
+                    alert('请回答所有问题');
+                    return;
+                }
+            
+            // 计算得分
+            let score = 0;
+                if (q1.value === 'A') score += 33;
+                if (q2.value === 'B') score += 33;
+                if (q3.value === 'D') score += 34;
+            
+            // 显示结果
+                const scoreCircle = document.getElementById('listening-score-circle');
+                if (scoreCircle) {
+                    scoreCircle.textContent = score + '%';
+                }
+                
+                const feedback = document.getElementById('listening-feedback');
+                if (feedback) {
+                    if (score < 50) {
+                        feedback.textContent = '你的听力理解能力需要提升。建议多听英语音频，培养语感。';
+                    } else if (score < 80) {
+                        feedback.textContent = '你的听力理解能力不错。继续练习，提高对细节的把握。';
+                    } else {
+                        feedback.textContent = '太棒了！你的听力理解能力很强。继续保持！';
+                    }
+                }
+                
+                // 更新进度
+                updateProgress('listening', Math.max(25, score));
+                
+                // 显示结果
+                document.getElementById('listening-exercise').style.display = 'none';
+                const resultElement = document.getElementById('listening-result');
+                if (resultElement) {
+                    resultElement.style.display = 'block';
+                }
+            };
+            
+            // 重置听力练习
+            window.resetListeningExercise = function() {
+                const exerciseElement = document.getElementById('listening-exercise');
+                const resultElement = document.getElementById('listening-result');
+                
+                if (exerciseElement) {
+                    exerciseElement.style.display = 'block';
+                }
+                
+                if (resultElement) {
+                    resultElement.style.display = 'none';
+                }
+                
+                // 重置单选按钮
+                const radioButtons = document.querySelectorAll('input[type="radio"]');
+                radioButtons.forEach(radio => {
+                    radio.checked = false;
+                });
+            };
+        });
+
+        // 添加滚动时的渐入效果
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.skill-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if (cardTop < window.innerHeight - 100) {
+                    card.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        });
+
+        // 显示听力练习模态框
+        function showListeningExercises() {
+            const modalElement = document.getElementById('listeningModal');
+            // 保存当前焦点元素
+            window.lastFocusedElement = document.activeElement;
+            
+            // 打开模态框前移除aria-hidden属性
+            modalElement.removeAttribute('aria-hidden');
+            
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        }
+        
+        // 显示阅读练习模态框
+        function showReadingExercises() {
+            const modalElement = document.getElementById('readingModal');
+            // 保存当前焦点元素
+            window.lastFocusedElement = document.activeElement;
+            
+            // 打开模态框前移除aria-hidden属性
+            modalElement.removeAttribute('aria-hidden');
+            
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        }
+        
+        // 显示写作练习模态框
+        function showWritingExercises() {
+            const modalElement = document.getElementById('writingModal');
+            // 保存当前焦点元素
+            window.lastFocusedElement = document.activeElement;
+            
+            // 打开模态框前移除aria-hidden属性
+            modalElement.removeAttribute('aria-hidden');
+            
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        }
+
+        // 选择选项函数
+        function selectOption(element, optionNumber) {
+            // 清除所有选项的选中状态
+            const options = document.querySelectorAll('.exercise-option');
+            options.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // 设置当前选项为选中状态
+            element.classList.add('selected');
+            
+            console.log('选择了选项:', optionNumber);
+        }
+        
+        // 修改判断题选择函数
+        function selectJudgment(isTrue) {
+            const trueBtn = document.querySelector('.btn-outline-primary');
+            const falseBtn = document.querySelector('.btn-outline-danger');
+            
+            if (trueBtn && falseBtn) {
+                // 先移除所有active类
+                trueBtn.classList.remove('active');
+                falseBtn.classList.remove('active');
+                
+                // 然后添加active类到选中的按钮
+                if (isTrue) {
+                    trueBtn.classList.add('active');
+                    // 添加视觉反馈
+                    trueBtn.classList.add('animate__animated', 'animate__pulse');
+                    setTimeout(() => {
+                        trueBtn.classList.remove('animate__animated', 'animate__pulse');
+                    }, 1000);
+                } else {
+                    falseBtn.classList.add('active');
+                    // 添加视觉反馈
+                    falseBtn.classList.add('animate__animated', 'animate__pulse');
+                    setTimeout(() => {
+                        falseBtn.classList.remove('animate__animated', 'animate__pulse');
+                    }, 1000);
+                }
+            }
+            
+            console.log('判断选择:', isTrue ? '正确' : '错误');
+        }
+        
+        // 提交答案函数
+        function submitAnswers() {
+            // 获取选中的选项
+            const selectedOption = document.querySelector('.exercise-option.selected');
+            const fillBlankAnswer = document.getElementById('fillBlankAnswer');
+            const judgmentTrue = document.querySelector('.btn-outline-primary.active');
+            
+            // 获取听写单词
+            const dictation1 = document.getElementById('dictation1');
+            const dictation2 = document.getElementById('dictation2');
+            const dictation3 = document.getElementById('dictation3');
+            
+            // 检查是否所有问题都已回答
+            if (!selectedOption || !fillBlankAnswer || !fillBlankAnswer.value || 
+                (!judgmentTrue && !document.querySelector('.btn-outline-danger.active'))) {
+                alert('请回答所有问题');
+                return;
+            }
+            
+            // 检查听写单词
+            if (!dictation1 || !dictation1.value || !dictation2 || !dictation2.value || 
+                !dictation3 || !dictation3.value) {
+                alert('请完成所有听写单词');
+                return;
+            }
+            
+            // 计算得分
+            let score = 0;
+            
+            // 选择题得分
+            if (selectedOption) {
+                const optionIndex = Array.from(document.querySelectorAll('.exercise-option')).indexOf(selectedOption);
+                if (optionIndex === 2) { // 假设第3个选项是正确答案
+                    score += 25;
+                }
+            }
+            
+            // 填空题得分
+            if (fillBlankAnswer && fillBlankAnswer.value.toLowerCase().includes('challenging')) {
+                score += 25;
+            }
+            
+            // 判断题得分
+            if (judgmentTrue) {
+                score += 25;
+            }
+            
+            // 听写单词得分
+            const correctWords = ['apple', 'banana', 'orange']; // 假设这些是正确答案
+            if (dictation1 && dictation1.value.toLowerCase() === correctWords[0]) {
+                score += 8;
+            }
+            if (dictation2 && dictation2.value.toLowerCase() === correctWords[1]) {
+                score += 8;
+            }
+            if (dictation3 && dictation3.value.toLowerCase() === correctWords[2]) {
+                score += 9;
+            }
+            
+            // 显示得分
+            showScoreDisplay(score);
+            
+            // 更新进度
+            updateProgress('listening', Math.max(25, score));
+        }
+
+        // 添加显示得分的函数
+        function showScoreDisplay(score) {
+            // 创建遮罩层
+            const overlay = document.createElement('div');
+            overlay.className = 'score-overlay';
+            document.body.appendChild(overlay);
+            
+            // 创建得分显示
+            const scoreDisplay = document.createElement('div');
+            scoreDisplay.className = 'score-display';
+            
+            // 根据得分设置不同的样式
+            if (score >= 80) {
+                scoreDisplay.classList.add('score-excellent');
+            } else if (score >= 60) {
+                scoreDisplay.classList.add('score-good');
+            } else if (score >= 40) {
+                scoreDisplay.classList.add('score-average');
+            } else {
+                scoreDisplay.classList.add('score-poor');
+            }
+            
+            // 设置得分消息
+            let scoreMessage = '';
+            if (score >= 80) {
+                scoreMessage = '太棒了！你的表现非常出色！';
+            } else if (score >= 60) {
+                scoreMessage = '做得不错！继续努力！';
+            } else if (score >= 40) {
+                scoreMessage = '还不错，但仍有提升空间。';
+            } else {
+                scoreMessage = '需要更多练习，不要气馁！';
+            }
+            
+            // 设置得分显示内容
+            scoreDisplay.innerHTML = `
+                <div class="score-title">练习完成</div>
+                <div class="score-value">${score}<span class="score-unit">分</span></div>
+                <div class="score-message">${scoreMessage}</div>
+                <button class="score-button" onclick="closeScoreDisplay()">继续</button>
+            `;
+            
+            document.body.appendChild(scoreDisplay);
+        }
+
+        // 添加关闭得分显示的函数
+        function closeScoreDisplay() {
+            const overlay = document.querySelector('.score-overlay');
+            const scoreDisplay = document.querySelector('.score-display');
+            
+            if (overlay) {
+                overlay.remove();
+            }
+            
+            if (scoreDisplay) {
+                scoreDisplay.remove();
+            }
+            
+            // 关闭模态框
+            const modal = bootstrap.Modal.getInstance(document.getElementById('listeningModal'));
+            if (modal) {
+                modal.hide();
+            }
+        }
+        
+        // 音频控制函数
+        function playAudio() {
+            const audio = document.getElementById('exerciseAudio');
+            if (audio) {
+                audio.play();
+            }
+        }
+        
+        function pauseAudio() {
+            const audio = document.getElementById('exerciseAudio');
+            if (audio) {
+                audio.pause();
+            }
+        }
+        
+        function replayAudio() {
+            const audio = document.getElementById('exerciseAudio');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play();
+            }
+        }
+        
+        // 听写音频控制函数
+        function playDictationAudio() {
+            const audio = document.getElementById('dictationAudio');
+            if (audio) {
+                audio.play();
+            }
+        }
+        
+        function pauseDictationAudio() {
+            const audio = document.getElementById('dictationAudio');
+            if (audio) {
+                audio.pause();
+            }
+        }
+        
+        function replayDictationAudio() {
+            const audio = document.getElementById('dictationAudio');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play();
+            }
+        }
+    </script>
+
+    <!-- 在主要内容区域后添加成就徽章展示区域 -->
+    <section class="achievements-section py-5 mb-5">
+        <div class="container">
+    </script>
+
+    <!-- 在主要内容区域后添加成就徽章展示区域 -->
+    <section class="achievements-section py-5 mb-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="section-title-wrapper">
+                        <h2 class="section-title fw-bold">我的成就徽章</h2>
+                    </div>
+                    <p class="text-muted">展示您在学习过程中获得的荣誉和成就</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-outline-primary" onclick="showAllAchievements()">
+                        <i class="fas fa-trophy me-2"></i>查看全部成就
+                    </button>
+                </div>
+            </div>
+
+            <div class="achievement-badges">
+                <div class="row g-4">
+                    <!-- 已获得的徽章 -->
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <div class="achievement-badge">
+                            <div class="badge-icon">
+                                <i class="fas fa-headphones"></i>
+                            </div>
+                            <h6 class="badge-title">听力坚持者</h6>
+                            <p class="badge-desc">连续7天完成听力练习</p>
+                            <div class="badge-date">获得于: 2023-05-15</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <div class="achievement-badge">
+                            <div class="badge-icon">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <h6 class="badge-title">阅读达人</h6>
+                            <p class="badge-desc">完成20篇阅读理解</p>
+                            <div class="badge-date">获得于: 2023-06-02</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <div class="achievement-badge">
+                            <div class="badge-icon">
+                                <i class="fas fa-pen-fancy"></i>
+                            </div>
+                            <h6 class="badge-title">写作新星</h6>
+                            <p class="badge-desc">完成10篇短文写作</p>
+                            <div class="badge-date">获得于: 2023-06-10</div>
+                        </div>
+                    </div>
+
+                    <!-- 未获得的徽章（灰色显示） -->
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <div class="achievement-badge locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-headphones"></i>
+                            </div>
+                            <h6 class="badge-title">听力大师</h6>
+                            <p class="badge-desc">听力测试连续3次满分</p>
+                            <div class="badge-progress">进度: 1/3</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <div class="achievement-badge locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <h6 class="badge-title">阅读理解满分</h6>
+                            <p class="badge-desc">阅读理解测试满分</p>
+                            <div class="badge-progress">进度: 80%</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <div class="achievement-badge locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-pen-fancy"></i>
+                            </div>
+                            <h6 class="badge-title">高级写作技巧</h6>
+                            <p class="badge-desc">掌握高级写作技巧</p>
+                            <div class="badge-progress">进度: 45%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在成就徽章和其他区域之间添加分隔线 -->
+    <div class="decorative-divider">
+        <div class="divider-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="divider-dots">
+            <span class="divider-dot"></span>
+            <span class="divider-dot"></span>
+            <span class="divider-dot"></span>
+        </div>
+    </div>
+
+    <!-- 在body结束标签前添加听力练习模态框 -->
+    <div class="modal fade" id="listeningModal" tabindex="-1" aria-labelledby="listeningModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="listeningModalLabel">听力练习</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="audio-player mb-4">
+                        <audio id="exerciseAudio" class="w-100" controls>
+                            <source src="image/listening1.mp3" type="audio/mpeg">
+                            您的浏览器不支持音频播放。
+                        </audio>
+                        <div class="d-flex justify-content-center mt-3">
+                            <button class="btn btn-primary mx-2" onclick="playAudio()">
+                                <i class="fas fa-play me-2"></i>播放
+                            </button>
+                            <button class="btn btn-secondary mx-2" onclick="pauseAudio()">
+                                <i class="fas fa-pause me-2"></i>暂停
+                            </button>
+                            <button class="btn btn-info mx-2" onclick="replayAudio()">
+                                <i class="fas fa-redo me-2"></i>重播
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="exercise-content">
+                        <h6 class="mb-3">1. What will the woman do this summer?</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card h-100 exercise-option" onclick="selectOption(this, 1)">
+                                    <img src="image/题目1.1.png" class="card-img-top img-fluid" alt="选项1">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card h-100 exercise-option" onclick="selectOption(this, 2)">
+                                    <img src="image/题目1.2.png" class="card-img-top img-fluid" alt="选项2">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card h-100 exercise-option" onclick="selectOption(this, 3)">
+                                    <img src="image/题目1.3.png" class="card-img-top img-fluid" alt="选项3">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card h-100 exercise-option" onclick="selectOption(this, 4)">
+                                    <img src="image/题目1.4.png" class="card-img-top img-fluid" alt="选项4">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3">2. What does the woman think of her work?</h6>
+                        <div class="mb-4">
+                            <input type="text" class="form-control" id="fillBlankAnswer" placeholder="请输入答案">
+                        </div>
+
+                        <h6 class="mb-3">3. 听录音判断: The man will assist teachers with their work.</h6>
+                        <div class="mb-4">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-primary" onclick="selectJudgment(true)">正确</button>
+                                <button type="button" class="btn btn-outline-danger" onclick="selectJudgment(false)">错误</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 听写单词部分 - 独立区域 -->
+                    <div class="dictation-section mt-5 pt-4 border-top">
+                        <h5 class="mb-4">听写单词练习</h5>
+
+                        <div class="audio-player mb-4">
+                            <audio id="dictationAudio" class="w-100" controls>
+                                <source src="image/英语.mp3" type="audio/mpeg">
+                                您的浏览器不支持音频播放。
+                            </audio>
+                            <div class="d-flex justify-content-center mt-3">
+                                <button class="btn btn-primary mx-2" onclick="playDictationAudio()">
+                                    <i class="fas fa-play me-2"></i>播放
+                                </button>
+                                <button class="btn btn-secondary mx-2" onclick="pauseDictationAudio()">
+                                    <i class="fas fa-pause me-2"></i>暂停
+                                </button>
+                                <button class="btn btn-info mx-2" onclick="replayDictationAudio()">
+                                    <i class="fas fa-redo me-2"></i>重播
+                                </button>
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3">4. 听写单词:</h6>
+                        <div class="mb-4">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="input-group">
+                                        <span class="input-group-text">单词 1</span>
+                                        <input type="text" class="form-control" id="dictation1" placeholder="听录音写下单词">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="input-group">
+                                        <span class="input-group-text">单词 2</span>
+                                        <input type="text" class="form-control" id="dictation2" placeholder="听录音写下单词">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="input-group">
+                                        <span class="input-group-text">单词 3</span>
+                                        <input type="text" class="form-control" id="dictation3" placeholder="听录音写下单词">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-gradient" onclick="submitAnswers()">提交答案</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/tasks.js"></script>
+    <script src="js/modal-fix.js"></script>
+</body>
+</html>
+    

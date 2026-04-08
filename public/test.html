@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语发音评测</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: var(--dark);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark) !important;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2563eb11 0%, #7c3aed11 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .outline-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .outline-btn:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .level-indicator {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .level-beginner {
+            background-color: #fee2e2;
+            color: #ef4444;
+        }
+
+        .level-intermediate {
+            background-color: #fef3c7;
+            color: #f59e0b;
+        }
+
+        .level-advanced {
+            background-color: #d1fae5;
+            color: #10b981;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .volume-bar {
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 4px;
+            margin-top: 8px;
+            transition: width 0.1s ease;
+        }
+
+        .recording-progress {
+            height: 4px;
+            background-color: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--danger);
+            border-radius: 2px;
+            transition: width 0.1s linear;
+        }
+
+        .sentence-card {
+            background-color: #f9fafb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .result-card {
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: white;
+        }
+
+        .score-text {
+            position: relative;
+            z-index: 1;
+            color: var(--dark);
+        }
+
+        .word-item {
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-score {
+            font-weight: 600;
+        }
+
+        .score-good {
+            color: var(--success);
+        }
+
+        .score-medium {
+            color: var(--warning);
+        }
+
+        .score-poor {
+            color: var(--danger);
+        }
+
+        /* 添加音量可视化样式 */
+        .volume-container {
+            height: 20px;
+            background-color: #f3f4f6;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .volume-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s ease;
+            border-radius: 10px;
+        }
+        
+        /* 录音进度条样式 */
+        .progress-container {
+            height: 6px;
+            background-color: #f3f4f6;
+            border-radius: 3px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        /* 评测结果样式 */
+        .score-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f9fafb;
+            margin-bottom: 20px;
+        }
+        
+        .score-value {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+        
+        .score-label {
+            font-size: 18px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .detail-score {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .detail-score:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .word-issue {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            background-color: #fee2e2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .word-text {
+            font-weight: 600;
+        }
+        
+        .word-score {
+            font-size: 14px;
+            color: var(--danger);
+        }
+        
+        .audio-player {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        /* 根据分数改变颜色 */
+        .score-low {
+            background: linear-gradient(135deg, #F44336, #FF9800);
+        }
+        
+        .score-medium {
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+        }
+        
+        .score-high {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+        }
+
+        .score-unit {
+            font-size: 16px;
+            margin-left: 2px;
+            font-weight: normal;
+        }
+
+        .score-grade {
+            text-align: center;
+            font-weight: 600;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        .score-good {
+            color: #4CAF50;
+        }
+
+        .score-medium {
+            color: #FF9800;
+        }
+
+        .score-poor {
+            color: #F44336;
+        }
+    </style>
+</head>
+<body>
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="index.html">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">登录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card">
+                        <h2 class="text-center mb-4">英语发音评测</h2>
+                        
+                        <div id="test-area">
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <p class="fw-bold mb-0">请朗读以下句子：</p>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-sm btn-outline-primary difficulty-btn" data-level="easy">简单</button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary difficulty-btn active" data-level="medium">中等</button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary difficulty-btn" data-level="hard">困难</button>
+                                    </div>
+                                </div>
+                                <div class="sentence-card">
+                                    <p id="test-sentence" class="mb-2">加载中...</p>
+                                    <div class="translation-container" style="display: none;">
+                                        <hr class="my-2">
+                                        <p class="text-muted small mb-0"><i class="fas fa-language me-1"></i>翻译: <span id="sentence-translation"></span></p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary mt-2" id="new-sentence-btn">
+                                    <i class="fas fa-sync-alt me-1"></i>换一句
+                                </button>
+                                
+                                <div class="d-flex gap-2 mb-3">
+                                    <button id="record-btn" class="action-btn">
+                                        <i class="fas fa-microphone me-2"></i>开始录音
+                                    </button>
+                                    <button id="stop-btn" class="action-btn" style="display: none;">
+                                        <i class="fas fa-stop-circle me-2"></i>停止录音
+                                    </button>
+                                </div>
+                                
+                                <div id="recording-status" class="text-muted small mb-3" style="display: none;">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-circle text-danger me-2"></i>
+                                        <span>录音中... (请朗读上方句子)</span>
+                                    </div>
+                                    
+                                    <div class="volume-container">
+                                        <div id="volume-visualization" class="volume-bar"></div>
+                                    </div>
+                                    
+                                    <div class="progress-container">
+                                        <div id="recording-progress-bar" class="progress-bar"></div>
+                                    </div>
+                                    <div class="text-end text-muted small">最长录音时间: 10秒</div>
+                                </div>
+                                
+                                <div id="processing-status" class="text-muted small mb-3" style="display: none;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                                        <span>正在分析您的发音...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="result-area" style="display: none;">
+                            <h4 class="mb-4">发音评测结果</h4>
+                            
+                            <div class="score-card mb-4">
+                                <div class="score-circle">
+                                    <div>
+                                        <span id="total-score">0</span>
+                                        <span class="score-unit">分</span>
+                                    </div>
+                                </div>
+                                <div class="score-label">总分</div>
+                                <div class="score-grade" id="score-grade">良好</div>
+                            </div>
+                            
+                            <div class="alert alert-info mb-3">
+                                <i class="fas fa-info-circle me-2"></i>
+                                详细分数说明：
+                                <ul class="mb-0 mt-1">
+                                    <li><strong>准确度</strong>：发音的准确程度</li>
+                                    <li><strong>流利度</strong>：语速和停顿的自然程度</li>
+                                    <li><strong>完整度</strong>：句子的完整性</li>
+                                    <li><strong>标准度</strong>：发音的标准程度</li>
+                                </ul>
+                            </div>
+                            
+                            <h5 class="mb-3">详细评分</h5>
+                            <div class="row mb-4">
+                                <div class="col-6 col-md-3 mb-3">
+                                    <div class="detail-card">
+                                        <div class="detail-label">准确度</div>
+                                        <div class="detail-value" id="accuracy-score">0%</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3 mb-3">
+                                    <div class="detail-card">
+                                        <div class="detail-label">流利度</div>
+                                        <div class="detail-value" id="fluency-score">0%</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3 mb-3">
+                                    <div class="detail-card">
+                                        <div class="detail-label">完整度</div>
+                                        <div class="detail-value" id="integrity-score">0%</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3 mb-3">
+                                    <div class="detail-card">
+                                        <div class="detail-label">标准度</div>
+                                        <div class="detail-value" id="standard-score">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h5 class="mb-3">发音问题分析</h5>
+                            <div id="word-issues-container" class="mb-4">
+                                <!-- 单词问题将在这里动态添加 -->
+                            </div>
+                            
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">录音回放</h5>
+                                    <audio id="recording-playback-result" class="audio-player" controls></audio>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">改进建议</h5>
+                                    <div id="improvement-suggestions">
+                                        <!-- 动态生成建议 -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex gap-3">
+                                <button id="retry-btn" class="action-btn w-50">
+                                    重新录音
+                                    <i class="fas fa-redo ms-2"></i>
+                                </button>
+                                <button id="back-btn" class="action-btn outline-btn w-50" onclick="window.location.href='Englishlevels.html'">
+                                    返回测试
+                                    <i class="fas fa-arrow-left ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // 如果CDN加载失败，尝试动态加载
+        if (!window.Swal) {
+            const script = document.createElement('script');
+            script.src = 'https://unpkg.com/sweetalert2@11';
+            document.head.appendChild(script);
+        }
+    </script>
+    <script>
+        // 使用立即执行函数将所有内容包装起来
+        (function() {
+            // 全局变量
+            var mediaRecorder = null;
+            var audioChunks = [];
+            var frameCount = 0;
+            var recordingStartTime = 0;
+            var progressInterval = null;
+            var visualizationInterval = null;
+            var audioContext = null;
+            var analyser = null;
+            var dataArray = null;
+            var MAX_RECORDING_TIME = 10000; // 最大录音时间10秒
+            var currentSentence = null;
+            
+            // 声明所有函数
+            // 获取随机句子
+            var getRandomSentence = function(level) {
+                level = level || 'medium';
+                try {
+                    console.log(`正在获取${level}难度的随机句子...`);
+                    return fetch(`/api/sentences/random?level=${level}`)
+                        .then(function(response) {
+                            if (!response.ok) {
+                                throw new Error('获取句子失败');
+                            }
+                            return response.json();
+                        })
+                        .then(function(data) {
+                            console.log('获取到随机句子:', data);
+                            
+                            // 更新UI显示随机句子
+                            document.getElementById('test-sentence').textContent = data.sentence;
+                            
+                            // 保存当前句子用于评分
+                            currentSentence = data.sentence;
+                            
+                            return data;
+                        })
+                        .catch(function(error) {
+                            console.error('获取随机句子错误:', error);
+                            
+                            // 使用备用句子
+                            var fallbackSentence = {
+                                id: 0,
+                                sentence: "Please repeat this sentence for pronunciation practice.",
+                                translation: "请重复这个句子进行发音练习。",
+                                difficulty: level
+                            };
+                            
+                            // 更新UI显示备用句子
+                            document.getElementById('test-sentence').textContent = fallbackSentence.sentence;
+                            currentSentence = fallbackSentence.sentence;
+                            
+                            // 显示错误提示但使用备用句子继续
+                            if (window.Swal) {
+                                Swal.fire({
+                                    title: '提示',
+                                    text: '无法获取随机句子，已使用备用句子',
+                                    icon: 'info',
+                                    confirmButtonText: '确定'
+                                });
+                            } else {
+                                alert('无法获取随机句子，已使用备用句子');
+                            }
+                            
+                            return fallbackSentence;
+                        });
+                } catch (e) {
+                    console.error("getRandomSentence函数执行错误:", e);
+                    alert("获取随机句子时出错: " + e.message);
+                }
+            };
+            
+            // 开始录音
+            var startRecording = function() {
+                console.log("开始录音...");  // 添加调试日志
+                
+                // 重置变量
+                audioChunks = [];
+                frameCount = 0;
+                
+                // 获取麦克风
+                navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        channelCount: 1,
+                        sampleRate: 16000,
+                        sampleSize: 16,
+                        echoCancellation: false,
+                        noiseSuppression: false,  // 关闭噪声抑制可能提高识别率
+                        autoGainControl: false    // 关闭自动增益控制
+                    }
+                })
+                .then(function(stream) {
+                    console.log("麦克风访问成功");  // 添加调试日志
+                    
+                    // 创建MediaRecorder
+                    mediaRecorder = new MediaRecorder(stream);
+                    
+                    // 收集音频数据
+                    mediaRecorder.ondataavailable = function(event) {
+                        if (event.data.size > 0) {
+                            audioChunks.push(event.data);
+                        }
+                    };
+                    
+                    // 录音结束处理
+                    mediaRecorder.onstop = function() {
+                        console.log("录音结束，处理数据...");  // 添加调试日志
+                        processRecording();
+                    };
+                    
+                    // 设置音量可视化
+                    setupVolumeVisualization(stream);
+                    
+                    // 开始录音
+                    mediaRecorder.start(100);  // 每100ms触发一次ondataavailable事件
+                    
+                    // 记录开始时间
+                    recordingStartTime = Date.now();
+                    
+                    // 更新UI
+                    document.getElementById('record-btn').style.display = 'none';
+                    document.getElementById('stop-btn').style.display = 'inline-block';
+                    document.getElementById('recording-status').style.display = 'block';
+                    
+                    // 开始进度更新
+                    progressInterval = setInterval(updateRecordingProgress, 100);
+                })
+                .catch(function(error) {
+                    console.error("麦克风访问失败:", error);  // 添加错误日志
+                    alert("无法访问麦克风: " + error.message);
+                });
+            };
+            
+            // 停止录音
+            var stopRecording = function() {
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                    
+                    // 停止所有媒体轨道
+                    mediaRecorder.stream.getTracks().forEach(function(track) {
+                        track.stop();
+                    });
+                    
+                    // 更新UI
+                    document.getElementById('stop-btn').style.display = 'none';
+                    document.getElementById('recording-status').style.display = 'none';
+                    document.getElementById('processing-status').style.display = 'block';
+                }
+            };
+            
+            // 设置音量可视化
+            var setupVolumeVisualization = function(stream) {
+                // 创建音频上下文
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                var source = audioContext.createMediaStreamSource(stream);
+                
+                // 创建分析器
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+                
+                // 创建数据数组
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+                
+                // 开始可视化
+                visualizationInterval = setInterval(updateVolumeVisualization, 100);
+            };
+            
+            // 更新音量可视化
+            var updateVolumeVisualization = function() {
+                if (!analyser) return;
+                
+                // 获取音量数据
+                analyser.getByteFrequencyData(dataArray);
+                
+                // 计算平均音量
+                var sum = 0;
+                for (var i = 0; i < dataArray.length; i++) {
+                    sum += dataArray[i];
+                }
+                var average = sum / dataArray.length;
+                
+                // 更新可视化
+                var volumePercent = Math.min(100, average * 2); // 放大效果
+                document.getElementById('volume-visualization').style.width = volumePercent + '%';
+            };
+            
+            // 更新录音进度
+            var updateRecordingProgress = function() {
+                var elapsed = Date.now() - recordingStartTime;
+                var progress = Math.min(100, (elapsed / MAX_RECORDING_TIME) * 100);
+                
+                // 更新进度条
+                document.getElementById('recording-progress-bar').style.width = progress + '%';
+                
+                // 如果达到最大时间，自动停止
+                if (elapsed >= MAX_RECORDING_TIME) {
+                    stopRecording();
+                }
+            };
+            
+            // 处理录音
+            var processRecording = function() {
+                // 创建音频上下文
+                var audioCtx = new (window.AudioContext || window.webkitAudioContext)({
+                    sampleRate: 16000  // 强制使用16kHz采样率
+                });
+                
+                // 创建音频Blob
+                var audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                
+                console.log("原始录音大小:", audioBlob.size, "字节");
+                
+                // 转换音频格式
+                var fileReader = new FileReader();
+                fileReader.onloadend = function() {
+                    var arrayBuffer = fileReader.result;
+                    
+                    // 解码音频
+                    audioCtx.decodeAudioData(arrayBuffer)
+                        .then(function(audioBuffer) {
+                            // 获取PCM数据
+                            var pcmData = getPCMFromAudioBuffer(audioBuffer);
+                            
+                            // 创建WAV文件
+                            var wavBlob = createWavFromPCM(pcmData, 16000);
+                            
+                            console.log("转换后WAV大小:", wavBlob.size, "字节");
+                            
+                            // 创建FormData
+                            var formData = new FormData();
+                            formData.append('audio', wavBlob, 'recording.wav');
+                            var sentenceText = document.getElementById('test-sentence').textContent;
+                            console.log("发送评测文本:", sentenceText);
+                            formData.append('text', sentenceText);
+                            formData.append('language', 'en');
+                            formData.append('category', 'read_sentence');
+                            
+                            // 设置录音回放
+                            var audioURL = URL.createObjectURL(wavBlob);
+                            document.getElementById('recording-playback-result').src = audioURL;
+                            
+                            // 显示处理中状态
+                            document.getElementById('processing-status').style.display = 'block';
+                            
+                            // 发送到服务器
+                            fetch('/api/speech/evaluate', {
+                                method: 'POST',
+                                body: formData
+                            })
+                            .then(function(response) {
+                                if (!response.ok) {
+                                    return response.json().then(function(err) {
+                                        throw new Error(err.error || '评测请求失败');
+                                    });
+                                }
+                                return response.json();
+                            })
+                            .then(function(data) {
+                                // 处理评测结果
+                                handleEvaluationResult(data.result);
+                            })
+                            .catch(function(error) {
+                                console.error('评测错误:', error);
+                                alert('评测失败: ' + error.message);
+                                resetUI();
+                            });
+                        })
+                        .catch(function(error) {
+                            console.error('音频解码错误:', error);
+                            alert('音频处理失败: ' + error.message);
+                            resetUI();
+                        });
+                };
+                
+                fileReader.readAsArrayBuffer(audioBlob);
+            };
+            
+            // 获取PCM数据
+            var getPCMFromAudioBuffer = function(audioBuffer) {
+                var numOfChannels = audioBuffer.numberOfChannels;
+                var length = audioBuffer.length;
+                var pcmData = new Float32Array(length);
+                
+                // 获取第一个通道数据
+                var channelData = audioBuffer.getChannelData(0);
+                pcmData.set(channelData);
+                
+                return pcmData;
+            };
+            
+            // 创建WAV文件
+            var createWavFromPCM = function(pcmData, sampleRate) {
+                // 将Float32Array转换为Int16Array
+                var numSamples = pcmData.length;
+                var int16Data = new Int16Array(numSamples);
+                
+                for (var i = 0; i < numSamples; i++) {
+                    // 将-1.0 - 1.0的浮点数转换为-32768 - 32767的整数
+                    var s = Math.max(-1, Math.min(1, pcmData[i]));
+                    int16Data[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                }
+                
+                // 创建WAV头
+                var wavHeader = createWavHeader(numSamples, 1, sampleRate, 16);
+                
+                // 合并头和数据
+                var wavData = new Uint8Array(wavHeader.length + int16Data.length * 2);
+                wavData.set(wavHeader);
+                
+                // 添加PCM数据
+                var pcmBytes = new Uint8Array(int16Data.buffer);
+                wavData.set(pcmBytes, wavHeader.length);
+                
+                // 创建Blob
+                return new Blob([wavData], { type: 'audio/wav' });
+            };
+            
+            // 创建WAV头
+            var createWavHeader = function(numSamples, numChannels, sampleRate, bitsPerSample) {
+                var dataSize = numSamples * numChannels * bitsPerSample / 8;
+                var buffer = new ArrayBuffer(44);
+                var view = new DataView(buffer);
+                
+                // RIFF标识
+                writeString(view, 0, 'RIFF');
+                // RIFF块大小
+                view.setUint32(4, 36 + dataSize, true);
+                // WAVE标识
+                writeString(view, 8, 'WAVE');
+                // fmt子块标识
+                writeString(view, 12, 'fmt ');
+                // fmt子块大小
+                view.setUint32(16, 16, true);
+                // 音频格式（PCM = 1）
+                view.setUint16(20, 1, true);
+                // 通道数
+                view.setUint16(22, numChannels, true);
+                // 采样率
+                view.setUint32(24, sampleRate, true);
+                // 字节率
+                view.setUint32(28, sampleRate * numChannels * bitsPerSample / 8, true);
+                // 块对齐
+                view.setUint16(32, numChannels * bitsPerSample / 8, true);
+                // 每个样本的位数
+                view.setUint16(34, bitsPerSample, true);
+                // data子块标识
+                writeString(view, 36, 'data');
+                // data子块大小
+                view.setUint32(40, dataSize, true);
+                
+                return new Uint8Array(buffer);
+            };
+            
+            // 写入字符串到DataView
+            var writeString = function(view, offset, string) {
+                for (var i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+            
+            // 处理评测结果
+            var handleEvaluationResult = function(resultXml) {
+                try {
+                    console.log("收到评测结果XML:", resultXml);
+                    
+                    // 解析XML结果
+                    var parser = new DOMParser();
+                    var xmlDoc = parser.parseFromString(resultXml, "text/xml");
+                    
+                    // 检查XML解析错误
+                    var parseError = xmlDoc.getElementsByTagName('parsererror');
+                    if (parseError.length > 0) {
+                        throw new Error('XML解析错误: ' + parseError[0].textContent);
+                    }
+                    
+                    // 获取评测结果
+                    var readSentence = xmlDoc.getElementsByTagName('read_sentence')[0];
+                    
+                    if (!readSentence) {
+                        throw new Error('无法解析评测结果: 未找到read_sentence标签');
+                    }
+                    
+                    // 获取read_chapter元素
+                    var readChapter = xmlDoc.getElementsByTagName('read_chapter')[0];
+                    if (!readChapter) {
+                        throw new Error('无法解析评测结果: 未找到read_chapter标签');
+                    }
+                    
+                    // 从read_chapter获取分数
+                    var totalScore = readChapter.getAttribute('total_score') || '0';
+                    var accuracyScore = readChapter.getAttribute('accuracy_score') || '0';
+                    var fluencyScore = readChapter.getAttribute('fluency_score') || '0';
+                    var integrityScore = readChapter.getAttribute('integrity_score') || '0';
+                    var standardScore = readChapter.getAttribute('standard_score') || '0';
+                    
+                    console.log("原始分数:", {
+                        totalScore,
+                        accuracyScore,
+                        fluencyScore,
+                        integrityScore,
+                        standardScore
+                    });
+                    
+                    // 显示总分 - 将分数乘以20以转换为100分制
+                    var totalScoreNum = parseFloat(totalScore);
+                    var displayScore = isNaN(totalScoreNum) ? 0 : Math.round(totalScoreNum * 20);
+                    document.getElementById('total-score').textContent = displayScore;
+                    
+                    // 显示详细分数 - 同样乘以20
+                    document.getElementById('accuracy-score').textContent = 
+                        Math.round(parseFloat(accuracyScore) * 20 || 0) + '%';
+                    document.getElementById('fluency-score').textContent = 
+                        Math.round(parseFloat(fluencyScore) * 20 || 0) + '%';
+                    document.getElementById('integrity-score').textContent = 
+                        Math.round(parseFloat(integrityScore) * 20 || 0) + '%';
+                    document.getElementById('standard-score').textContent = 
+                        Math.round(parseFloat(standardScore) * 20 || 0) + '%';
+                    
+                    // 获取单词问题
+                    var words = xmlDoc.getElementsByTagName('word');
+                    var wordIssuesContainer = document.getElementById('word-issues-container');
+                    wordIssuesContainer.innerHTML = '';
+                    
+                    var hasIssues = false;
+                    
+                    for (var i = 0; i < words.length; i++) {
+                        var word = words[i];
+                        var content = word.getAttribute('content');
+                        
+                        // 跳过sil（静音）标记
+                        if (content === 'sil') continue;
+                        
+                        var wordScore = word.getAttribute('total_score') || '0';
+                        var scoreValue = parseFloat(wordScore);
+                        
+                        // 将分数乘以20转换为100分制
+                        var displayWordScore = isNaN(scoreValue) ? 0 : Math.round(scoreValue * 20);
+                        
+                        // 只显示得分低于80的单词
+                        if (isNaN(scoreValue) || displayWordScore < 80) {
+                            hasIssues = true;
+                            
+                            var wordIssue = document.createElement('div');
+                            wordIssue.className = 'word-issue';
+                            wordIssue.innerHTML = `
+                                <div class="word-text">${content}</div>
+                                <div class="word-score">准确度: ${displayWordScore}%</div>
+                            `;
+                            
+                            wordIssuesContainer.appendChild(wordIssue);
+                        }
+                    }
+                    
+                    // 如果没有问题单词，显示一条消息
+                    if (!hasIssues) {
+                        wordIssuesContainer.innerHTML = '<div class="alert alert-success">发音良好，没有发现明显问题</div>';
+                    }
+                    
+                    // 显示结果
+                    document.getElementById('test-area').style.display = 'none';
+                    document.getElementById('processing-status').style.display = 'none';
+                    document.getElementById('result-area').style.display = 'block';
+                    
+                    // 根据分数设置颜色
+                    var scoreCircle = document.querySelector('.score-circle');
+                    if (scoreCircle) {
+                        scoreCircle.innerHTML = `
+                            <div>
+                                <span id="total-score">${displayScore}</span>
+                                <span class="score-unit">分</span>
+                            </div>
+                        `;
+                        
+                        scoreCircle.className = 'score-circle'; // 重置类
+                        if (displayScore < 60) {
+                            scoreCircle.classList.add('score-low');
+                        } else if (displayScore < 80) {
+                            scoreCircle.classList.add('score-medium');
+                        } else {
+                            scoreCircle.classList.add('score-high');
+                        }
+                    }
+                    
+                    // 设置评分等级
+                    var scoreGrade = document.getElementById('score-grade');
+                    if (scoreGrade) {
+                        if (displayScore < 60) {
+                            scoreGrade.textContent = '需要提高';
+                            scoreGrade.className = 'score-grade score-poor';
+                        } else if (displayScore < 80) {
+                            scoreGrade.textContent = '良好';
+                            scoreGrade.className = 'score-grade score-medium';
+                        } else {
+                            scoreGrade.textContent = '优秀';
+                            scoreGrade.className = 'score-grade score-good';
+                        }
+                    }
+                    
+                    // 生成改进建议
+                    var suggestionsContainer = document.getElementById('improvement-suggestions');
+                    if (suggestionsContainer) {
+                        var suggestions = [];
+                        
+                        if (parseFloat(accuracyScore) < 3) {
+                            suggestions.push('注意单词发音的准确性，可以使用发音词典查看标准发音');
+                        }
+                        
+                        if (parseFloat(fluencyScore) < 3) {
+                            suggestions.push('提高语速的流畅性，注意句子的自然停顿');
+                        }
+                        
+                        if (parseFloat(integrityScore) < 3) {
+                            suggestions.push('确保朗读完整句子，不要漏词或添加额外的词');
+                        }
+                        
+                        if (parseFloat(standardScore) < 3) {
+                            suggestions.push('练习标准的英语发音，可以模仿英语母语者的发音');
+                        }
+                        
+                        if (suggestions.length > 0) {
+                            var suggestionsList = document.createElement('ul');
+                            suggestions.forEach(function(suggestion) {
+                                var li = document.createElement('li');
+                                li.textContent = suggestion;
+                                suggestionsList.appendChild(li);
+                            });
+                            suggestionsContainer.appendChild(suggestionsList);
+                        } else {
+                            suggestionsContainer.innerHTML = '<div class="alert alert-success">您的发音很好，继续保持！</div>';
+                        }
+                    }
+                    
+                } catch (error) {
+                    console.error('解析评测结果错误:', error);
+                    alert('解析评测结果失败: ' + error.message);
+                    resetUI();
+                }
+            };
+            
+            // 重置UI
+            var resetUI = function() {
+                document.getElementById('record-btn').style.display = 'inline-block';
+                document.getElementById('stop-btn').style.display = 'none';
+                document.getElementById('recording-status').style.display = 'none';
+                document.getElementById('processing-status').style.display = 'none';
+            };
+            
+            // 重新录音
+            var retryRecording = function() {
+                document.getElementById('test-area').style.display = 'block';
+                document.getElementById('result-area').style.display = 'none';
+                resetUI();
+            };
+            
+            // 将所有函数暴露到全局作用域
+            window.getRandomSentence = getRandomSentence;
+            window.startRecording = startRecording;
+            window.stopRecording = stopRecording;
+            window.resetUI = resetUI;
+            window.retryRecording = retryRecording;
+            
+            // 页面加载完成后的处理
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('页面加载完成，准备就绪');
+                
+                // 检查浏览器支持
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    alert('您的浏览器不支持录音功能，请使用Chrome、Firefox或Edge最新版本');
+                    var recordBtn = document.getElementById('record-btn');
+                    if (recordBtn) {
+                        recordBtn.disabled = true;
+                    }
+                }
+                
+                // 获取随机句子
+                getRandomSentence('medium');
+                
+                // 添加难度选择事件
+                var difficultyButtons = document.querySelectorAll('.difficulty-btn');
+                if (difficultyButtons) {
+                    difficultyButtons.forEach(function(btn) {
+                        btn.addEventListener('click', function() {
+                            var level = this.getAttribute('data-level');
+                            getRandomSentence(level);
+                            
+                            // 更新按钮状态
+                            difficultyButtons.forEach(function(b) {
+                                b.classList.remove('active');
+                            });
+                            this.classList.add('active');
+                        });
+                    });
+                }
+                
+                // 添加按钮事件监听器
+                var recordBtn = document.getElementById('record-btn');
+                if (recordBtn) {
+                    recordBtn.addEventListener('click', startRecording);
+                }
+                
+                var stopBtn = document.getElementById('stop-btn');
+                if (stopBtn) {
+                    stopBtn.addEventListener('click', stopRecording);
+                }
+                
+                var newSentenceBtn = document.getElementById('new-sentence-btn');
+                if (newSentenceBtn) {
+                    newSentenceBtn.addEventListener('click', function() {
+                        var activeBtn = document.querySelector('.difficulty-btn.active');
+                        var level = activeBtn ? activeBtn.getAttribute('data-level') : 'medium';
+                        getRandomSentence(level);
+                    });
+                }
+                
+                var retryBtn = document.getElementById('retry-btn');
+                if (retryBtn) {
+                    retryBtn.addEventListener('click', retryRecording);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

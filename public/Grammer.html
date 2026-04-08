@@ -1,0 +1,3354 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语法学习中心</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/grammer.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="#">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav" style="align-items: normal;">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login.html">
+                            <span class="hover-effect"></span>
+                            登录
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register.html">
+                            <span class="hover-effect"></span>
+                            注册
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+    
+    <!-- 添加导航栏交互效果的脚本 -->
+    <script>
+        // 导航栏滚动效果
+        let lastScrollTop = 0;
+        let isNavbarVisible = true;
+        
+        window.addEventListener('scroll', function() {
+            const currentScrollTop = window.scrollY;
+            const navbar = document.querySelector('.dazzling-navbar');
+            
+            if (!navbar) return;
+            
+            // 添加导航栏缩小效果
+            if (currentScrollTop > 50) {
+                navbar.classList.add('navbar-shrink');
+            } else {
+                navbar.classList.remove('navbar-shrink');
+            }
+            
+            // 添加导航栏收起和显示的逻辑
+            if (currentScrollTop > lastScrollTop && currentScrollTop > 200) {
+                // 向下滚动且超过200px时隐藏导航栏
+                if (isNavbarVisible) {
+                    navbar.classList.add('navbar-hidden');
+                    isNavbarVisible = false;
+                }
+            } else {
+                // 向上滚动时显示导航栏
+                if (!isNavbarVisible) {
+                    navbar.classList.remove('navbar-hidden');
+                    isNavbarVisible = true;
+                }
+            }
+            
+            lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop; // 避免负值
+        });
+        
+        // 为当前页面导航项添加active类
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname;
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage || 
+                    (currentPage === '/' && link.getAttribute('href') === '/index.html')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 添加链接hover特效
+            const links = document.querySelectorAll('.dazzling-navbar .nav-link');
+            links.forEach(link => {
+                link.addEventListener('mouseenter', function(e) {
+                    const hoverEffect = this.querySelector('.hover-effect');
+                    if (hoverEffect) {
+                        const rect = this.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        hoverEffect.style.left = `${x}px`;
+                        hoverEffect.style.top = `${y}px`;
+                    }
+                });
+            });
+            
+            // 初始化光标跟踪效果
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            
+            if (cursorDot && cursorOutline && window.innerWidth > 991) {
+                document.addEventListener('mousemove', function(e) {
+                    if (!cursorDot.style.opacity) {
+                        cursorDot.style.opacity = '1';
+                        cursorOutline.style.opacity = '1';
+                    }
+                    
+                    // 使用requestAnimationFrame来优化性能
+                    window.requestAnimationFrame(function() {
+                        cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                        cursorOutline.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                    });
+                });
+                
+                // 鼠标进入链接时的效果
+                document.querySelectorAll('a, button').forEach(item => {
+                    item.addEventListener('mouseenter', function() {
+                        cursorOutline.style.width = '60px';
+                        cursorOutline.style.height = '60px';
+                        cursorDot.style.backgroundColor = '#0056b3';
+                    });
+                    
+                    item.addEventListener('mouseleave', function() {
+                        cursorOutline.style.width = '40px';
+                        cursorOutline.style.height = '40px';
+                        cursorDot.style.backgroundColor = '#007bff';
+                    });
+                });
+                
+                // 鼠标离开页面时隐藏
+                document.addEventListener('mouseleave', function() {
+                    cursorDot.style.opacity = '0';
+                    cursorOutline.style.opacity = '0';
+                });
+                
+                // 鼠标进入页面时显示
+                document.addEventListener('mouseenter', function() {
+                    cursorDot.style.opacity = '1';
+                    cursorOutline.style.opacity = '1';
+                });
+            }
+        });
+    </script>
+
+    <!-- 顶部英雄区域 -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-start">
+                <div class="text-start">
+                    <h1 class="hero-title">语法学习中心</h1>
+                    <p class="hero-subtitle">掌握语法，提升英语水平</p>
+                </div>
+                <div class="hero-icons ms-5">
+                    <div class="merged-icon">
+                        <i class="fas fa-book-open book-icon"></i>
+                        <i class="fas fa-trophy trophy-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 搜索区域 -->
+        <div class="search-section">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="input-group">
+                        <input type="text" class="form-control search-input" placeholder="搜索语法知识...">
+                        <button class="btn btn-primary" style="border-radius: 0 25px 25px 0;">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加新的进度条部分 -->
+        <div class="progress-outer-container">
+            <i class="fas fa-star side-star left"></i>
+            <i class="fas fa-star side-star right"></i>
+            <div class="progress-container">
+                <div class="progress-header">
+                    <div class="progress-title">
+                        <i class="fas fa-medal"></i>
+                        学习进度
+                    </div>
+                    <div class="progress-percentage">0%</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .progress-section {
+                margin-top: 20px;
+                margin-bottom: 30px;
+                padding: 0 20px;
+            }
+
+            .progress-header h5 {
+                color: #2c3e50;
+                font-weight: 600;
+            }
+
+            .progress-percentage {
+                color: #27ae60;
+                font-weight: 600;
+                font-size: 1rem;
+            }
+
+            .custom-progress {
+                width: 100%;
+                height: 12px;
+                background-color: #f0f3f6;
+                border-radius: 6px;
+                overflow: hidden;
+                box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+            }
+
+            .custom-progress-bar {
+                width: 0%;
+                height: 100%;
+                background: linear-gradient(90deg, #2ecc71, #27ae60);
+                transition: width 0.6s ease;
+                border-radius: 6px;
+            }
+        </style>
+
+        <script>
+        // 添加进度管理系统
+        const progressManager = {
+            totalExercises: 0,
+            completedExercises: 0,
+            progressBar: null,
+            progressText: null,
+
+            init() {
+                this.progressBar = document.getElementById('learningProgress');
+                this.progressText = document.getElementById('progressPercentage');
+                
+                // 计算总题目数（所有游戏的题目总和）
+                this.totalExercises = 
+                    (advancedReportedSpeeches ? advancedReportedSpeeches.length : 0) + 
+                    (mixedTenseChallenges ? mixedTenseChallenges.length : 0) + 
+                    (contextChallenges ? contextChallenges.length : 0);
+                
+                // 从 sessionStorage 恢复进度或初始化为0
+                this.completedExercises = parseInt(sessionStorage.getItem('completedExercises')) || 0;
+                this.updateProgress();
+            },
+
+            incrementProgress() {
+                this.completedExercises++;
+                sessionStorage.setItem('completedExercises', this.completedExercises);
+                this.updateProgress();
+            },
+
+            updateProgress() {
+                const percentage = Math.min((this.completedExercises / this.totalExercises) * 100, 100);
+                this.progressBar.style.width = `${percentage}%`;
+                this.progressText.textContent = `${Math.round(percentage)}%`;
+                
+                // 当进度达到100%时显示祝贺信息
+                if (percentage === 100) {
+                    setTimeout(() => {
+                        alert('恭喜！你已完成所有练习！🎉');
+                    }, 500);
+                }
+            }
+        };
+
+        // 在页面加载时初始化进度条
+        document.addEventListener('DOMContentLoaded', function() {
+            progressManager.init();
+        });
+
+        // 修改游戏检查答案的函数，添加进度更新
+        function initAdvancedReportedGame() {
+            // ... existing code ...
+            
+            checkButton.onclick = () => {
+                const speech = advancedReportedSpeeches[currentSpeech];
+                const userAnswer = answerInput.value.trim().toLowerCase();
+                const correctAnswer = speech.reported.toLowerCase();
+
+                if (calculateSimilarity(userAnswer, correctAnswer) > 0.8) {
+                    const score = parseInt(scoreElement.textContent);
+                    scoreElement.textContent = score + 15;
+                    progressManager.incrementProgress(); // 更新进度
+                    alert('很好！你的转换非常准确！');
+                    currentSpeech = (currentSpeech + 1) % advancedReportedSpeeches.length;
+                    loadSpeech();
+                } else {
+                    alert('请继续尝试！注意时态和人称的变化。');
+                }
+            };
+        }
+
+        function initMixedTenseGame() {
+            // ... existing code ...
+            
+            function checkTenseAnswer(selectedIndex) {
+                const challenge = mixedTenseChallenges[currentChallenge];
+                const option = challenge.options[selectedIndex];
+
+                if (option.correct) {
+                    progressManager.incrementProgress(); // 更新进度
+                    explanationElement.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            正确！${option.explanation}
+                        </div>
+                    `;
+                    setTimeout(() => {
+                        currentChallenge = (currentChallenge + 1) % mixedTenseChallenges.length;
+                        loadChallenge();
+                    }, 2000);
+                } else {
+                    explanationElement.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle"></i>
+                            不正确。${option.explanation}
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function initContextGame() {
+            // ... existing code ...
+            
+            checkButton.onclick = () => {
+                const challenge = contextChallenges[currentContext];
+                const userAnswer = answerInput.value.trim();
+                const correctAnswer = challenge.originalDialog;
+
+                if (calculateSimilarity(userAnswer, correctAnswer) > 0.7) {
+                    progressManager.incrementProgress(); // 更新进度
+                    alert('很好！你成功还原了对话！以下是一些关键点：\n' + challenge.hints.join('\n'));
+                    currentContext = (currentContext + 1) % contextChallenges.length;
+                    loadContext();
+                } else {
+                    alert('继续尝试！提示：\n' + challenge.hints.join('\n'));
+                }
+            };
+        }
+        </script>
+
+        <!-- 主要内容区域 -->
+        <ul class="nav nav-pills mb-4 justify-content-center" id="grammarTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tenses">时态</button>
+                </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#voices">语态</button>
+                </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#modals">情态动词</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#conditionals">条件句</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#questions">疑问句</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#reported">间接引语</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="grammarTabContent">
+            <!-- 时态内容 -->
+            <div class="tab-pane fade show active" id="tenses" role="tabpanel">
+                <!-- 修改时态转换挑战的HTML结构 -->
+                <div class="tenses-module">
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-trophy me-2"></i>
+                                时态转换挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <!-- 现有的游戏内容，添加新的类名 -->
+                            <div class="score-display mb-3">
+                                <i class="fas fa-star"></i>
+                                得分：<span id="score">0</span>
+                            </div>
+                            
+                            <div class="progress-indicator">
+                                <div class="progress-dot active"></div>
+                                <div class="progress-dot"></div>
+                                <div class="progress-dot"></div>
+                                <div class="progress-dot"></div>
+                            </div>
+
+                            <div class="sentence-display" id="originalSentence">
+                                <div class="sentences-container">
+                                    <!-- 添加5道新的练习题 -->
+                                    <div class="sentence-item" data-index="0">
+                                        <p class="original-text">I (study) English every day.</p>
+                                        <div class="answers" style="display: none;">
+                                            <span data-tense="present">study</span>
+                                            <span data-tense="past">studied</span>
+                                            <span data-tense="future">will study</span>
+                                            <span data-tense="present-perfect">have studied</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="sentence-item" data-index="1">
+                                        <p class="original-text">She (write) three letters yesterday.</p>
+                                        <div class="answers" style="display: none;">
+                                            <span data-tense="present">writes</span>
+                                            <span data-tense="past">wrote</span>
+                                            <span data-tense="future">will write</span>
+                                            <span data-tense="present-perfect">has written</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="sentence-item" data-index="2">
+                                        <p class="original-text">They (finish) the project by next week.</p>
+                                        <div class="answers" style="display: none;">
+                                            <span data-tense="present">finish</span>
+                                            <span data-tense="past">finished</span>
+                                            <span data-tense="future">will finish</span>
+                                            <span data-tense="present-perfect">have finished</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="sentence-item" data-index="3">
+                                        <p class="original-text">He (live) in London since 2010.</p>
+                                        <div class="answers" style="display: none;">
+                                            <span data-tense="present">lives</span>
+                                            <span data-tense="past">lived</span>
+                                            <span data-tense="future">will live</span>
+                                            <span data-tense="present-perfect">has lived</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="sentence-item" data-index="4">
+                                        <p class="original-text">The students (take) the exam next month.</p>
+                                        <div class="answers" style="display: none;">
+                                            <span data-tense="present">take</span>
+                                            <span data-tense="past">took</span>
+                                            <span data-tense="future">will take</span>
+                                            <span data-tense="present-perfect">have taken</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tense-options">
+                                <!-- 将现有的按钮类名改为tense-button -->
+                                <button class="tense-button" onclick="checkTense('present')">一般现在时</button>
+                                <button class="tense-button" onclick="checkTense('past')">一般过去时</button>
+                                <button class="tense-button" onclick="checkTense('future')">一般将来时</button>
+                                <button class="tense-button" onclick="checkTense('present-perfect')">现在完成时</button>
+                            </div>
+
+                            <div class="answer-section">
+                                <input type="text" class="form-control answer-input" id="answerInput" placeholder="输入你的答案...">
+                                <button class="btn btn-primary w-100 mt-3" id="checkAnswerBtn" disabled>
+                                    <i class="fas fa-check me-2"></i>检查答案
+                                </button>
+                            </div>
+
+                            <div id="resultMessage" class="result-message"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 修改时态记忆配对部分 -->
+                <div class="memory-game-section mb-4">
+                    <div class="card">
+                        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">时态记忆配对</h4>
+                            <span class="badge bg-light text-dark">总分：<span id="memoryGameScore">0</span>/50分</span>
+                        </div>
+                        <div class="card-body">
+                            <!-- 时态配对游戏说明 -->
+                            <div class="alert alert-info mb-4">
+                                <h5 class="alert-heading">游戏说明</h5>
+                                <p class="mb-0">完成以下三个训练环节，每个环节满分可获得相应分数：</p>
+                                <ul class="mb-0">
+                                    <li>记忆配对（20分）：翻转卡片找到匹配的时态对</li>
+                                    <li>时态连线（15分）：将句子与正确的时态形式连接</li>
+                                    <li>时态排序（15分）：按时间顺序排列不同时态的句子</li>
+            </ul>
+        </div>
+
+                            <!-- 记忆配对游戏区域 -->
+                            <div class="memory-game-container mb-4">
+                                <h5 class="text-center mb-3">第一关：记忆配对（20分）</h5>
+                                
+                                <!-- 添加开始游戏区域 -->
+                                <div class="game-controls text-center mb-3">
+                                    <button id="startMemoryGame" class="btn btn-primary">
+                                        <i class="fas fa-play"></i> 开始游戏
+                                    </button>
+                                    <div class="timer-display mt-2">
+                                        剩余时间：<span id="timer">5:00</span>
+    </div>
+                                </div>
+
+                                <!-- 原有的卡片区域添加遮罩 -->
+                                <div id="memoryGameArea" style="position: relative;">
+                                    <div id="gameOverlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+                                        background: rgba(0,0,0,0.1); backdrop-filter: blur(3px); z-index: 10; 
+                                        display: flex; align-items: center; justify-content: center;">
+                                        <h3 class="text-white">点击"开始游戏"开始挑战</h3>
+    </div>
+                                    <div class="memory-cards" id="memoryGame">
+                                        <!-- 第一对 -->
+                                        <div class="memory-card" data-pair="1">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">I study English</div>
+            </div>
+        </div>
+                                        <div class="memory-card" data-pair="1">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">I am studying English</div>
+            </div>
+        </div>
+                                        
+                                        <!-- 第二对 -->
+                                        <div class="memory-card" data-pair="2">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">She wrote a letter</div>
+            </div>
+        </div>
+                                        <div class="memory-card" data-pair="2">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">She was writing a letter</div>
+    </div>
+                                        </div>
+                                        
+                                        <!-- 第三对 -->
+                                        <div class="memory-card" data-pair="3">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">They will go to school</div>
+                                            </div>
+                                        </div>
+                                        <div class="memory-card" data-pair="3">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">They are going to school</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 第四对 -->
+                                        <div class="memory-card" data-pair="4">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">He has finished work</div>
+                                            </div>
+                                        </div>
+                                        <div class="memory-card" data-pair="4">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">He finished work</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 第五对 -->
+                                        <div class="memory-card" data-pair="5">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">We had lived here</div>
+                                            </div>
+                                        </div>
+                                        <div class="memory-card" data-pair="5">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">We were living here</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 第六对 -->
+                                        <div class="memory-card" data-pair="6">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">I will have done it</div>
+                                            </div>
+                                        </div>
+                                        <div class="memory-card" data-pair="6">
+                                            <div class="card-inner">
+                                                <div class="card-front">?</div>
+                                                <div class="card-back">I am going to do it</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 修改时态连线练习部分 -->
+                            <div class="connect-game-container mb-4">
+                                <h5 class="text-center mb-3">第二关：时态连线（15分）</h5>
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="sentence-list" id="sentenceList">
+                                            <div class="sentence-item" data-sentence="1">I (write) a letter</div>
+                                            <div class="sentence-item" data-sentence="2">She (read) books</div>
+                                            <div class="sentence-item" data-sentence="3">They (play) football</div>
+                                            <div class="sentence-item" data-sentence="4">He (cook) dinner</div>
+                                            <div class="sentence-item" data-sentence="5">We (watch) a movie</div>
+                                            <div class="sentence-item" data-sentence="6">The birds (sing) in the tree</div>
+                                            <div class="sentence-item" data-sentence="7">The sun (shine) brightly</div>
+                                            <div class="sentence-item" data-sentence="8">The children (do) homework</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 text-center">
+                                        <div class="connection-lines"></div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="tense-list" id="tenseList">
+                                            <div class="tense-item" data-tense="1">am writing</div>
+                                            <div class="tense-item" data-tense="2">is reading</div>
+                                            <div class="tense-item" data-tense="3">are playing</div>
+                                            <div class="tense-item" data-tense="4">is cooking</div>
+                                            <div class="tense-item" data-tense="5">are watching</div>
+                                            <div class="tense-item" data-tense="6">are singing</div>
+                                            <div class="tense-item" data-tense="7">is shining</div>
+                                            <div class="tense-item" data-tense="8">are doing</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 添加重置和打乱按钮 -->
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-outline-primary me-2" onclick="shuffleLists()">
+                                        <i class="fas fa-random"></i> 重新打乱
+    </button>
+                                    <button class="btn btn-outline-secondary" onclick="resetConnections()">
+                                        <i class="fas fa-redo"></i> 重置连线
+    </button>
+                                </div>
+</div>
+
+                            <!-- 时态排序练习 -->
+                            <div class="sequence-game-container">
+                                <h5 class="text-center mb-3">第三关：时态排序（15分）</h5>
+                                <div class="sequence-controls mb-3">
+                                    <button class="btn btn-outline-primary btn-sm me-2" onclick="shuffleSequence()">
+                                        <i class="fas fa-random"></i> 打乱顺序
+    </button>
+                                    <button class="btn btn-outline-success btn-sm" onclick="checkSequence()">
+                                        <i class="fas fa-check"></i> 检查顺序
+    </button>
+                                </div>
+                                <div class="sequence-items" id="sequenceGame">
+                                    <div class="sequence-item" draggable="true" data-order="1">
+                                        <div class="d-flex align-items-center">
+                                            <span class="handle me-2"><i class="fas fa-grip-vertical"></i></span>
+                                            <span>I visited Paris last year. (过去时)</span>
+                                            <div class="sequence-controls ms-auto">
+                                                <button class="btn btn-sm btn-outline-secondary me-1" onclick="moveUp(this)">
+                                                    <i class="fas fa-arrow-up"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary" onclick="moveDown(this)">
+                                                    <i class="fas fa-arrow-down"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sequence-item" draggable="true" data-order="2">
+                                        <div class="d-flex align-items-center">
+                                            <span class="handle me-2"><i class="fas fa-grip-vertical"></i></span>
+                                            <span>I am visiting Paris now. (现在进行时)</span>
+                                            <div class="sequence-controls ms-auto">
+                                                <button class="btn btn-sm btn-outline-secondary me-1" onclick="moveUp(this)">
+                                                    <i class="fas fa-arrow-up"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary" onclick="moveDown(this)">
+                                                    <i class="fas fa-arrow-down"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sequence-item" draggable="true" data-order="3">
+                                        <div class="d-flex align-items-center">
+                                            <span class="handle me-2"><i class="fas fa-grip-vertical"></i></span>
+                                            <span>I will visit Paris next year. (将来时)</span>
+                                            <div class="sequence-controls ms-auto">
+                                                <button class="btn btn-sm btn-outline-secondary me-1" onclick="moveUp(this)">
+                                                    <i class="fas fa-arrow-up"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary" onclick="moveDown(this)">
+                                                    <i class="fas fa-arrow-down"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        </div>
+</div>
+
+                <!-- 原有的时态卡片内容 -->
+                <div class="row">
+                    <!-- ... existing tenses cards ... -->
+                </div>
+    </div>
+
+            <!-- 语态内容 -->
+            <div class="tab-pane fade" id="voices" role="tabpanel">
+                <!-- 添加主动被动语态转换游戏 -->
+                <div class="voice-game-section mb-4">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0">主动被动语态转换挑战</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="voice-game">
+                                <p class="sentence-display" id="voiceSentence">Tom writes a letter.</p>
+                                <div class="voice-input mt-3">
+                                    <input type="text" class="form-control" id="voiceAnswer" placeholder="将句子转换为被动语态...">
+                                    <button class="btn btn-success mt-2" onclick="checkVoiceAnswer()">检查答案</button>
+                                </div>
+                                <div class="hint-section mt-2">
+                                    <button class="btn btn-outline-info btn-sm" onclick="showHint()">提示</button>
+                                    <p class="hint-text mt-2" id="hintText" style="display: none;"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    </div>
+
+                <!-- 添加语态拖拽练习 -->
+                <div class="drag-drop-section mb-4">
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h4 class="mb-0">语态结构拖拽练习</h4>
+        </div>
+                        <div class="card-body">
+                            <div class="drag-drop-container">
+                                <div class="word-bank" id="wordBank">
+                                    <!-- 单词将通过JavaScript动态生成 -->
+    </div>
+                                <div class="sentence-builder" id="sentenceBuilder">
+                                    <div class="drop-zone">拖拽单词到这里组成正确的被动语态句子</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+
+                <!-- 原有的语态卡片内容 -->
+                <div class="row">
+                    <!-- ... existing voices cards ... -->
+            </div>
+        </div>
+
+            <!-- 情态动词内容 -->
+            <div class="tab-pane fade" id="modals" role="tabpanel">
+                <!-- 情态动词游戏模块 -->
+                <div class="modals-module">
+                    <!-- 游戏1：情态动词高级应用挑战 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-brain me-2"></i>
+                                情态动词高级应用挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">挑战说明</h5>
+                                <p class="mb-0">根据语境选择最恰当的情态动词，并解释选择原因。注意情态动词的细微差别！</p>
+                            </div>
+                            <div class="score-display mb-3">
+                                <i class="fas fa-star"></i>
+                                得分：<span id="modalAdvancedScore">0</span>
+                            </div>
+                            <div class="modal-advanced-container">
+                                <div class="scenario-text p-4 bg-light rounded mb-3" id="modalScenario">
+                                    <!-- 场景描述将在这里显示 -->
+                                </div>
+                                <div class="modal-options-advanced" id="modalOptionsAdvanced">
+                                    <!-- 选项将通过JavaScript动态生成 -->
+                                </div>
+                                <div class="explanation-section mt-3" id="modalExplanation"></div>
+                            </div>
+                            <button class="btn btn-primary mt-3" id="nextModalScenario">
+                                <i class="fas fa-forward"></i> 下一个场景
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 游戏2：情态动词完形填空 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-puzzle-piece me-2"></i>
+                                情态动词完形填空
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">挑战说明</h5>
+                                <p class="mb-0">阅读短文，在空白处填入适当的情态动词及其否定形式。注意上下文的逻辑关系！</p>
+                            </div>
+                            <div class="modal-passage-container">
+                                <div class="passage p-4 bg-light rounded" id="modalPassage">
+                                    <!-- 短文将在这里显示 -->
+                                </div>
+                                <div class="answers-section mt-3" id="modalAnswers">
+                                    <!-- 答案输入区域将在这里显示 -->
+                                </div>
+                                <button class="btn btn-success mt-3" id="checkModalAnswers">
+                                    <i class="fas fa-check"></i> 检查答案
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 游戏3：情态动词错误修正 -->
+                    <div class="challenge-card">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-edit me-2"></i>
+                                情态动词错误修正
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">挑战说明</h5>
+                                <p class="mb-0">找出句子中情态动词使用的错误，并进行修正。注意情态动词的语法规则！</p>
+                            </div>
+                            <div class="error-correction-container">
+                                <div class="sentence-list" id="modalErrorSentences">
+                                    <!-- 句子将在这里显示 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    .modal-advanced-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .modal-options-advanced {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                        gap: 15px;
+                    }
+
+                    .modal-option-advanced {
+                        padding: 15px;
+                        background: white;
+                        border: 2px solid #e9ecef;
+                        border-radius: 10px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                    }
+
+                    .modal-option-advanced:hover {
+                        transform: translateY(-2px);
+                        border-color: #3498db;
+                        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+                    }
+
+                    .modal-passage-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .passage {
+                        font-size: 1.1rem;
+                        line-height: 1.8;
+                    }
+
+                    .modal-blank {
+                        border-bottom: 2px solid #3498db;
+                        padding: 0 5px;
+                        margin: 0 5px;
+                        min-width: 100px;
+                        display: inline-block;
+                    }
+
+                    .error-correction-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .error-sentence {
+                        background: #f8f9fa;
+                        padding: 15px;
+                        border-radius: 10px;
+                        margin-bottom: 15px;
+                    }
+
+                    .correction-input {
+                        width: 100%;
+                        margin-top: 10px;
+                    }
+                </style>
+
+                <script>
+                    // 情态动词高级应用挑战数据
+                    const modalAdvancedScenarios = [
+                        {
+                            scenario: "在一次重要会议上，你需要向老板提出一个建议。以下哪种表达最恰当？",
+                            options: [
+                                {
+                                    text: "You must consider my proposal.",
+                                    explanation: "过于强硬，不适合对上级使用"
+                                },
+                                {
+                                    text: "You might want to consider my proposal.",
+                                    explanation: "较为委婉，表示建议，适合职场场合"
+                                },
+                                {
+                                    text: "You can consider my proposal.",
+                                    explanation: "语气过于随意，不够正式"
+                                }
+                            ],
+                            correct: 1,
+                            explanation: "在职场环境中，对上级说话需要既委婉又专业。'might want to' 既表达了建议，又保持了礼貌。"
+                        },
+                        {
+                            scenario: "医生对一位有严重健康问题的病人说：",
+                            options: [
+                                {
+                                    text: "You should stop smoking.",
+                                    explanation: "建议语气不够强烈，考虑到健康问题的严重性"
+                                },
+                                {
+                                    text: "You must stop smoking immediately.",
+                                    explanation: "语气适当，强调事情的紧迫性和重要性"
+                                },
+                                {
+                                    text: "You might want to stop smoking.",
+                                    explanation: "语气过于柔和，不适合严重的健康问题"
+                                }
+                            ],
+                            correct: 1,
+                            explanation: "考虑到病人健康状况的严重性，医生需要使用强制性的语气。'must' 传达了紧迫性和必要性。"
+                        },
+                        {
+                            scenario: "讨论未来天气的可能性：",
+                            options: [
+                                {
+                                    text: "It will rain tomorrow.",
+                                    explanation: "表达过于确定"
+                                },
+                                {
+                                    text: "It must rain tomorrow.",
+                                    explanation: "不适合用于预测天气"
+                                },
+                                {
+                                    text: "It might rain tomorrow.",
+                                    explanation: "恰当地表达了可能性"
+                                }
+                            ],
+                            correct: 2,
+                            explanation: "预测天气时，使用 'might' 最为恰当，因为它表达了可能性而非确定性。"
+                        }
+                    ];
+
+                    // 情态动词完形填空数据
+                    const modalPassages = [
+                        {
+                            text: `Last week, Sarah _______(1) catch the early train because she had an important meeting. Unfortunately, she _______(2) find her car keys anywhere. She thought she _______(3) have left them at her friend's house the night before. She _______(4) take a taxi instead, but all the taxis were busy. Finally, she _______(5) walk to the station.`,
+                            answers: {
+                                1: "had to",
+                                2: "couldn't",
+                                3: "might",
+                                4: "could",
+                                5: "had to"
+                            },
+                            explanations: {
+                                1: "表示必要性",
+                                2: "表示无法做某事",
+                                3: "表示可能性",
+                                4: "表示一种选择",
+                                5: "表示不得不"
+                            }
+                        },
+                        {
+                            text: `Students _______(1) respect their teachers and classmates. They _______(2) use their phones during class unless it's an emergency. If they _______(3) understand something, they _______(4) ask questions. They _______(5) also help each other when needed.`,
+                            answers: {
+                                1: "should",
+                                2: "must not",
+                                3: "cannot",
+                                4: "should",
+                                5: "may"
+                            },
+                            explanations: {
+                                1: "表示应该做的事",
+                                2: "表示禁止",
+                                3: "表示无法理解",
+                                4: "表示建议",
+                                5: "表示允许"
+                            }
+                        }
+                    ];
+
+                    // 情态动词错误修正数据
+                    const modalErrorSentences = [
+                        {
+                            sentence: "He must to go to school every day.",
+                            error: "情态动词后面不需要 to",
+                            correct: "He must go to school every day."
+                        },
+                        {
+                            sentence: "You should to have told me earlier.",
+                            error: "情态动词后面不需要 to，且应该用完成时态",
+                            correct: "You should have told me earlier."
+                        },
+                        {
+                            sentence: "They must finished their homework yesterday.",
+                            error: "情态动词后面应该用动词原形",
+                            correct: "They must have finished their homework yesterday."
+                        }
+                    ];
+
+                    // 初始化所有游戏
+                    document.addEventListener('DOMContentLoaded', function() {
+                        initModalAdvancedGame();
+                        initModalPassageGame();
+                        initModalErrorGame();
+                    });
+
+                    // 情态动词高级应用挑战初始化
+                    function initModalAdvancedGame() {
+                        let currentScenario = 0;
+                        const scenarioElement = document.getElementById('modalScenario');
+                        const optionsContainer = document.getElementById('modalOptionsAdvanced');
+                        const explanationElement = document.getElementById('modalExplanation');
+                        const nextButton = document.getElementById('nextModalScenario');
+                        const scoreElement = document.getElementById('modalAdvancedScore');
+
+                        function loadScenario() {
+                            const scenario = modalAdvancedScenarios[currentScenario];
+                            scenarioElement.textContent = scenario.scenario;
+                            optionsContainer.innerHTML = '';
+                            explanationElement.innerHTML = '';
+
+                            scenario.options.forEach((option, index) => {
+                                const button = document.createElement('button');
+                                button.className = 'modal-option-advanced';
+                                button.textContent = option.text;
+                                button.onclick = () => checkModalAnswer(index);
+                                optionsContainer.appendChild(button);
+                            });
+                        }
+
+                        function checkModalAnswer(selectedIndex) {
+                            const scenario = modalAdvancedScenarios[currentScenario];
+                            const score = parseInt(scoreElement.textContent);
+
+                            if (selectedIndex === scenario.correct) {
+                                explanationElement.innerHTML = `
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle"></i>
+                                        正确！${scenario.explanation}
+                                    </div>
+                                `;
+                                scoreElement.textContent = score + 10;
+                            } else {
+                                explanationElement.innerHTML = `
+                                    <div class="alert alert-danger">
+                                        <i class="fas fa-times-circle"></i>
+                                        不太恰当。${scenario.options[selectedIndex].explanation}
+                                        <br>
+                                        正确答案：${scenario.options[scenario.correct].text}
+                                        <br>
+                                        ${scenario.explanation}
+                                    </div>
+                                `;
+                            }
+                        }
+
+                        nextButton.onclick = () => {
+                            currentScenario = (currentScenario + 1) % modalAdvancedScenarios.length;
+                            loadScenario();
+                        };
+
+                        loadScenario();
+                    }
+
+                    // 情态动词完形填空初始化
+                    function initModalPassageGame() {
+                        let currentPassage = 0;
+                        const passageElement = document.getElementById('modalPassage');
+                        const answersElement = document.getElementById('modalAnswers');
+                        const checkButton = document.getElementById('checkModalAnswers');
+
+                        function loadPassage() {
+                            const passage = modalPassages[currentPassage];
+                            let displayText = passage.text;
+                            const blanks = [];
+
+                            // 替换空格为输入框
+                            displayText = displayText.replace(/_______\((\d+)\)/g, (match, num) => {
+                                blanks.push(num);
+                                return `<input type="text" class="modal-blank" data-blank="${num}">`;
+                            });
+
+                            passageElement.innerHTML = displayText;
+                        }
+
+                        checkButton.onclick = () => {
+                            const passage = modalPassages[currentPassage];
+                            const inputs = passageElement.querySelectorAll('.modal-blank');
+                            let allCorrect = true;
+
+                            inputs.forEach(input => {
+                                const blankNum = input.dataset.blank;
+                                const userAnswer = input.value.trim().toLowerCase();
+                                const correctAnswer = passage.answers[blankNum].toLowerCase();
+
+                                if (userAnswer === correctAnswer) {
+                                    input.style.backgroundColor = '#d4edda';
+                                    input.style.borderColor = '#28a745';
+                                } else {
+                                    input.style.backgroundColor = '#f8d7da';
+                                    input.style.borderColor = '#dc3545';
+                                    allCorrect = false;
+                                }
+                            });
+
+                            if (allCorrect) {
+                                alert('太棒了！所有答案都正确！');
+                                currentPassage = (currentPassage + 1) % modalPassages.length;
+                                loadPassage();
+                            }
+                        };
+
+                        loadPassage();
+                    }
+
+                    // 情态动词错误修正初始化
+                    function initModalErrorGame() {
+                        const sentencesContainer = document.getElementById('modalErrorSentences');
+
+                        modalErrorSentences.forEach(item => {
+                            const sentenceDiv = document.createElement('div');
+                            sentenceDiv.className = 'error-sentence';
+                            sentenceDiv.innerHTML = `
+                                <p class="mb-2">${item.sentence}</p>
+                                <input type="text" class="form-control correction-input" 
+                                       placeholder="输入修正后的句子..." 
+                                       data-correct="${item.correct}">
+                                <div class="feedback mt-2"></div>
+                            `;
+                            sentencesContainer.appendChild(sentenceDiv);
+                        });
+
+                        // 添加输入检查
+                        sentencesContainer.addEventListener('input', function(e) {
+                            if (e.target.classList.contains('correction-input')) {
+                                const userAnswer = e.target.value.trim();
+                                const correctAnswer = e.target.dataset.correct;
+                                const feedbackDiv = e.target.nextElementSibling;
+
+                                if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                                    feedbackDiv.innerHTML = `
+                                        <div class="alert alert-success">
+                                            <i class="fas fa-check-circle"></i>
+                                            正确！
+                                        </div>
+                                    `;
+                                }
+                            }
+                        });
+                    }
+                </script>
+            </div>
+
+            <!-- 条件句内容 -->
+            <div class="tab-pane fade" id="conditionals" role="tabpanel">
+                <!-- 条件句游戏模块 -->
+                <div class="conditionals-module">
+                    <!-- 游戏1：条件句配对游戏 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-puzzle-piece me-2"></i>
+                                条件句配对游戏
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">游戏说明</h5>
+                                <p class="mb-0">将左侧的 if 从句与右侧对应的主句配对，完成有意义的条件句。</p>
+                            </div>
+                            <div class="score-display mb-3">
+                                <i class="fas fa-star"></i>
+                                得分：<span id="conditionalMatchScore">0</span>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="if-clauses" id="ifClauses">
+                                        <!-- if从句将通过JavaScript动态生成 -->
+                                    </div>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <div class="connection-lines"></div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="main-clauses" id="mainClauses">
+                                        <!-- 主句将通过JavaScript动态生成 -->
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary mt-3" id="resetConditionalMatch">
+                                <i class="fas fa-redo"></i> 重新开始
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 游戏2：情境选择游戏 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-lightbulb me-2"></i>
+                                条件句类型选择
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">游戏说明</h5>
+                                <p class="mb-0">根据给定的情境，选择正确的条件句类型（零条件句、第一条件句、第二条件句或第三条件句）。</p>
+                            </div>
+                            <div class="scenario-container">
+                                <div class="scenario-display p-4 bg-light rounded">
+                                    <p id="conditionalScenario" class="mb-3">Loading scenario...</p>
+                                    <div class="conditional-options" id="conditionalOptions">
+                                        <!-- 选项将通过JavaScript动态生成 -->
+                                    </div>
+                                </div>
+                                <div class="feedback mt-3" id="conditionalFeedback"></div>
+                            </div>
+                            <button class="btn btn-success mt-3" id="nextConditionalScenario">
+                                <i class="fas fa-forward"></i> 下一个情境
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 游戏3：句子完成挑战 -->
+                    <div class="challenge-card">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-pen me-2"></i>
+                                条件句完成挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">游戏说明</h5>
+                                <p class="mb-0">根据提示完成条件句。注意动词时态的正确使用！</p>
+                            </div>
+                            <div class="sentence-completion-container">
+                                <div class="sentence-prompt p-4 bg-light rounded mb-3" id="sentencePrompt">
+                                    <!-- 句子提示将通过JavaScript动态生成 -->
+                                </div>
+                                <div class="answer-section">
+                                    <input type="text" class="form-control mb-3" id="conditionalAnswer" placeholder="输入你的答案...">
+                                    <button class="btn btn-danger" id="checkConditionalAnswer">
+                                        <i class="fas fa-check"></i> 检查答案
+                                    </button>
+                                </div>
+                                <div class="hint-section mt-3">
+                                    <button class="btn btn-outline-info btn-sm" onclick="showConditionalHint()">
+                                        <i class="fas fa-lightbulb"></i> 提示
+                                    </button>
+                                    <p class="hint-text mt-2" id="conditionalHint" style="display: none;"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    /* 条件句游戏样式 */
+                    .conditionals-module {
+                        background: linear-gradient(135deg, #f6f9fc 0%, #ffffff 100%);
+                        border-radius: 20px;
+                        padding: 30px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+                    }
+
+                    .if-clauses, .main-clauses {
+                        background: white;
+                        padding: 20px;
+                        border-radius: 12px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .clause-item {
+                        background: linear-gradient(to right, #f8f9fa, #ffffff);
+                        border: 2px solid #e9ecef;
+                        border-radius: 10px;
+                        padding: 15px;
+                        margin: 10px 0;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        font-size: 1.1rem;
+                    }
+
+                    .clause-item:hover {
+                        transform: translateX(8px);
+                        border-color: #3498db;
+                        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+                    }
+
+                    .clause-item.selected {
+                        background: linear-gradient(135deg, #3498db, #2980b9);
+                        color: white;
+                        border-color: transparent;
+                    }
+
+                    .clause-item.matched {
+                        background: linear-gradient(135deg, #2ecc71, #27ae60);
+                        color: white;
+                        border-color: transparent;
+                        pointer-events: none;
+                    }
+
+                    .conditional-options {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                        gap: 10px;
+                        margin-top: 20px;
+                    }
+
+                    .conditional-option {
+                        padding: 15px;
+                        border: 2px solid #e9ecef;
+                        border-radius: 10px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        text-align: center;
+                        background: white;
+                    }
+
+                    .conditional-option:hover {
+                        transform: translateY(-2px);
+                        border-color: #3498db;
+                        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+                    }
+
+                    .conditional-option.selected {
+                        background: #3498db;
+                        color: white;
+                        border-color: transparent;
+                    }
+
+                    .sentence-completion-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .sentence-prompt {
+                        font-size: 1.2rem;
+                        color: #2c3e50;
+                        margin-bottom: 20px;
+                    }
+
+                    .hint-text {
+                        padding: 15px;
+                        background: #f8f9fa;
+                        border-left: 4px solid #17a2b8;
+                        border-radius: 4px;
+                    }
+                </style>
+
+                <script>
+                    // 条件句配对游戏数据
+                    const conditionalPairs = [
+                        {
+                            if: "If you study hard",
+                            main: "you will pass the exam",
+                            type: "第一条件句"
+                        },
+                        {
+                            if: "If I were you",
+                            main: "I would take this opportunity",
+                            type: "第二条件句"
+                        },
+                        {
+                            if: "If it rains",
+                            main: "the ground gets wet",
+                            type: "零条件句"
+                        },
+                        {
+                            if: "If I had studied harder",
+                            main: "I would have passed the exam",
+                            type: "第三条件句"
+                        },
+                        {
+                            if: "If you heat ice",
+                            main: "it melts",
+                            type: "零条件句"
+                        },
+                        {
+                            if: "If I win the lottery",
+                            main: "I will buy a house",
+                            type: "第一条件句"
+                        }
+                    ];
+
+                    // 情境选择游戏数据
+                    const conditionalScenarios = [
+                        {
+                            text: "描述科学事实：'水在0度时结冰'应该使用哪种条件句？",
+                            options: ["零条件句", "第一条件句", "第二条件句", "第三条件句"],
+                            correct: "零条件句",
+                            explanation: "零条件句用于表达普遍真理或科学事实。"
+                        },
+                        {
+                            text: "表达将来可能发生的事：'如果明天下雨，我就带伞'应该用哪种条件句？",
+                            options: ["零条件句", "第一条件句", "第二条件句", "第三条件句"],
+                            correct: "第一条件句",
+                            explanation: "第一条件句用于表达将来可能发生的事情。"
+                        },
+                        {
+                            text: "表达与现在事实相反的假设：'如果我是富翁，我就会环游世界'应该用哪种条件句？",
+                            options: ["零条件句", "第一条件句", "第二条件句", "第三条件句"],
+                            correct: "第二条件句",
+                            explanation: "第二条件句用于表达与现在事实相反的假设。"
+                        }
+                    ];
+
+                    // 句子完成挑战数据
+                    const completionChallenges = [
+                        {
+                            prompt: "完成第一条件句：If it _______ (rain) tomorrow, I _______ (cancel) the picnic.",
+                            correct: "rains, will cancel",
+                            hint: "第一条件句结构：If + 现在时态, will + 动词原形"
+                        },
+                        {
+                            prompt: "完成第二条件句：If I _______ (be) rich, I _______ (buy) a yacht.",
+                            correct: "were, would buy",
+                            hint: "第二条件句结构：If + 过去时态, would + 动词原形"
+                        },
+                        {
+                            prompt: "完成第三条件句：If you _______ (tell) me earlier, I _______ (help) you.",
+                            correct: "had told, would have helped",
+                            hint: "第三条件句结构：If + 过去完成时, would have + 过去分词"
+                        }
+                    ];
+
+                    // 初始化所有游戏
+                    document.addEventListener('DOMContentLoaded', function() {
+                        initConditionalMatchGame();
+                        initConditionalScenarioGame();
+                        initCompletionChallenge();
+                    });
+
+                    // 条件句配对游戏初始化
+                    function initConditionalMatchGame() {
+                        const ifClausesContainer = document.getElementById('ifClauses');
+                        const mainClausesContainer = document.getElementById('mainClauses');
+                        
+                        // 打乱条件句顺序
+                        const shuffledPairs = [...conditionalPairs].sort(() => Math.random() - 0.5);
+                        
+                        // 生成if从句
+                        shuffledPairs.forEach((pair, index) => {
+                            const ifClause = document.createElement('div');
+                            ifClause.className = 'clause-item';
+                            ifClause.textContent = pair.if;
+                            ifClause.dataset.index = index;
+                            ifClausesContainer.appendChild(ifClause);
+                        });
+                        
+                        // 再次打乱顺序生成主句
+                        const shuffledMain = [...shuffledPairs].sort(() => Math.random() - 0.5);
+                        shuffledMain.forEach((pair, index) => {
+                            const mainClause = document.createElement('div');
+                            mainClause.className = 'clause-item';
+                            mainClause.textContent = pair.main;
+                            mainClause.dataset.index = shuffledPairs.findIndex(p => p.main === pair.main);
+                            mainClausesContainer.appendChild(mainClause);
+                        });
+
+                        // 添加点击事件
+                        let selectedIf = null;
+                        document.querySelectorAll('.clause-item').forEach(item => {
+                            item.addEventListener('click', function() {
+                                if (this.classList.contains('matched')) return;
+                                
+                                if (this.parentElement.id === 'ifClauses') {
+                                    // 点击的是if从句
+                                    if (selectedIf) {
+                                        selectedIf.classList.remove('selected');
+                                    }
+                                    this.classList.add('selected');
+                                    selectedIf = this;
+                                } else {
+                                    // 点击的是主句
+                                    if (!selectedIf) return;
+                                    
+                                    if (this.dataset.index === selectedIf.dataset.index) {
+                                        // 匹配成功
+                                        this.classList.add('matched');
+                                        selectedIf.classList.add('matched');
+                                        selectedIf.classList.remove('selected');
+                                        selectedIf = null;
+                                        
+                                        // 更新分数
+                                        const score = document.getElementById('conditionalMatchScore');
+                                        score.textContent = parseInt(score.textContent) + 10;
+                                        
+                                        // 检查是否完成所有配对
+                                        const matchedPairs = document.querySelectorAll('.matched').length;
+                                        if (matchedPairs === conditionalPairs.length * 2) {
+                                            setTimeout(() => {
+                                                alert('恭喜！你完成了所有配对！');
+                                            }, 500);
+                                        }
+                                    } else {
+                                        // 匹配失败
+                                        alert('配对错误，请重试！');
+                                        selectedIf.classList.remove('selected');
+                                        selectedIf = null;
+                                    }
+                                }
+                            });
+                        });
+                    }
+
+                    // 情境选择游戏初始化
+                    function initConditionalScenarioGame() {
+                        let currentScenario = 0;
+                        const scenarioText = document.getElementById('conditionalScenario');
+                        const optionsContainer = document.getElementById('conditionalOptions');
+                        const feedback = document.getElementById('conditionalFeedback');
+                        const nextButton = document.getElementById('nextConditionalScenario');
+
+                        function loadScenario() {
+                            const scenario = conditionalScenarios[currentScenario];
+                            scenarioText.textContent = scenario.text;
+                            optionsContainer.innerHTML = '';
+                            
+                            scenario.options.forEach(option => {
+                                const button = document.createElement('button');
+                                button.className = 'conditional-option';
+                                button.textContent = option;
+                                button.onclick = () => checkConditionalAnswer(option);
+                                optionsContainer.appendChild(button);
+                            });
+                        }
+
+                        function checkConditionalAnswer(selected) {
+                            const scenario = conditionalScenarios[currentScenario];
+                            if (selected === scenario.correct) {
+                                feedback.className = 'feedback correct';
+                                feedback.innerHTML = `
+                                    <i class="fas fa-check-circle"></i>
+                                    正确！${scenario.explanation}
+                                `;
+                            } else {
+                                feedback.className = 'feedback incorrect';
+                                feedback.innerHTML = `
+                                    <i class="fas fa-times-circle"></i>
+                                    错误。正确答案是 ${scenario.correct}。${scenario.explanation}
+                                `;
+                            }
+                        }
+
+                        nextButton.onclick = () => {
+                            currentScenario = (currentScenario + 1) % conditionalScenarios.length;
+                            feedback.className = 'feedback';
+                            loadScenario();
+                        };
+
+                        loadScenario();
+                    }
+
+                    // 句子完成挑战初始化
+                    function initCompletionChallenge() {
+                        let currentChallenge = 0;
+                        const promptElement = document.getElementById('sentencePrompt');
+                        const answerInput = document.getElementById('conditionalAnswer');
+                        const checkButton = document.getElementById('checkConditionalAnswer');
+                        const hintText = document.getElementById('conditionalHint');
+
+                        function loadChallenge() {
+                            const challenge = completionChallenges[currentChallenge];
+                            promptElement.textContent = challenge.prompt;
+                            answerInput.value = '';
+                            hintText.style.display = 'none';
+                        }
+
+                        checkButton.onclick = () => {
+                            const challenge = completionChallenges[currentChallenge];
+                            const userAnswer = answerInput.value.trim().toLowerCase();
+                            
+                            if (userAnswer === challenge.correct.toLowerCase()) {
+                                alert('正确！');
+                                currentChallenge = (currentChallenge + 1) % completionChallenges.length;
+                                loadChallenge();
+                            } else {
+                                alert('请继续尝试！');
+                            }
+                        };
+
+                        window.showConditionalHint = () => {
+                            const challenge = completionChallenges[currentChallenge];
+                            hintText.textContent = challenge.hint;
+                            hintText.style.display = 'block';
+                        };
+
+                        loadChallenge();
+                    }
+                </script>
+            </div>
+
+            <!-- 疑问句内容 -->
+            <div class="tab-pane fade" id="questions" role="tabpanel">
+                <!-- 疑问句游戏模块 -->
+                <div class="questions-module">
+                    <!-- 游戏1：疑问句转换游戏 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-exchange-alt me-2"></i>
+                                疑问句转换挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">游戏说明</h5>
+                                <p class="mb-0">将给定的陈述句转换为正确的疑问句形式。注意语序和助动词的使用！</p>
+                            </div>
+                            <div class="score-display mb-3">
+                                <i class="fas fa-star"></i>
+                                得分：<span id="questionScore">0</span>
+                            </div>
+                            <div class="question-container">
+                                <div class="statement-display p-4 bg-light rounded mb-3" id="statementDisplay">
+                                    <!-- 陈述句将在这里显示 -->
+                                </div>
+                                <div class="question-type mb-3">
+                                    <label class="form-label">选择疑问句类型：</label>
+                                    <div class="btn-group" role="group" id="questionTypeGroup">
+                                        <button type="button" class="btn btn-outline-primary" data-type="yes-no">一般疑问句</button>
+                                        <button type="button" class="btn btn-outline-primary" data-type="wh">特殊疑问句</button>
+                                        <button type="button" class="btn btn-outline-primary" data-type="tag">反意疑问句</button>
+                                    </div>
+                                </div>
+                                <div class="answer-section">
+                                    <input type="text" class="form-control mb-3" id="questionAnswer" placeholder="输入你的答案...">
+                                    <button class="btn btn-primary" id="checkQuestionAnswer">
+                                        <i class="fas fa-check"></i> 检查答案
+                                    </button>
+                                </div>
+                                <div class="hint-section mt-3">
+                                    <button class="btn btn-outline-info btn-sm" onclick="showQuestionHint()">
+                                        <i class="fas fa-lightbulb"></i> 提示
+                                    </button>
+                                    <p class="hint-text mt-2" id="questionHint" style="display: none;"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 游戏2：疑问词配对游戏 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-puzzle-piece me-2"></i>
+                                疑问词配对挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">游戏说明</h5>
+                                <p class="mb-0">选择正确的疑问词填空，完成有意义的问句。</p>
+                            </div>
+                            <div class="wh-question-container">
+                                <div class="sentence-display p-4 bg-light rounded mb-3" id="whQuestionDisplay">
+                                    <!-- 句子将在这里显示 -->
+                                </div>
+                                <div class="wh-words-bank mb-3" id="whWordsBank">
+                                    <!-- 疑问词选项将在这里显示 -->
+                                </div>
+                                <div class="feedback mt-3" id="whFeedback"></div>
+                            </div>
+                            <button class="btn btn-success mt-3" id="nextWhQuestion">
+                                <i class="fas fa-forward"></i> 下一题
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 游戏3：问答对话挑战 -->
+                    <div class="challenge-card">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-comments me-2"></i>
+                                问答对话挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">游戏说明</h5>
+                                <p class="mb-0">根据给定的情境，选择最合适的问句来获取所需信息。</p>
+                            </div>
+                            <div class="dialogue-container">
+                                <div class="scenario-display p-4 bg-light rounded mb-3" id="dialogueScenario">
+                                    <!-- 对话场景将在这里显示 -->
+                                </div>
+                                <div class="question-options" id="dialogueOptions">
+                                    <!-- 问句选项将在这里显示 -->
+                                </div>
+                                <div class="feedback mt-3" id="dialogueFeedback"></div>
+                            </div>
+                            <button class="btn btn-danger mt-3" id="nextDialogue">
+                                <i class="fas fa-forward"></i> 下一个场景
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    /* 疑问句游戏样式 */
+                    .questions-module {
+                        background: linear-gradient(135deg, #f6f9fc 0%, #ffffff 100%);
+                        border-radius: 20px;
+                        padding: 30px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+                    }
+
+                    .question-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .wh-words-bank {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                        margin: 20px 0;
+                    }
+
+                    .wh-word {
+                        padding: 8px 20px;
+                        background: #f8f9fa;
+                        border: 2px solid #e9ecef;
+                        border-radius: 20px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                    }
+
+                    .wh-word:hover {
+                        background: #e9ecef;
+                        transform: translateY(-2px);
+                    }
+
+                    .wh-word.selected {
+                        background: #3498db;
+                        color: white;
+                        border-color: transparent;
+                    }
+
+                    .dialogue-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .question-options {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                        gap: 15px;
+                        margin-top: 20px;
+                    }
+
+                    .question-option {
+                        padding: 15px;
+                        background: white;
+                        border: 2px solid #e9ecef;
+                        border-radius: 10px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                    }
+
+                    .question-option:hover {
+                        transform: translateY(-2px);
+                        border-color: #3498db;
+                        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+                    }
+                </style>
+
+                <script>
+                    // 疑问句转换游戏数据
+                    const questionTransformations = [
+                        {
+                            statement: "Tom likes pizza.",
+                            questions: {
+                                "yes-no": "Does Tom like pizza?",
+                                "wh": "What does Tom like?",
+                                "tag": "Tom likes pizza, doesn't he?"
+                            },
+                            hints: {
+                                "yes-no": "一般疑问句：将助动词 do/does/did 放在句首",
+                                "wh": "特殊疑问句：以疑问词开头，注意语序",
+                                "tag": "反意疑问句：主句为肯定，疑问部分用否定"
+                            }
+                        },
+                        {
+                            statement: "She is reading a book.",
+                            questions: {
+                                "yes-no": "Is she reading a book?",
+                                "wh": "What is she reading?",
+                                "tag": "She is reading a book, isn't she?"
+                            },
+                            hints: {
+                                "yes-no": "一般疑问句：将 be 动词移到句首",
+                                "wh": "特殊疑问句：用 what 询问动作的对象",
+                                "tag": "反意疑问句：主句用 is，疑问部分用 isn't"
+                            }
+                        },
+                        {
+                            statement: "They went to the park yesterday.",
+                            questions: {
+                                "yes-no": "Did they go to the park yesterday?",
+                                "wh": "Where did they go yesterday?",
+                                "tag": "They went to the park yesterday, didn't they?"
+                            },
+                            hints: {
+                                "yes-no": "过去时一般疑问句：用 did 开头，动词用原形",
+                                "wh": "特殊疑问句：用 where 询问地点",
+                                "tag": "过去时反意疑问句：主句用过去时，疑问部分用 didn't"
+                            }
+                        }
+                    ];
+
+                    // 疑问词配对游戏数据
+                    const whQuestions = [
+                        {
+                            sentence: "_____ is your favorite color?",
+                            correct: "What",
+                            options: ["What", "Where", "When", "Why"],
+                            explanation: "用 What 询问事物"
+                        },
+                        {
+                            sentence: "_____ do you live?",
+                            correct: "Where",
+                            options: ["What", "Where", "When", "How"],
+                            explanation: "用 Where 询问地点"
+                        },
+                        {
+                            sentence: "_____ are you late?",
+                            correct: "Why",
+                            options: ["What", "Which", "Why", "How"],
+                            explanation: "用 Why 询问原因"
+                        }
+                    ];
+
+                    // 问答对话挑战数据
+                    const dialogueScenarios = [
+                        {
+                            scenario: "你想知道一家餐厅的营业时间。",
+                            options: [
+                                "What time does the restaurant open?",
+                                "Where is the restaurant?",
+                                "Do you like the restaurant?",
+                                "How much is the food?"
+                            ],
+                            correct: 0,
+                            explanation: "用 What time 询问具体时间。"
+                        },
+                        {
+                            scenario: "你在商店里想知道一件衣服的价格。",
+                            options: [
+                                "What color is it?",
+                                "How much is this?",
+                                "Where is the shop?",
+                                "When did you buy it?"
+                            ],
+                            correct: 1,
+                            explanation: "用 How much 询问价格。"
+                        },
+                        {
+                            scenario: "你想知道朋友为什么看起来不开心。",
+                            options: [
+                                "Are you happy?",
+                                "Where are you going?",
+                                "Why are you sad?",
+                                "What time is it?"
+                            ],
+                            correct: 2,
+                            explanation: "用 Why 询问原因。"
+                        }
+                    ];
+
+                    // 初始化所有游戏
+                    document.addEventListener('DOMContentLoaded', function() {
+                        initQuestionTransform();
+                        initWhMatching();
+                        initDialogueChallenge();
+                    });
+
+                    // 疑问句转换游戏初始化
+                    function initQuestionTransform() {
+                        let currentQuestion = 0;
+                        let selectedType = null;
+                        const statementDisplay = document.getElementById('statementDisplay');
+                        const typeButtons = document.querySelectorAll('#questionTypeGroup button');
+                        const answerInput = document.getElementById('questionAnswer');
+                        const checkButton = document.getElementById('checkQuestionAnswer');
+                        const hintText = document.getElementById('questionHint');
+
+                        function loadQuestion() {
+                            const question = questionTransformations[currentQuestion];
+                            statementDisplay.textContent = question.statement;
+                            answerInput.value = '';
+                            hintText.style.display = 'none';
+                            selectedType = null;
+                            typeButtons.forEach(btn => btn.classList.remove('active'));
+                        }
+
+                        typeButtons.forEach(button => {
+                            button.addEventListener('click', function() {
+                                selectedType = this.dataset.type;
+                                typeButtons.forEach(btn => btn.classList.remove('active'));
+                                this.classList.add('active');
+                            });
+                        });
+
+                        checkButton.onclick = () => {
+                            if (!selectedType) {
+                                alert('请先选择疑问句类型！');
+                                return;
+                            }
+
+                            const question = questionTransformations[currentQuestion];
+                            const userAnswer = answerInput.value.trim().toLowerCase();
+                            const correctAnswer = question.questions[selectedType].toLowerCase();
+
+                            if (userAnswer === correctAnswer) {
+                                const score = document.getElementById('questionScore');
+                                score.textContent = parseInt(score.textContent) + 10;
+                                alert('正确！');
+                                currentQuestion = (currentQuestion + 1) % questionTransformations.length;
+                                loadQuestion();
+                            } else {
+                                alert('请继续尝试！');
+                            }
+                        };
+
+                        window.showQuestionHint = () => {
+                            if (!selectedType) {
+                                alert('请先选择疑问句类型！');
+                                return;
+                            }
+                            const question = questionTransformations[currentQuestion];
+                            hintText.textContent = question.hints[selectedType];
+                            hintText.style.display = 'block';
+                        };
+
+                        loadQuestion();
+                    }
+
+                    // 疑问词配对游戏初始化
+                    function initWhMatching() {
+                        let currentWh = 0;
+                        const display = document.getElementById('whQuestionDisplay');
+                        const wordsBank = document.getElementById('whWordsBank');
+                        const feedback = document.getElementById('whFeedback');
+                        const nextButton = document.getElementById('nextWhQuestion');
+
+                        function loadWhQuestion() {
+                            const question = whQuestions[currentWh];
+                            display.textContent = question.sentence;
+                            wordsBank.innerHTML = '';
+                            
+                            question.options.sort(() => Math.random() - 0.5).forEach(option => {
+                                const button = document.createElement('button');
+                                button.className = 'wh-word';
+                                button.textContent = option;
+                                button.onclick = () => checkWhAnswer(option);
+                                wordsBank.appendChild(button);
+                            });
+
+                            feedback.innerHTML = '';
+                        }
+
+                        function checkWhAnswer(selected) {
+                            const question = whQuestions[currentWh];
+                            if (selected === question.correct) {
+                                feedback.className = 'feedback correct';
+                                feedback.innerHTML = `
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle"></i>
+                                        正确！${question.explanation}
+                                    </div>
+                                `;
+                            } else {
+                                feedback.className = 'feedback incorrect';
+                                feedback.innerHTML = `
+                                    <div class="alert alert-danger">
+                                        <i class="fas fa-times-circle"></i>
+                                        错误。正确答案是 ${question.correct}。${question.explanation}
+                                    </div>
+                                `;
+                            }
+                        }
+
+                        nextButton.onclick = () => {
+                            currentWh = (currentWh + 1) % whQuestions.length;
+                            loadWhQuestion();
+                        };
+
+                        loadWhQuestion();
+                    }
+
+                    // 问答对话挑战初始化
+                    function initDialogueChallenge() {
+                        let currentDialogue = 0;
+                        const scenarioDisplay = document.getElementById('dialogueScenario');
+                        const optionsContainer = document.getElementById('dialogueOptions');
+                        const feedback = document.getElementById('dialogueFeedback');
+                        const nextButton = document.getElementById('nextDialogue');
+
+                        function loadDialogue() {
+                            const dialogue = dialogueScenarios[currentDialogue];
+                            scenarioDisplay.textContent = dialogue.scenario;
+                            optionsContainer.innerHTML = '';
+                            
+                            dialogue.options.forEach((option, index) => {
+                                const button = document.createElement('button');
+                                button.className = 'question-option';
+                                button.textContent = option;
+                                button.onclick = () => checkDialogueAnswer(index);
+                                optionsContainer.appendChild(button);
+                            });
+
+                            feedback.innerHTML = '';
+                        }
+
+                        function checkDialogueAnswer(selected) {
+                            const dialogue = dialogueScenarios[currentDialogue];
+                            if (selected === dialogue.correct) {
+                                feedback.className = 'feedback correct';
+                                feedback.innerHTML = `
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle"></i>
+                                        正确！${dialogue.explanation}
+                                    </div>
+                                `;
+                            } else {
+                                feedback.className = 'feedback incorrect';
+                                feedback.innerHTML = `
+                                    <div class="alert alert-danger">
+                                        <i class="fas fa-times-circle"></i>
+                                        错误。${dialogue.explanation}
+                                    </div>
+                                `;
+                            }
+                        }
+
+                        nextButton.onclick = () => {
+                            currentDialogue = (currentDialogue + 1) % dialogueScenarios.length;
+                            loadDialogue();
+                        };
+
+                        loadDialogue();
+                    }
+                </script>
+            </div>
+
+            <!-- 间接引语内容 -->
+            <div class="tab-pane fade" id="reported" role="tabpanel">
+                <!-- 间接引语游戏模块 -->
+                <div class="reported-speech-module">
+                    <!-- 游戏1：高级间接引语转换挑战 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-brain me-2"></i>
+                                高级间接引语转换挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">挑战说明</h5>
+                                <p class="mb-0">转换复杂的对话为间接引语，注意时态、语气和情态动词的变化。重点关注混合时态和条件句的转换！</p>
+                            </div>
+                            <div class="score-display mb-3">
+                                <i class="fas fa-star"></i>
+                                得分：<span id="reportedAdvancedScore">0</span>
+                            </div>
+                            <div class="reported-advanced-container">
+                                <div class="conversation-text p-4 bg-light rounded mb-3" id="conversationText">
+                                    <!-- 对话内容将在这里显示 -->
+                                </div>
+                                <div class="answer-section">
+                                    <textarea class="form-control mb-3" id="reportedAnswer" rows="4" 
+                                            placeholder="输入你的间接引语转换..."></textarea>
+                                    <button class="btn btn-primary" id="checkReportedAnswer">
+                                        <i class="fas fa-check"></i> 检查答案
+                                    </button>
+                                </div>
+                                <div class="hint-section mt-3">
+                                    <button class="btn btn-outline-info btn-sm" onclick="showReportedHint()">
+                                        <i class="fas fa-lightbulb"></i> 提示
+                                    </button>
+                                    <p class="hint-text mt-2" id="reportedHint" style="display: none;"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 游戏2：混合时态转换挑战 -->
+                    <div class="challenge-card mb-4">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-clock me-2"></i>
+                                混合时态转换挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">挑战说明</h5>
+                                <p class="mb-0">处理包含多个时态的复杂句子，注意不同时态在间接引语中的变化规则！</p>
+                            </div>
+                            <div class="mixed-tense-container">
+                                <div class="tense-scenario p-4 bg-light rounded mb-3" id="tenseScenario">
+                                    <!-- 场景将在这里显示 -->
+                                </div>
+                                <div class="tense-options" id="tenseOptions">
+                                    <!-- 选项将在这里显示 -->
+                                </div>
+                                <div class="explanation-section mt-3" id="tenseExplanation"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 游戏3：上下文推理挑战 -->
+                    <div class="challenge-card">
+                        <div class="challenge-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                            <h4 class="mb-0 d-flex align-items-center">
+                                <i class="fas fa-puzzle-piece me-2"></i>
+                                上下文推理挑战
+                            </h4>
+                        </div>
+                        <div class="challenge-content">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">挑战说明</h5>
+                                <p class="mb-0">根据上下文推理原始对话内容，将间接引语还原为直接引语！</p>
+                            </div>
+                            <div class="context-container">
+                                <div class="context-text p-4 bg-light rounded mb-3" id="contextText">
+                                    <!-- 上下文将在这里显示 -->
+                                </div>
+                                <div class="reconstruction-area">
+                                    <textarea class="form-control mb-3" id="reconstructedDialog" rows="4" 
+                                            placeholder="重建原始对话..."></textarea>
+                                    <button class="btn btn-danger" id="checkReconstruction">
+                                        <i class="fas fa-check"></i> 检查重建
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    .reported-advanced-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .conversation-text {
+                        font-size: 1.1rem;
+                        line-height: 1.8;
+                        margin-bottom: 20px;
+                    }
+
+                    .mixed-tense-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .tense-options {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                        gap: 15px;
+                        margin-top: 20px;
+                    }
+
+                    .tense-option {
+                        padding: 15px;
+                        background: white;
+                        border: 2px solid #e9ecef;
+                        border-radius: 10px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                    }
+
+                    .tense-option:hover {
+                        transform: translateY(-2px);
+                        border-color: #3498db;
+                        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+                    }
+
+                    .context-container {
+                        background: white;
+                        padding: 25px;
+                        border-radius: 15px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+                    }
+
+                    .context-text {
+                        font-size: 1.1rem;
+                        line-height: 1.8;
+                        margin-bottom: 20px;
+                    }
+                </style>
+
+                <script>
+                    // 高级间接引语转换数据
+                    const advancedReportedSpeeches = [
+                        {
+                            conversation: `Teacher: "If you had studied harder, you would have passed the exam. You must take your studies more seriously now."
+Student: "I will definitely work harder from now on, and I'm planning to join the study group next week."`,
+                            reported: "The teacher told the student that if they had studied harder, they would have passed the exam. She added that they must take their studies more seriously. The student replied that they would definitely work harder from then on, and added that they were planning to join the study group the following week.",
+                            hint: "注意：1. 条件句时态保持不变 2. now 变为 then 3. next week 变为 the following week 4. 多个句子的连接"
+                        },
+                        {
+                            conversation: `Manager: "I've been reviewing your performance, and I must say you've done an excellent job. Would you be interested in leading the new project?"
+Employee: "I'm very grateful for the opportunity, but I need some time to think about it as I'm currently working on another project."`,
+                            reported: "The manager said that they had been reviewing the employee's performance and had to say they had done an excellent job. They asked if they would be interested in leading the new project. The employee replied that they were very grateful for the opportunity but needed some time to think about it as they were currently working on another project.",
+                            hint: "注意：1. 现在完成时变为过去完成时 2. 情态动词would保持不变 3. 现在进行时变为过去进行时"
+                        },
+                        {
+                            conversation: `Doctor: "You've made great progress, but you shouldn't stop taking your medicine yet. When did you last experience any symptoms?"
+Patient: "I haven't had any symptoms since last month, and I've been following your advice carefully."`,
+                            reported: "The doctor said that the patient had made great progress but added that they shouldn't stop taking their medicine yet. The doctor asked when they had last experienced any symptoms. The patient replied that they hadn't had any symptoms since the previous month and added that they had been following the doctor's advice carefully.",
+                            hint: "注意：1. yet保持不变 2. last month变为the previous month 3. 问句变陈述句"
+                        }
+                    ];
+
+                    // 混合时态转换数据
+                    const mixedTenseChallenges = [
+                        {
+                            scenario: "原句：Tom said, 'I have been working on this project since last year, and I will finish it by next month, although I am struggling with some technical issues now.'",
+                            options: [
+                                {
+                                    text: "Tom said that he had been working on that project since the previous year, and he would finish it by the following month, although he was struggling with some technical issues then.",
+                                    correct: true,
+                                    explanation: "正确处理了现在完成进行时、将来时和现在进行时的转换"
+                                },
+                                {
+                                    text: "Tom said that he was working on that project since last year, and will finish it by next month, although he was struggling with some technical issues.",
+                                    correct: false,
+                                    explanation: "时态转换不完整，特别是将来时和时间状语的处理"
+                                }
+                            ]
+                        },
+                        {
+                            scenario: "原句：Sarah announced, 'I am getting married next spring, and by then I will have saved enough money for the wedding. I have already started planning.'",
+                            options: [
+                                {
+                                    text: "Sarah announced that she was getting married the following spring, and by then she would have saved enough money for the wedding. She added that she had already started planning.",
+                                    correct: true,
+                                    explanation: "正确处理了现在进行时、将来完成时和现在完成时的转换"
+                                },
+                                {
+                                    text: "Sarah announced that she is getting married next spring, and by then she will have saved enough money for the wedding. She had already started planning.",
+                                    correct: false,
+                                    explanation: "没有正确将现在时态转换为过去时态"
+                                }
+                            ]
+                        }
+                    ];
+
+                    // 上下文推理数据
+                    const contextChallenges = [
+                        {
+                            context: "John told his friend that he had just bought a new car and that he would pick them up the following day. He mentioned that he had been saving for it for the past two years and was really excited to finally have his own vehicle. He asked if his friend would like to go for a drive to the coast that weekend.",
+                            originalDialog: `John: "I've just bought a new car! I'll pick you up tomorrow. I've been saving for it for the past two years and I'm really excited to finally have my own vehicle. Would you like to go for a drive to the coast this weekend?"`,
+                            hints: [
+                                "注意时态回转：had bought → have bought",
+                                "时间状语回转：the following day → tomorrow",
+                                "that weekend → this weekend",
+                                "直接引语中使用第一人称"
+                            ]
+                        },
+                        {
+                            context: "The professor explained that the exam would be held the following week and that students had to bring their ID cards. She emphasized that she would not accept any late submissions and added that she had already provided all the necessary study materials. She suggested that students should start preparing immediately.",
+                            originalDialog: `Professor: "The exam will be held next week and you must bring your ID cards. I won't accept any late submissions. I have already provided all the necessary study materials. You should start preparing immediately."`,
+                            hints: [
+                                "将过去时态改回现在时态",
+                                "the following week → next week",
+                                "直接引语中使用第一人称和第二人称",
+                                "注意情态动词的使用"
+                            ]
+                        }
+                    ];
+
+                    // 初始化所有游戏
+                    document.addEventListener('DOMContentLoaded', function() {
+                        initAdvancedReportedGame();
+                        initMixedTenseGame();
+                        initContextGame();
+                    });
+
+                    // 高级间接引语转换游戏初始化
+                    function initAdvancedReportedGame() {
+                        let currentSpeech = 0;
+                        const conversationText = document.getElementById('conversationText');
+                        const answerInput = document.getElementById('reportedAnswer');
+                        const checkButton = document.getElementById('checkReportedAnswer');
+                        const hintText = document.getElementById('reportedHint');
+                        const scoreElement = document.getElementById('reportedAdvancedScore');
+
+                        function loadSpeech() {
+                            const speech = advancedReportedSpeeches[currentSpeech];
+                            conversationText.textContent = speech.conversation;
+                            answerInput.value = '';
+                            hintText.style.display = 'none';
+                        }
+
+                        checkButton.onclick = () => {
+                            const speech = advancedReportedSpeeches[currentSpeech];
+                            const userAnswer = answerInput.value.trim().toLowerCase();
+                            const correctAnswer = speech.reported.toLowerCase();
+
+                            // 使用相似度检查而不是完全匹配
+                            if (calculateSimilarity(userAnswer, correctAnswer) > 0.8) {
+                                const score = parseInt(scoreElement.textContent);
+                                scoreElement.textContent = score + 15;
+                                progressManager.incrementProgress(); // 更新进度
+                                alert('很好！你的转换非常准确！');
+                                currentSpeech = (currentSpeech + 1) % advancedReportedSpeeches.length;
+                                loadSpeech();
+                            } else {
+                                alert('请继续尝试！注意时态和人称的变化。');
+                            }
+                        };
+
+                        window.showReportedHint = () => {
+                            const speech = advancedReportedSpeeches[currentSpeech];
+                            hintText.textContent = speech.hint;
+                            hintText.style.display = 'block';
+                        };
+
+                        loadSpeech();
+                    }
+
+                    // 混合时态转换游戏初始化
+                    function initMixedTenseGame() {
+                        let currentChallenge = 0;
+                        const scenarioElement = document.getElementById('tenseScenario');
+                        const optionsElement = document.getElementById('tenseOptions');
+                        const explanationElement = document.getElementById('tenseExplanation');
+
+                        function loadChallenge() {
+                            const challenge = mixedTenseChallenges[currentChallenge];
+                            scenarioElement.textContent = challenge.scenario;
+                            optionsElement.innerHTML = '';
+
+                            challenge.options.forEach((option, index) => {
+                                const button = document.createElement('button');
+                                button.className = 'tense-option';
+                                button.textContent = option.text;
+                                button.onclick = () => checkTenseAnswer(index);
+                                optionsElement.appendChild(button);
+                            });
+
+                            explanationElement.innerHTML = '';
+                        }
+
+                        function checkTenseAnswer(selectedIndex) {
+                            const challenge = mixedTenseChallenges[currentChallenge];
+                            const option = challenge.options[selectedIndex];
+
+                            if (option.correct) {
+                                progressManager.incrementProgress(); // 更新进度
+                                explanationElement.innerHTML = `
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle"></i>
+                                        正确！${option.explanation}
+                                    </div>
+                                `;
+                                setTimeout(() => {
+                                    currentChallenge = (currentChallenge + 1) % mixedTenseChallenges.length;
+                                    loadChallenge();
+                                }, 2000);
+                            } else {
+                                explanationElement.innerHTML = `
+                                    <div class="alert alert-danger">
+                                        <i class="fas fa-times-circle"></i>
+                                        不正确。${option.explanation}
+                                    </div>
+                                `;
+                            }
+                        }
+
+                        loadChallenge();
+                    }
+
+                    // 上下文推理游戏初始化
+                    function initContextGame() {
+                        let currentContext = 0;
+                        const contextElement = document.getElementById('contextText');
+                        const answerInput = document.getElementById('reconstructedDialog');
+                        const checkButton = document.getElementById('checkReconstruction');
+
+                        function loadContext() {
+                            const challenge = contextChallenges[currentContext];
+                            contextElement.textContent = challenge.context;
+                            answerInput.value = '';
+                        }
+
+                        checkButton.onclick = () => {
+                            const challenge = contextChallenges[currentContext];
+                            const userAnswer = answerInput.value.trim();
+                            const correctAnswer = challenge.originalDialog;
+
+                            // 使用相似度检查
+                            if (calculateSimilarity(userAnswer, correctAnswer) > 0.7) {
+                                progressManager.incrementProgress(); // 更新进度
+                                alert('很好！你成功还原了对话！以下是一些关键点：\n' + challenge.hints.join('\n'));
+                                currentContext = (currentContext + 1) % contextChallenges.length;
+                                loadContext();
+                            } else {
+                                alert('继续尝试！提示：\n' + challenge.hints.join('\n'));
+                            }
+                        };
+
+                        loadContext();
+                    }
+
+                    // 辅助函数：计算文本相似度
+                    function calculateSimilarity(str1, str2) {
+                        const words1 = str1.toLowerCase().split(/\s+/);
+                        const words2 = str2.toLowerCase().split(/\s+/);
+                        const intersection = words1.filter(word => words2.includes(word));
+                        return intersection.length * 2 / (words1.length + words2.length);
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <div class="floating-btn" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+        // 返回顶部按钮功能
+        const backToTop = document.getElementById('backToTop');
+        
+        window.onscroll = function() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                backToTop.style.display = "flex";
+            } else {
+                backToTop.style.display = "none";
+            }
+        };
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 搜索功能
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const grammarCards = document.querySelectorAll('.grammar-card');
+            
+            grammarCards.forEach(card => {
+                const content = card.textContent.toLowerCase();
+                if (content.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // 进度条动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.querySelector('.progress-bar');
+            progressBar.style.width = '0%';
+            setTimeout(() => {
+                progressBar.style.width = '45%';
+                progressBar.style.transition = 'width 1s ease-in-out';
+            }, 500);
+        });
+
+        const sentences = [
+            {
+                original: "I (play) basketball every weekend.",
+                answers: {
+                    present: "play",
+                    past: "played",
+                    future: "will play",
+                    "present-perfect": "have played"
+                }
+            },
+            {
+                original: "She (read) three books last month.",
+                answers: {
+                    present: "reads",
+                    past: "read",
+                    future: "will read",
+                    "present-perfect": "has read"
+                }
+            },
+            {
+                original: "They (finish) the project by next week.",
+                answers: {
+                    present: "finish",
+                    past: "finished",
+                    future: "will finish",
+                    "present-perfect": "have finished"
+                }
+            },
+            {
+                original: "He (study) English for two years.",
+                answers: {
+                    present: "studies",
+                    past: "studied",
+                    future: "will study",
+                    "present-perfect": "has studied"
+                }
+            }
+        ];
+
+        let currentSentence = 0;
+        let currentTense = '';
+        let currentScore = 0;
+        let hasAnswered = false;
+
+        function initTenseGame() {
+            updateQuestionDisplay();
+            document.getElementById('score').textContent = currentScore;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('nextQuestionSection').style.display = 'none';
+            document.getElementById('resultMessage').innerHTML = '';
+            hasAnswered = false;
+        }
+
+        function updateQuestionDisplay() {
+            document.getElementById('originalSentence').textContent = sentences[currentSentence].original;
+            document.getElementById('currentQuestionNum').textContent = currentSentence + 1;
+            document.getElementById('totalQuestions').textContent = sentences.length;
+        }
+
+        // 添加输入验证和按钮状态控制
+        function updateCheckButtonState() {
+            const answerInput = document.getElementById('answerInput');
+            const checkAnswerBtn = document.getElementById('checkAnswerBtn');
+            
+            // 检查是否选择了时态且输入框不为空
+            if (currentTense && answerInput.value.trim() !== '') {
+                checkAnswerBtn.disabled = false;
+                checkAnswerBtn.classList.remove('btn-secondary');
+                checkAnswerBtn.classList.add('btn-primary');
+            } else {
+                checkAnswerBtn.disabled = true;
+                checkAnswerBtn.classList.remove('btn-primary');
+                checkAnswerBtn.classList.add('btn-secondary');
+            }
+        }
+
+        // 修改时态选择函数
+        function checkTense(tense) {
+            if (hasAnswered) return;
+            
+            currentTense = tense;
+            const tenseButtons = document.querySelectorAll('.tense-button');
+            tenseButtons.forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('btn-outline-primary');
+            });
+            event.target.classList.remove('btn-outline-primary');
+            event.target.classList.add('active');
+            
+            const tenseNames = {
+                'present': '一般现在时',
+                'past': '一般过去时',
+                'future': '一般将来时',
+                'present-perfect': '现在完成时'
+            };
+            document.getElementById('answerInput').placeholder = 
+                `请输入"${sentences[currentSentence].original}"的${tenseNames[tense]}形式...`;
+            
+            // 更新检查按钮状态
+            updateCheckButtonState();
+        }
+
+        // 添加输入框监听
+        document.getElementById('answerInput').addEventListener('input', function() {
+            updateCheckButtonState();
+        });
+
+        // 修改答案检查函数
+        function checkAnswer() {
+            const answerInput = document.getElementById('answerInput');
+            const resultMessage = document.getElementById('resultMessage');
+            
+            // 再次验证是否满足检查条件
+            if (!currentTense || !answerInput.value.trim()) {
+                resultMessage.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        请先选择时态并输入答案！
+                    </div>
+                `;
+                return;
+            }
+
+            if (hasAnswered) return;
+            
+            const userAnswer = answerInput.value.trim().toLowerCase();
+            const correctAnswer = sentences[currentSentence].answers[currentTense]?.toLowerCase();
+            
+            hasAnswered = true;
+            document.getElementById('nextQuestionSection').style.display = 'block';
+
+            if (userAnswer === correctAnswer) {
+                currentScore += 10;
+                document.getElementById('score').textContent = currentScore;
+                resultMessage.innerHTML = `
+                    <div class="result-correct">
+                        <h5 class="mb-0">✅ 回答正确！获得10分！</h5>
+                        <p class="mb-0 mt-2">你的答案：${userAnswer}</p>
+                    </div>
+                `;
+            } else {
+                resultMessage.innerHTML = `
+                    <div class="result-wrong">
+                        <h5 class="mb-0">❌ 回答错误</h5>
+                        <p class="mb-0 mt-2">你的答案：${userAnswer}</p>
+                        <p class="mb-0">正确答案：${correctAnswer}</p>
+                    </div>
+                `;
+            }
+            
+            // 禁用输入和检查按钮
+            answerInput.disabled = true;
+            document.getElementById('checkAnswerBtn').disabled = true;
+        }
+
+        // 修改重置问题函数
+        function resetQuestion() {
+            hasAnswered = false;
+            currentTense = '';
+            
+            const answerInput = document.getElementById('answerInput');
+            answerInput.value = '';
+            answerInput.disabled = false;
+            
+            document.getElementById('resultMessage').innerHTML = '';
+            document.getElementById('nextQuestionSection').style.display = 'none';
+            
+            // 重置时态按钮
+            const tenseButtons = document.querySelectorAll('.tense-button');
+            tenseButtons.forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('btn-outline-primary');
+            });
+            
+            // 重置检查按钮
+            updateCheckButtonState();
+        }
+
+        // 初始化时添加这些功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // ... 其他初始化代码 ...
+            
+            // 初始禁用检查按钮
+            updateCheckButtonState();
+        });
+
+        // 记忆配对游戏相关变量
+        let memoryScore = 0;
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let gameTimer = null;
+        let timeLeft = 300; // 5分钟 = 300秒
+        let isGameActive = false;
+
+        // 初始化记忆游戏
+        function initMemoryGame() {
+            const cards = document.querySelectorAll('.memory-card');
+            cards.forEach(card => {
+                card.addEventListener('click', flipCard);
+            });
+            
+            // 初始禁用所有卡片
+            disableAllCards();
+            
+            // 添加开始游戏按钮事件监听
+            document.getElementById('startMemoryGame').addEventListener('click', startGame);
+        }
+
+        // 开始游戏函数
+        function startGame() {
+            if (isGameActive) return;
+            
+            // 重置游戏状态
+            resetGame();
+            
+            // 激活游戏
+            isGameActive = true;
+            enableAllCards();
+            
+            // 隐藏遮罩
+            document.getElementById('gameOverlay').classList.add('hidden');
+            
+            // 开始倒计时
+            startTimer();
+            
+            // 禁用开始按钮
+            document.getElementById('startMemoryGame').disabled = true;
+        }
+
+        // 重置游戏
+        function resetGame() {
+            memoryScore = 0;
+            matchedPairs = 0;
+            flippedCards = [];
+            timeLeft = 300;
+            
+            // 重置所有卡片
+            const cards = document.querySelectorAll('.memory-card');
+            cards.forEach(card => {
+                card.classList.remove('flipped', 'matched');
+            });
+            
+            // 更新分数显示
+            updateScore();
+            
+            // 更新计时器显示
+            updateTimerDisplay();
+        }
+
+        // 启动计时器
+        function startTimer() {
+            if (gameTimer) clearInterval(gameTimer);
+            
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        // 更新计时器显示
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // 结束游戏
+        function endGame() {
+            clearInterval(gameTimer);
+            isGameActive = false;
+            disableAllCards();
+            
+            // 显示遮罩
+            const overlay = document.getElementById('gameOverlay');
+            overlay.classList.remove('hidden');
+            overlay.innerHTML = `
+                <div class="text-center">
+                    <h3 class="text-white mb-3">游戏结束！</h3>
+                    <p class="text-white mb-3">你的得分：${memoryScore}</p>
+                    <button class="btn btn-primary" onclick="startGame()">再玩一次</button>
+                        </div>
+            `;
+            
+            // 启用开始按钮
+            document.getElementById('startMemoryGame').disabled = false;
+        }
+
+        // 翻转卡片
+        function flipCard() {
+            if (!isGameActive) return;
+            if (flippedCards.length === 2) return;
+            if (this === flippedCards[0]) return;
+            if (this.classList.contains('matched')) return;
+
+            this.classList.add('flipped');
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                checkMatch();
+            }
+        }
+
+        // 检查匹配
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const match = card1.dataset.pair === card2.dataset.pair;
+
+            if (match) {
+                // 匹配成功
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                memoryScore += 2;
+                updateScore();
+                
+                // 检查是否完成所有配对
+                if (matchedPairs === 6) {
+                    setTimeout(() => {
+                        alert('恭喜！你完成了所有配对！');
+                        endGame();
+                    }, 500);
+                }
+            } else {
+                // 匹配失败，翻回卡片
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                }, 1000);
+            }
+            
+            // 重置翻开的卡片数组
+            setTimeout(() => {
+                flippedCards = [];
+            }, 1000);
+        }
+
+        // 禁用所有卡片
+        function disableAllCards() {
+            const cards = document.querySelectorAll('.memory-card');
+            cards.forEach(card => {
+                card.style.pointerEvents = 'none';
+            });
+        }
+
+        // 启用所有卡片
+        function enableAllCards() {
+            const cards = document.querySelectorAll('.memory-card');
+        cards.forEach(card => {
+                if (!card.classList.contains('matched')) {
+                    card.style.pointerEvents = 'auto';
+                }
+            });
+        }
+
+        // 更新分数显示
+        function updateScore() {
+            document.getElementById('memoryGameScore').textContent = memoryScore;
+        }
+
+        // 初始化游戏
+        document.addEventListener('DOMContentLoaded', function() {
+            initMemoryGame();
+        });
+
+        // 时态连线练习逻辑
+        let selectedSentence = null;
+        let connectScore = 0;
+
+        function initConnectGame() {
+            const sentences = document.querySelectorAll('.sentence-item');
+            const tenses = document.querySelectorAll('.tense-item');
+
+            sentences.forEach(sentence => {
+                sentence.addEventListener('click', selectSentence);
+            });
+
+            tenses.forEach(tense => {
+                tense.addEventListener('click', connectTense);
+            });
+        }
+
+        function selectSentence() {
+            if (selectedSentence) {
+                selectedSentence.classList.remove('selected');
+            }
+            this.classList.add('selected');
+            selectedSentence = this;
+        }
+
+        function connectTense() {
+            if (!selectedSentence) return;
+
+            if (this.dataset.tense === selectedSentence.dataset.sentence) {
+                connectScore += 2;
+                updateScore();
+                selectedSentence.classList.remove('selected');
+                selectedSentence = null;
+            }
+        }
+
+        // 时态排序练习逻辑
+        let sequenceScore = 0;
+
+        function initSequenceGame() {
+            const items = document.querySelectorAll('.sequence-item');
+            items.forEach(item => {
+                item.addEventListener('dragstart', dragStart);
+                item.addEventListener('dragend', dragEnd);
+                item.addEventListener('dragover', dragOver);
+                item.addEventListener('drop', drop);
+            });
+        }
+
+        function checkSequence() {
+            const items = document.querySelectorAll('.sequence-item');
+            let correct = true;
+            let prevOrder = 0;
+
+            items.forEach(item => {
+                const order = parseInt(item.dataset.order);
+                if (order < prevOrder) {
+                    correct = false;
+                }
+                prevOrder = order;
+            });
+
+            if (correct) {
+                sequenceScore = 15;
+                updateScore();
+                alert('排序正确！获得15分！');
+            } else {
+                alert('排序错误，请继续尝试！');
+            }
+        }
+
+        function updateScore() {
+            const totalScore = memoryScore + connectScore + sequenceScore;
+            document.getElementById('memoryGameScore').textContent = totalScore;
+        }
+
+        // 初始化所有游戏
+        document.addEventListener('DOMContentLoaded', function() {
+            initMemoryGame();
+            initConnectGame();
+            initSequenceGame();
+        });
+
+        // 语态转换游戏逻辑
+        function checkVoiceAnswer() {
+            // 实现语态转换检查的逻辑
+        }
+
+        function showHint() {
+            // 实现显示提示的逻辑
+        }
+
+        // 拖拽练习逻辑
+        function initDragDrop() {
+            // 实现拖拽练习的逻辑
+    }
+
+    // 移动项目向上
+    function moveUp(button) {
+        const item = button.closest('.sequence-item');
+        const prev = item.previousElementSibling;
+        if (prev) {
+            item.parentNode.insertBefore(item, prev);
+        }
+    }
+
+    // 移动项目向下
+    function moveDown(button) {
+        const item = button.closest('.sequence-item');
+        const next = item.nextElementSibling;
+        if (next) {
+            item.parentNode.insertBefore(next, item);
+        }
+    }
+
+    // 打乱顺序
+    function shuffleSequence() {
+        const container = document.getElementById('sequenceGame');
+        const items = Array.from(container.children);
+        
+        for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            container.appendChild(items[j]);
+        }
+    }
+
+    // 时态连线练习逻辑
+    function shuffleLists() {
+        // 打乱句子列表
+        const sentenceList = document.getElementById('sentenceList');
+        const sentenceItems = Array.from(sentenceList.children);
+        for (let i = sentenceItems.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            sentenceList.appendChild(sentenceItems[j]);
+        }
+
+        // 打乱时态列表
+        const tenseList = document.getElementById('tenseList');
+        const tenseItems = Array.from(tenseList.children);
+        for (let i = tenseItems.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            tenseList.appendChild(tenseItems[j]);
+        }
+
+        // 重置所有连线状态
+        resetConnections();
+    }
+
+    function resetConnections() {
+        const items = document.querySelectorAll('.sentence-item, .tense-item');
+        items.forEach(item => {
+            item.classList.remove('selected', 'connected');
+            item.style.opacity = '1';
+        });
+        selectedSentence = null;
+        connectScore = 0;
+        updateScore();
+    }
+
+    function selectSentence() {
+        if (this.classList.contains('connected')) return;
+        
+        if (selectedSentence) {
+            selectedSentence.classList.remove('selected');
+        }
+        this.classList.add('selected');
+        selectedSentence = this;
+    }
+
+    function connectTense() {
+        if (!selectedSentence || this.classList.contains('connected')) return;
+
+        if (this.dataset.tense === selectedSentence.dataset.sentence) {
+            // 正确匹配
+            connectScore += 2; // 每对配对得2分
+            updateScore();
+            
+            selectedSentence.classList.remove('selected');
+            selectedSentence.classList.add('connected');
+            this.classList.add('connected');
+            
+            // 检查是否完成所有配对
+            const connectedPairs = document.querySelectorAll('.connected').length;
+            if (connectedPairs === 16) { // 总共8对，每对2个元素
+                setTimeout(() => {
+                    alert('恭喜！你完成了所有连线！总得分：' + connectScore);
+                }, 500);
+            }
+            
+            selectedSentence = null;
+        } else {
+            // 错误匹配
+            selectedSentence.classList.remove('selected');
+            selectedSentence = null;
+            
+            // 显示错误提示
+            const wrongMatch = document.createElement('div');
+            wrongMatch.className = 'alert alert-danger position-fixed top-50 start-50 translate-middle';
+            wrongMatch.style.zIndex = '1000';
+            wrongMatch.textContent = '匹配错误，请重试！';
+            document.body.appendChild(wrongMatch);
+            
+            setTimeout(() => {
+                wrongMatch.remove();
+            }, 1500);
+        }
+    }
+
+    // 情态动词匹配游戏数据
+    const modalPairs = [
+        { modal: "can", usage: "表示能力" },
+        { modal: "could", usage: "表示过去的能力" },
+        { modal: "may", usage: "表示许可" },
+        { modal: "might", usage: "表示可能性" },
+        { modal: "must", usage: "表示必须" },
+        { modal: "should", usage: "表示建议" },
+        { modal: "would", usage: "表示意愿" },
+        { modal: "shall", usage: "表示将来" }
+    ];
+
+    // 情境选择游戏数据
+    const scenarios = [
+        {
+            text: "你想要请假一天。最礼貌的说法是：'_______ I take a day off?'",
+            options: ["Can", "Must", "Would", "Might"],
+            correct: "May",
+            explanation: "使用 'May' 是最礼貌的请求许可方式。"
+        },
+        {
+            text: "医生建议病人：'You _______ stop smoking.'",
+            options: ["may", "might", "should", "would"],
+            correct: "should",
+            explanation: "'Should' 用于给出建议或忠告。"
+        },
+        {
+            text: "看到乌云密布，你说：'It _______ rain today.'",
+            options: ["can", "might", "shall", "would"],
+            correct: "might",
+            explanation: "'Might' 用于表示可能性。"
+        }
+    ];
+
+    // 句子重组游戏数据
+    const modalSentences = [
+        {
+            words: ["you", "must", "finish", "this", "work", "today"],
+            correct: "you must finish this work today"
+        },
+        {
+            words: ["we", "should", "help", "others", "in", "need"],
+            correct: "we should help others in need"
+        },
+        {
+            words: ["they", "might", "come", "to", "the", "party"],
+            correct: "they might come to the party"
+        }
+    ];
+
+    // 初始化所有游戏
+    document.addEventListener('DOMContentLoaded', function() {
+        initModalMatchGame();
+        initScenarioGame();
+        initSentenceBuilderGame();
+    });
+
+    // 情态动词匹配游戏初始化
+    function initModalMatchGame() {
+        const gameContainer = document.getElementById('modalMatchGame');
+        const cards = [...modalPairs, ...modalPairs].map((pair, index) => {
+            const card = document.createElement('div');
+            card.className = 'memory-card';
+            card.dataset.pair = index % modalPairs.length;
+            card.innerHTML = `
+                <div class="card-inner">
+                    <div class="card-front">?</div>
+                    <div class="card-back">${index < modalPairs.length ? pair.modal : pair.usage}</div>
+                </div>
+            `;
+            return card;
+        });
+
+        // 打乱卡片顺序
+        cards.sort(() => Math.random() - 0.5);
+        cards.forEach(card => gameContainer.appendChild(card));
+    }
+
+    // 情境选择游戏初始化
+    function initScenarioGame() {
+        let currentScenario = 0;
+        const scenarioText = document.getElementById('scenarioText');
+        const modalOptions = document.getElementById('modalOptions');
+        const feedback = document.getElementById('scenarioFeedback');
+        const nextButton = document.getElementById('nextScenario');
+
+        function loadScenario() {
+            const scenario = scenarios[currentScenario];
+            scenarioText.textContent = scenario.text;
+            modalOptions.innerHTML = '';
+            
+            scenario.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'modal-option';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(option);
+                modalOptions.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selected) {
+            const scenario = scenarios[currentScenario];
+            if (selected === scenario.correct) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    正确！${scenario.explanation}
+                `;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <i class="fas fa-times-circle"></i>
+                    错误。正确答案是 ${scenario.correct}。${scenario.explanation}
+                `;
+            }
+        }
+
+        nextButton.onclick = () => {
+            currentScenario = (currentScenario + 1) % scenarios.length;
+            feedback.className = 'feedback';
+            loadScenario();
+        };
+
+        loadScenario();
+    }
+
+    // 句子重组游戏初始化
+    function initSentenceBuilderGame() {
+        let currentSentence = 0;
+        const wordBank = document.getElementById('modalWordBank');
+        const sentenceArea = document.getElementById('modalSentenceArea');
+        const checkButton = document.getElementById('checkModalSentence');
+
+        function loadSentence() {
+            const sentence = modalSentences[currentSentence];
+            wordBank.innerHTML = '';
+            
+            // 打乱单词顺序
+            const shuffledWords = [...sentence.words].sort(() => Math.random() - 0.5);
+            
+            shuffledWords.forEach(word => {
+                const wordElement = document.createElement('span');
+                wordElement.className = 'draggable-word';
+                wordElement.textContent = word;
+                wordElement.draggable = true;
+                wordBank.appendChild(wordElement);
+            });
+        }
+
+        // 添加拖放功能
+        wordBank.addEventListener('dragstart', e => {
+            if (e.target.classList.contains('draggable-word')) {
+                e.dataTransfer.setData('text/plain', e.target.textContent);
+                e.target.classList.add('dragging');
+            }
+        });
+
+        sentenceArea.addEventListener('dragover', e => {
+            e.preventDefault();
+            sentenceArea.classList.add('active');
+        });
+
+        sentenceArea.addEventListener('drop', e => {
+            e.preventDefault();
+            const word = e.dataTransfer.getData('text/plain');
+            const wordElement = document.createElement('span');
+            wordElement.className = 'draggable-word';
+            wordElement.textContent = word;
+            sentenceArea.appendChild(wordElement);
+            
+            // 移除原始单词
+            const draggingWord = wordBank.querySelector('.dragging');
+            if (draggingWord) {
+                draggingWord.remove();
+            }
+            
+            sentenceArea.classList.remove('active');
+        });
+
+        checkButton.onclick = () => {
+            const userSentence = Array.from(sentenceArea.querySelectorAll('.draggable-word'))
+                .map(word => word.textContent)
+                .join(' ');
+            
+            if (userSentence === modalSentences[currentSentence].correct) {
+                alert('正确！');
+                currentSentence = (currentSentence + 1) % modalSentences.length;
+                loadSentence();
+            } else {
+                alert('请继续尝试！');
+            }
+        };
+
+        loadSentence();
+    }
+</script>
+</body>
+</html>

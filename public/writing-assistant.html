@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语写作助手 - 英语学习平台</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-dark: #3730a3;
+            --secondary: #6b7280;
+            --success: #10b981;
+            --info: #3b82f6;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f9fafb;
+            --dark: #111827;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-800: #1f2937;
+        }
+        
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: var(--gray-800);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 0.75rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-link {
+            color: var(--gray-800);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            margin: 0 0.25rem;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+            background-color: rgba(79, 70, 229, 0.05);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(79, 70, 229, 0.1);
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+        }
+        
+        .page-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        .card-header {
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1.25rem 1.5rem;
+            background-color: white;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        
+        .form-control::placeholder {
+            color: var(--gray-300);
+        }
+        
+        .form-check-input {
+            width: 1.2em;
+            height: 1.2em;
+            margin-top: 0.15em;
+            border: 2px solid var(--gray-300);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .form-check-label {
+            font-weight: 500;
+        }
+        
+        .btn {
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.15);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(79, 70, 229, 0.2);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.15);
+        }
+        
+        /* 作文生成相关样式 */
+        .essay-container {
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            padding: 1.5rem;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .essay-container:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+        }
+        
+        .essay-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .essay-style {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+        
+        .style-descriptive {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .style-argumentative {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .style-narrative {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .essay-content {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: var(--gray-800);
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .download-btn {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 991.98px) {
+            .main-content {
+                padding: 1rem 0;
+            }
+            
+            .card-body {
+                padding: 1rem;
+            }
+            
+            .essay-container {
+                padding: 1.25rem;
+            }
+            
+            .essays-column {
+                margin-top: 2rem;
+            }
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: white;
+            padding: 1.5rem 0;
+            margin-top: auto;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+        }
+        
+        /* 新增：左右布局样式 */
+        .input-column, .essays-column {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .essays-column .card {
+            overflow-y: auto;
+        }
+        
+        .essays-wrapper {
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .no-essays-message {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--secondary);
+        }
+        
+        .no-essays-icon {
+            font-size: 3rem;
+            color: var(--gray-300);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景渐变 -->
+    <div class="gradient-bg"></div>
+
+    <!-- 导航栏 -->
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="index.html">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">登录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="container main-content">
+        <div class="row h-100">
+            <!-- 左侧输入区域 -->
+            <div class="col-lg-5 input-column">
+                <h1 class="page-title">英语写作助手</h1>
+                <p class="page-subtitle">输入作文标题，我们将为您生成不同风格的英语作文，帮助您提升写作能力。</p>
+                
+                <div class="card shadow-sm flex-grow-1">
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label for="essay-title" class="form-label">
+                                <i class="fas fa-heading me-2 text-primary"></i>作文标题
+                            </label>
+                            <input type="text" class="form-control" id="essay-title" placeholder="请输入作文标题...">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-layer-group me-2 text-primary"></i>生成数量
+                            </label>
+                            <div class="d-flex">
+                                <div class="form-check me-4">
+                                    <input class="form-check-input" type="radio" name="essay-count" id="count-1" value="1" checked>
+                                    <label class="form-check-label" for="count-1">1篇</label>
+                                </div>
+                                <div class="form-check me-4">
+                                    <input class="form-check-input" type="radio" name="essay-count" id="count-2" value="2">
+                                    <label class="form-check-label" for="count-2">2篇</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="essay-count" id="count-3" value="3">
+                                    <label class="form-check-label" for="count-3">3篇</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button class="btn btn-primary" onclick="generateEssays()">
+                                <i class="fas fa-pen-fancy me-2"></i>生成作文
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧作文显示区域 -->
+            <div class="col-lg-7 essays-column">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2 text-primary"></i>生成的作文</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="essays-container" class="essays-wrapper">
+                            <!-- 初始提示信息 -->
+                            <div class="no-essays-message">
+                                <div class="no-essays-icon">
+                                    <i class="fas fa-pen-nib"></i>
+                                </div>
+                                <h4>还没有生成作文</h4>
+                                <p>请在左侧输入作文标题并点击"生成作文"按钮</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 text-muted">© 2023 英语学习平台. 保留所有权利.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="footer-link me-3">关于我们</a>
+                    <a href="#" class="footer-link me-3">使用条款</a>
+                    <a href="#" class="footer-link">隐私政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 使用CDN加载JavaScript库 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // 生成作文
+        async function generateEssays() {
+            const title = document.getElementById('essay-title').value.trim();
+            
+            if (!title) {
+                alert('请输入作文标题');
+                return;
+            }
+            
+            // 获取选中的作文数量
+            const countRadios = document.getElementsByName('essay-count');
+            let count = 1;
+            for (const radio of countRadios) {
+                if (radio.checked) {
+                    count = parseInt(radio.value);
+                    break;
+                }
+            }
+            
+            // 显示加载状态
+            const generateBtn = document.querySelector('.input-column button');
+            const originalBtnText = generateBtn.innerHTML;
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2 loading-spinner"></i>生成中...';
+            generateBtn.disabled = true;
+            
+            // 清除初始提示信息
+            const essaysContainer = document.getElementById('essays-container');
+            essaysContainer.innerHTML = '<div class="d-flex justify-content-center my-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>';
+            
+            try {
+                const response = await fetch('/api/writing-assistant/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ title, count })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error(data.error || '未知错误');
+                }
+                
+                // 显示生成的作文
+                essaysContainer.innerHTML = '';
+                
+                data.essays.forEach((essay, index) => {
+                    const essayDiv = document.createElement('div');
+                    essayDiv.className = 'essay-container';
+                    
+                    // 确定样式类
+                    let styleClass = '';
+                    let styleIcon = '';
+                    if (essay.style === '描述性') {
+                        styleClass = 'style-descriptive';
+                        styleIcon = 'fa-image';
+                    } else if (essay.style === '议论性') {
+                        styleClass = 'style-argumentative';
+                        styleIcon = 'fa-gavel';
+                    } else {
+                        styleClass = 'style-narrative';
+                        styleIcon = 'fa-book';
+                    }
+                    
+                    essayDiv.innerHTML = `
+                        <div class="essay-title">${essay.title}</div>
+                        <div class="essay-style ${styleClass}">
+                            <i class="fas ${styleIcon} me-1"></i>${essay.style}
+                        </div>
+                        <div class="essay-content">${essay.content}</div>
+                        <div class="d-flex justify-content-end">
+                            <button class="btn btn-sm btn-outline-primary download-btn" onclick="downloadEssay(${index})">
+                                <i class="fas fa-download me-1"></i>下载
+                            </button>
+                        </div>
+                    `;
+                    
+                    essaysContainer.appendChild(essayDiv);
+                });
+                
+                // 存储作文数据以供下载
+                window.generatedEssays = data.essays;
+                
+            } catch (error) {
+                console.error('生成作文失败:', error);
+                essaysContainer.innerHTML = `
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        生成作文失败: ${error.message}
+                    </div>
+                `;
+            } finally {
+                // 恢复按钮状态
+                generateBtn.innerHTML = originalBtnText;
+                generateBtn.disabled = false;
+            }
+        }
+        
+        // 下载生成的作文
+        function downloadEssay(index) {
+            if (!window.generatedEssays || !window.generatedEssays[index]) {
+                alert('没有可下载的作文');
+                return;
+            }
+            
+            const essay = window.generatedEssays[index];
+            const text = `${essay.title}\n\n${essay.content}`;
+            
+            // 创建下载链接
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `essay-${essay.title.replace(/\s+/g, '-')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            
+            // 清理
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+        }
+    </script>
+</body>
+</html> 

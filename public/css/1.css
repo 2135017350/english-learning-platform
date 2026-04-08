@@ -1,0 +1,18 @@
+
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+}
+.content-section {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+.content-section h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+.content-section p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}

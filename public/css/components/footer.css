@@ -1,0 +1,141 @@
+/**
+ * 网站页脚样式
+ */
+
+/* 页脚基本样式 */
+.footer {
+  background-color: var(--color-dark);
+  color: #f8f9fa;
+  padding: 3rem 0 1.5rem;
+  margin-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 页脚标题 */
+.footer-title {
+  color: white;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  font-size: 1.25rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-title:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 50px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* 页脚链接 */
+.footer-link {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.footer-link:hover {
+  color: var(--color-primary-light);
+  transform: translateX(5px);
+}
+
+/* 社交媒体链接 */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+/* 页脚底部区域 */
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* 订阅表单 */
+.footer .form-control {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+}
+
+.footer .form-control::placeholder {
+  color: #aaa;
+}
+
+.footer .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+  border-color: var(--color-primary);
+}
+
+.footer .btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.footer .btn-primary:hover,
+.footer .btn-primary:focus {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+/* 订阅消息样式 */
+.subscribe-message {
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 767.98px) {
+  .footer {
+    padding: 2rem 0 1rem;
+    text-align: center;
+  }
+  
+  .footer-title:after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .social-link {
+    margin: 0 0.25rem;
+  }
+  
+  .footer-link:hover {
+    transform: translateX(0);
+  }
+}
+
+/* 深色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .footer {
+    background-color: #121212;
+  }
+  
+  .footer .form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+} 

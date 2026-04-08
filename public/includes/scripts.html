@@ -1,0 +1,37 @@
+<!-- 通用脚本引用 -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // 如果主CDN加载失败，尝试备用jQuery源
+    if (typeof jQuery === 'undefined') {
+        document.write('<script src="js/jquery.min.js"><\/script>');
+    }
+</script>
+<script src="js/jquery-ui.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+<script src="js/jquery.singlePageNav.min.js"></script>
+<script src="js/unslider.min.js"></script>
+<script src="js/templatemo_script.js"></script>
+
+<!-- 备用脚本加载方案 -->
+<script>
+    window.addEventListener('load', function() {
+        // 检查jQuery是否正确加载
+        if (typeof jQuery === 'undefined') {
+            console.error('jQuery failed to load');
+        }
+
+        // 检查Bootstrap是否正确加载
+        if (typeof bootstrap === 'undefined') {
+            console.error('Bootstrap failed to load');
+            // 加载备用Bootstrap
+            const fallbackBootstrap = document.createElement('script');
+            fallbackBootstrap.src = 'https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.min.js';
+            document.body.appendChild(fallbackBootstrap);
+
+            const fallbackPopper = document.createElement('script');
+            fallbackPopper.src = 'https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.6/umd/popper.min.js';
+            document.body.appendChild(fallbackPopper);
+        }
+    });
+</script> 

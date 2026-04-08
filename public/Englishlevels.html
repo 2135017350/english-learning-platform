@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语水平评估中心</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/all.min.css" rel="stylesheet">
+    <link href="css/englishlevels.css" rel="stylesheet">
+    <link href="css/link-fix.css" rel="stylesheet">
+    
+</head>
+<body>
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="#">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login.html">
+                            <span class="hover-effect"></span>
+                            登录
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register.html">
+                            <span class="hover-effect"></span>
+                            注册
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+    
+    <!-- 添加导航栏交互效果的脚本 -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.dazzling-navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-shrink');
+            } else {
+                navbar.classList.remove('navbar-shrink');
+            }
+        });
+        
+        // 为当前页面导航项添加active类
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname;
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage || 
+                    (currentPage === '/' && link.getAttribute('href') === '/index.html')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 添加链接hover特效
+            const links = document.querySelectorAll('.dazzling-navbar .nav-link');
+            links.forEach(link => {
+                link.addEventListener('mouseenter', function(e) {
+                    const hoverEffect = this.querySelector('.hover-effect');
+                    if (hoverEffect) {
+                        const rect = this.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        hoverEffect.style.left = `${x}px`;
+                        hoverEffect.style.top = `${y}px`;
+                    }
+                });
+            });
+            
+            // 初始化光标跟踪效果
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            
+            if (cursorDot && cursorOutline && window.innerWidth > 991) {
+                document.addEventListener('mousemove', function(e) {
+                    if (!cursorDot.style.opacity) {
+                        cursorDot.style.opacity = '1';
+                        cursorOutline.style.opacity = '1';
+                    }
+                    
+                    // 使用requestAnimationFrame来优化性能
+                    window.requestAnimationFrame(function() {
+                        cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                        cursorOutline.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                    });
+                });
+                
+                // 鼠标进入链接时的效果
+                document.querySelectorAll('a, button').forEach(item => {
+                    item.addEventListener('mouseenter', function() {
+                        cursorOutline.style.width = '60px';
+                        cursorOutline.style.height = '60px';
+                        cursorDot.style.backgroundColor = '#0056b3';
+                    });
+                    
+                    item.addEventListener('mouseleave', function() {
+                        cursorOutline.style.width = '40px';
+                        cursorOutline.style.height = '40px';
+                        cursorDot.style.backgroundColor = '#007bff';
+                    });
+                });
+                
+                // 鼠标离开页面时隐藏
+                document.addEventListener('mouseleave', function() {
+                    cursorDot.style.opacity = '0';
+                    cursorOutline.style.opacity = '0';
+                });
+                
+                // 鼠标进入页面时显示
+                document.addEventListener('mouseenter', function() {
+                    cursorDot.style.opacity = '1';
+                    cursorOutline.style.opacity = '1';
+                });
+            }
+        });
+    </script>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">探索你的英语水平</h1>
+                    <p class="lead mb-5">基于CEFR标准的专业评估系统，帮助你精准定位语言能力并制定个性化学习计划</p>
+                    <div class="d-flex gap-3">
+                        <button class="action-btn" onclick="startTest()">
+                            开始测试
+                            <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button class="action-btn outline-btn">
+                            了解更多
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <!-- <i class="fas fa-graduation-cap text-primary" style="font-size: 200px; opacity: 0.7;"></i> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色功能区 -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="mb-3">
+                            <a href="test.html">智能评估</a></h4>
+                        <p class="text-muted">采用AI技术，精准评估你的英语水平，提供详细的能力分析报告</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card h-100 learning-path-card" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#learningPathModal">
+                        <div class="feature-icon">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <h4 class="mb-3">学习路径</h4>
+                        <p class="text-muted">根据评估结果，为你量身定制专属学习计划和进阶路径</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="mb-3">
+                            <a href="forum.html">社区互动</a>
+                        </h4>
+                        <p class="text-muted">加入学习社区，与全球学习者交流经验，共同进步</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 能力评估区域 -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">全方位能力评估</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <span class="level-indicator level-intermediate">
+                            <i class="fas fa-headphones me-2"></i>听力理解
+                        </span>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>当前水平</span>
+                            <span class="fw-bold">B1</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                        <p class="text-muted">能理解日常对话和一般性主题的演讲</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <span class="level-indicator level-advanced">
+                            <i class="fas fa-comments me-2"></i>口语表达
+                        </span>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>当前水平</span>
+                            <span class="fw-bold">B2</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                        <p class="text-muted">能就多数话题进行流畅交流</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 智能评估模块 -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">智能水平评估</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card">
+                        <h4 class="mb-4">快速评估你的英语水平</h4>
+                        <div id="assessment-questions">
+                            <div class="mb-4">
+                                <p class="fw-bold">1. 你能理解英语新闻和电影中的对话吗？</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question1" id="q1a" value="1">
+                                    <label class="form-check-label" for="q1a">几乎不能理解</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question1" id="q1b" value="2">
+                                    <label class="form-check-label" for="q1b">能理解一些简单的词汇</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question1" id="q1c" value="3">
+                                    <label class="form-check-label" for="q1c">能理解大部分内容</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question1" id="q1d" value="4">
+                                    <label class="form-check-label" for="q1d">能完全理解</label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <p class="fw-bold">2. 你能用英语进行日常交流吗？</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question2" id="q2a" value="1">
+                                    <label class="form-check-label" for="q2a">几乎不能</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question2" id="q2b" value="2">
+                                    <label class="form-check-label" for="q2b">能进行简单对话</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question2" id="q2c" value="3">
+                                    <label class="form-check-label" for="q2c">能进行大多数日常交流</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question2" id="q2d" value="4">
+                                    <label class="form-check-label" for="q2d">能流利交流各种话题</label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <p class="fw-bold">3. 你能阅读英语文章和书籍吗？</p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question3" id="q3a" value="1">
+                                    <label class="form-check-label" for="q3a">只能读懂简单词汇</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question3" id="q3b" value="2">
+                                    <label class="form-check-label" for="q3b">能读懂简单文章</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question3" id="q3c" value="3">
+                                    <label class="form-check-label" for="q3c">能读懂大多数文章</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="question3" id="q3d" value="4">
+                                    <label class="form-check-label" for="q3d">能流利阅读各类文献</label>
+                                </div>
+                            </div>
+                            
+                            <button class="action-btn w-100" onclick="evaluateLevel()">
+                                获取评估结果
+                                <i class="fas fa-chart-bar ms-2"></i>
+                            </button>
+                        </div>
+                        
+                        <div id="assessment-result" style="display: none;">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-award text-primary" style="font-size: 60px;"></i>
+                                <h3 class="mt-3">你的英语水平评估结果</h3>
+                                <div class="level-indicator level-intermediate my-3" id="level-badge">
+                                    <i class="fas fa-star me-2"></i><span id="level-text">B1 中级</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>能力分析</h5>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>听力理解</span>
+                                        <span id="listening-score">75%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" id="listening-bar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>口语表达</span>
+                                        <span id="speaking-score">70%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" id="speaking-bar" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <span>阅读能力</span>
+                                        <span id="reading-score">80%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" id="reading-bar" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>学习建议</h5>
+                                <p id="recommendation" class="text-muted">根据你的评估结果，我们建议你专注于提高听力理解能力，可以通过观看英语电影、听英语播客等方式练习。</p>
+                            </div>
+                            
+                            <div class="d-flex gap-3">
+                                <button class="action-btn w-50" onclick="window.location.href='courses.html'">
+                                    推荐课程
+                                    <i class="fas fa-graduation-cap ms-2"></i>
+                                </button>
+                                <button class="action-btn outline-btn w-50" onclick="resetAssessment()">
+                                    重新评估
+                                    <i class="fas fa-redo ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习路径模态框 -->
+    <div class="modal fade" id="learningPathModal" tabindex="-1" aria-labelledby="learningPathModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="learningPathModalLabel">你的专属学习计划</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- 添加计时器和学习时长曲线图 -->
+                    <div class="study-timer-section mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="timer-card glass-card">
+                                    <div class="timer-header">
+                                        <h5><i class="fas fa-clock"></i> 学习计时器</h5>
+                                        <div class="timer-display">
+                                            <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+                                        </div>
+                                    </div>
+                                    <div class="timer-controls">
+                                        <button id="startTimer" class="timer-btn start" onclick="startTimer()">
+                                            <i class="fas fa-play"></i> 开始
+                                        </button>
+                                        <button id="pauseTimer" class="timer-btn pause" onclick="pauseTimer()" disabled>
+                                            <i class="fas fa-pause"></i> 暂停
+                                        </button>
+                                        <button id="stopTimer" class="timer-btn stop" onclick="stopTimer()" disabled>
+                                            <i class="fas fa-stop"></i> 结束
+                                        </button>
+                                    </div>
+                                    <div class="timer-status">
+                                        <span class="status-text">准备开始学习...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="chart-card glass-card">
+                                    <h5><i class="fas fa-chart-line"></i> 学习时长统计</h5>
+                                    <div class="chart-container">
+                                        <canvas id="studyChart"></canvas>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item">
+                                            <span class="legend-color" style="background: rgba(37, 99, 235, 0.5)"></span>
+                                            <span>每日学习时长</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-color" style="background: rgba(0, 195, 255, 0.5)"></span>
+                                            <span>目标时长</span>
+                                        </div>
+                                    </div>
+                                    <div class="chart-summary">
+                                        <div class="summary-item">
+                                            <span class="label">今日学习</span>
+                                            <span class="value" id="todayStudyTime">0分钟</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="label">本周累计</span>
+                                            <span class="value" id="weeklyStudyTime">0分钟</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-stats mb-4">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="stat-card" data-bs-toggle="tooltip" data-bs-placement="top" title="今日学习时长">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h6>总学习时长</h6>
+                                        <div class="stat-value">
+                                            <span class="total-study-time">0</span>
+                                            <small>分钟</small>
+                                        </div>
+                                        <div class="stat-progress">
+                                            <div class="progress">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <small class="daily-goal">目标: 120分钟/天</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card" data-bs-toggle="tooltip" data-bs-placement="top" title="连续学习天数">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h6>学习天数</h6>
+                                        <div class="stat-value">
+                                            <span class="study-days">0</span>
+                                            <small>天</small>
+                                        </div>
+                                        <div class="streak-calendar">
+                                            <div class="streak-dots">
+                                                <span class="dot"></span>
+                                                <span class="dot"></span>
+                                                <span class="dot"></span>
+                                                <span class="dot"></span>
+                                                <span class="dot"></span>
+                                                <span class="dot"></span>
+                                                <span class="dot"></span>
+                                            </div>
+                                            <small>连续学习进度</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card" data-bs-toggle="tooltip" data-bs-placement="top" title="已完成任务数">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-tasks"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h6>完成任务</h6>
+                                        <div class="stat-value">
+                                            <span class="completed-tasks">0</span>
+                                            <small>/12</small>
+                                        </div>
+                                        <div class="task-progress">
+                                            <div class="progress">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <div class="task-badges">
+                                                <i class="fas fa-star" data-completed="false"></i>
+                                                <i class="fas fa-star" data-completed="false"></i>
+                                                <i class="fas fa-star" data-completed="false"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="learning-path-stages">
+                        <div class="path-stage">
+                            <div class="stage-header">
+                                <h5><i class="fas fa-flag-checkered"></i> 初级阶段 (A1-A2)</h5>
+                                <button class="btn-track" onclick="toggleTracking(this, 'beginner')">
+                                    <i class="fas fa-play"></i> 开始学习
+                                </button>
+                            </div>
+                            <ul>
+                                <li>
+                                    <div class="task-item">
+                                        <a href="/Vocabulary.html#basic-vocabulary" class="path-link">
+                                            基础词汇积累 (1000-2000词)
+                                            <i class="fas fa-arrow-right ms-2 link-arrow"></i>
+                                        </a>
+                                        <div class="task-progress">
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="task-time">0/60分钟</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="task-item">
+                                        <a href="/ai.html" class="path-link">
+                                            简单日常对话练习
+                                            <i class="fas fa-arrow-right ms-2 link-arrow"></i>
+                                        </a>
+                                        <div class="task-progress">
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="task-time">0/45分钟</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="task-item">
+                                        <a href="/Grammer.html#basic-grammar" class="path-link">
+                                            基础语法结构学习
+                                            <i class="fas fa-arrow-right ms-2 link-arrow"></i>
+                                        </a>
+                                        <div class="task-progress">
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="task-time">0/60分钟</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="task-item">
+                                        <a href="/pronunciation.html" class="path-link">
+                                            发音和音标训练
+                                            <i class="fas fa-arrow-right ms-2 link-arrow"></i>
+                                        </a>
+                                        <div class="task-progress">
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="task-time">0/50分钟</span>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
+                            </div>
+                        </div>
+                        <div class="path-stage">
+                            <div class="stage-header">
+                                <h5><i class="fas fa-running"></i> 中级阶段 (B1-B2)</h5>
+                                <button class="btn-track" onclick="toggleTracking(this, 'intermediate')" disabled>
+                                    <i class="fas fa-lock"></i> 待解锁
+                                </button>
+                            </div>
+                            <ul>
+                                <li>
+                                    <div class="task-item">
+                                        <a href="/Vocabulary.html#intermediate-vocabulary" class="path-link">
+                                            扩展词汇量 (3000-5000词)
+                                            <i class="fas fa-arrow-right ms-2 link-arrow"></i>
+                                        </a>
+                                        <div class="task-progress">
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="task-time">0/90分钟</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="task-item">
+                                        <a href="/Grammer.html#advanced-grammar" class="path-link">
+                                            复杂语法结构掌握
+                                            <i class="fas fa-arrow-right ms-2 link-arrow"></i>
+                                        </a>
+                                        <div class="task-progress">
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="task-time">0/75分钟</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>听力理解能力提升</li>
+                                <li>口语表达流畅度训练</li>
+                            </ul>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+                            </div>
+                        </div>
+                        <div class="path-stage">
+                            <div class="stage-header">
+                                <h5><i class="fas fa-trophy"></i> 高级阶段 (C1-C2)</h5>
+                                <button class="btn-track" onclick="toggleTracking(this, 'advanced')" disabled>
+                                    <i class="fas fa-lock"></i> 待解锁
+                                </button>
+                            </div>
+                            <ul>
+                                <li>
+                                    <div class="task-item">
+                                        <a href="/Vocabulary.html#advanced-vocabulary" class="path-link">
+                                            专业领域词汇学习
+                                            <i class="fas fa-arrow-right ms-2 link-arrow"></i>
+                                        </a>
+                                        <div class="task-progress">
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="task-time">0/120分钟</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>学术写作能力培养</li>
+                                <li>高级口语表达训练</li>
+                                <li>文化背景知识拓展</li>
+                            </ul>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 学习建议和目标设置 -->
+                    <div class="learning-tips mt-4">
+                        <div class="tips-header">
+                            <h5><i class="fas fa-lightbulb"></i> 学习建议</h5>
+                            <button class="btn-refresh" onclick="refreshTips()">
+                                <i class="fas fa-sync-alt"></i> 更新建议
+                            </button>
+                        </div>
+                        <div class="daily-goal-setting mb-3">
+                            <label>设置每日学习目标：</label>
+                            <div class="goal-inputs">
+                                <input type="number" id="dailyGoal" min="15" max="240" value="30" class="form-control">
+                                <span>分钟</span>
+                                <button class="btn-save" onclick="saveDailyGoal()">保存</button>
+                            </div>
+                        </div>
+                        <ul class="list-unstyled" id="dynamicTips">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>每天坚持学习30分钟</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>使用英语学习APP进行练习</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>观看英语电影和电视剧</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>加入英语学习社区</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="action-btn" onclick="startLearning()">开始学习</button>
+                    <button type="button" class="action-btn outline-btn" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function startTest() {
+            window.location.href = 'test.html';
+        }
+
+        // 添加滚动动画
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if (cardTop < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        function evaluateLevel() {
+            // 获取用户回答
+            const q1 = document.querySelector('input[name="question1"]:checked')?.value || 0;
+            const q2 = document.querySelector('input[name="question2"]:checked')?.value || 0;
+            const q3 = document.querySelector('input[name="question3"]:checked')?.value || 0;
+            
+            if (!q1 || !q2 || !q3) {
+                alert('请回答所有问题');
+                return;
+            }
+            
+            // 计算得分
+            const totalScore = parseInt(q1) + parseInt(q2) + parseInt(q3);
+            const avgScore = totalScore / 3;
+            
+            // 设置各项能力分数
+            const listeningScore = Math.round((parseInt(q1) / 4) * 100);
+            const speakingScore = Math.round((parseInt(q2) / 4) * 100);
+            const readingScore = Math.round((parseInt(q3) / 4) * 100);
+            
+            document.getElementById('listening-score').textContent = listeningScore + '%';
+            document.getElementById('speaking-score').textContent = speakingScore + '%';
+            document.getElementById('reading-score').textContent = readingScore + '%';
+            
+            document.getElementById('listening-bar').style.width = listeningScore + '%';
+            document.getElementById('speaking-bar').style.width = speakingScore + '%';
+            document.getElementById('reading-bar').style.width = readingScore + '%';
+            
+            // 确定英语水平
+            let level, levelClass, recommendation;
+            
+            if (avgScore < 2) {
+                level = 'A1 初级';
+                levelClass = 'level-beginner';
+                recommendation = '建议从基础词汇和简单句型开始学习，可以使用英语学习应用每天练习15-30分钟。';
+            } else if (avgScore < 3) {
+                level = 'A2-B1 中级';
+                levelClass = 'level-intermediate';
+                recommendation = '建议通过观看英语电影、听英语播客来提高听力，同时扩大词汇量，尝试用英语写日记。';
+            } else {
+                level = 'B2-C1 高级';
+                levelClass = 'level-advanced';
+                recommendation = '你已经具备较好的英语基础，建议通过阅读原版书籍、参与英语讨论来进一步提高，可以考虑准备雅思或托福考试。';
+            }
+            
+            document.getElementById('level-text').textContent = level;
+            document.getElementById('level-badge').className = 'level-indicator ' + levelClass + ' my-3';
+            document.getElementById('recommendation').textContent = recommendation;
+            
+            // 显示结果
+            document.getElementById('assessment-questions').style.display = 'none';
+            document.getElementById('assessment-result').style.display = 'block';
+        }
+        
+        function resetAssessment() {
+            // 重置表单
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            // 切换显示
+            document.getElementById('assessment-questions').style.display = 'block';
+            document.getElementById('assessment-result').style.display = 'none';
+        }
+
+        // 学习追踪相关函数
+        let isTracking = false;
+        let startTime = null;
+        let totalStudyTime = 0;
+        let studyDays = 0;
+        let completedTasks = 0;
+
+        function toggleTracking(btn, level) {
+            if (!isTracking) {
+                startTracking(btn, level);
+            } else {
+                stopTracking(btn, level);
+            }
+        }
+
+        function startTracking(btn, level) {
+            isTracking = true;
+            startTime = new Date();
+            btn.innerHTML = '<i class="fas fa-stop"></i> 停止学习';
+            btn.classList.add('tracking');
+            
+            // 开始计时器
+            updateTimer();
+        }
+
+        function stopTracking(btn, level) {
+            isTracking = false;
+            if (startTime) {
+                const endTime = new Date();
+                const studyTime = Math.floor((endTime - startTime) / 1000 / 60); // 转换为分钟
+                totalStudyTime += studyTime;
+                updateStatistics(studyTime);
+            }
+            btn.innerHTML = '<i class="fas fa-play"></i> 开始学习';
+            btn.classList.remove('tracking');
+            startTime = null;
+        }
+
+        function updateTimer() {
+            if (isTracking && startTime) {
+                const now = new Date();
+                const elapsedMinutes = Math.floor((now - startTime) / 1000 / 60);
+                document.querySelector('.total-study-time').textContent = `${Math.floor(totalStudyTime + elapsedMinutes)}分钟`;
+                setTimeout(updateTimer, 1000);
+            }
+        }
+
+        function updateStatistics(studyTime) {
+            // 更新总学习时间
+            document.querySelector('.total-study-time').textContent = `${totalStudyTime}分钟`;
+            
+            // 更新学习天数
+            const today = new Date().toLocaleDateString();
+            if (!localStorage.getItem('lastStudyDay') || localStorage.getItem('lastStudyDay') !== today) {
+                studyDays++;
+                localStorage.setItem('lastStudyDay', today);
+                document.querySelector('.study-days').textContent = `${studyDays}天`;
+            }
+            
+            // 保存数据到localStorage
+            localStorage.setItem('totalStudyTime', totalStudyTime);
+            localStorage.setItem('studyDays', studyDays);
+        }
+
+        function saveDailyGoal() {
+            const goal = document.getElementById('dailyGoal').value;
+            localStorage.setItem('dailyGoal', goal);
+            alert('每日学习目标已设置为 ' + goal + ' 分钟！');
+        }
+
+        function refreshTips() {
+            const tips = [
+                '建议在固定时间学习，养成良好习惯',
+                '多听多说，不要害怕犯错',
+                '使用英语APP进行每日练习',
+                '观看英语原版视频提高听力',
+                '坚持记录学习笔记',
+                '和学习伙伴一起练习口语',
+                '使用思维导图整理知识点',
+                '制定合理的学习计划'
+            ];
+            
+            const dynamicTips = document.getElementById('dynamicTips');
+            dynamicTips.innerHTML = '';
+            
+            // 随机选择4个建议显示
+            const selectedTips = [];
+            while (selectedTips.length < 4) {
+                const randomTip = tips[Math.floor(Math.random() * tips.length)];
+                if (!selectedTips.includes(randomTip)) {
+                    selectedTips.push(randomTip);
+                }
+            }
+            
+            selectedTips.forEach(tip => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check-circle text-success me-2"></i>${tip}`;
+                dynamicTips.appendChild(li);
+            });
+        }
+
+        // 页面加载时初始化数据
+        document.addEventListener('DOMContentLoaded', function() {
+            totalStudyTime = parseInt(localStorage.getItem('totalStudyTime')) || 0;
+            studyDays = parseInt(localStorage.getItem('studyDays')) || 0;
+            const dailyGoal = localStorage.getItem('dailyGoal');
+            
+            if (dailyGoal) {
+                document.getElementById('dailyGoal').value = dailyGoal;
+            }
+            
+            document.querySelector('.total-study-time').textContent = `${totalStudyTime}分钟`;
+            document.querySelector('.study-days').textContent = `${studyDays}天`;
+        });
+
+        // 学习统计相关的JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化提示工具
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+
+            // 从localStorage加载数据
+            let totalStudyTime = parseInt(localStorage.getItem('totalStudyTime')) || 0;
+            let studyDays = parseInt(localStorage.getItem('studyDays')) || 0;
+            let completedTasks = parseInt(localStorage.getItem('completedTasks')) || 0;
+            let lastStudyDate = localStorage.getItem('lastStudyDate');
+            let studyStreak = parseInt(localStorage.getItem('studyStreak')) || 0;
+
+            // 更新显示
+            updateStatistics();
+
+            // 更新学习进度函数
+            function updateStatistics() {
+                // 更新总学习时长
+                document.querySelector('.total-study-time').textContent = totalStudyTime;
+                let timeProgress = (totalStudyTime / 120) * 100; // 假设每天目标是120分钟
+                document.querySelector('.stat-card:first-child .progress-bar').style.width = `${Math.min(timeProgress, 100)}%`;
+
+                // 更新学习天数和连续打卡
+                document.querySelector('.study-days').textContent = studyDays;
+                updateStreakDots(studyStreak);
+
+                // 更新任务完成情况
+                document.querySelector('.completed-tasks').textContent = completedTasks;
+                let taskProgress = (completedTasks / 12) * 100;
+                document.querySelector('.stat-card:last-child .progress-bar').style.width = `${taskProgress}%`;
+                updateTaskStars(completedTasks);
+            }
+
+            // 更新连续打卡点的显示
+            function updateStreakDots(streak) {
+                const dots = document.querySelectorAll('.streak-dots .dot');
+                dots.forEach((dot, index) => {
+                    if (index < streak) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            // 更新任务星星
+            function updateTaskStars(completed) {
+                const stars = document.querySelectorAll('.task-badges .fa-star');
+                stars.forEach((star, index) => {
+                    if (completed >= ((index + 1) * 4)) { // 每4个任务点亮一颗星
+                        star.classList.add('active');
+                        star.setAttribute('data-completed', 'true');
+                    }
+                });
+            }
+
+            // 模拟学习时间增加
+            function addStudyTime(minutes) {
+                totalStudyTime += minutes;
+                localStorage.setItem('totalStudyTime', totalStudyTime);
+                
+                // 检查是否是新的一天
+                const today = new Date().toDateString();
+                if (lastStudyDate !== today) {
+                    studyDays++;
+                    studyStreak++;
+                    localStorage.setItem('studyDays', studyDays);
+                    localStorage.setItem('studyStreak', studyStreak);
+                    localStorage.setItem('lastStudyDate', today);
+                }
+                
+                updateStatistics();
+            }
+
+            // 模拟完成任务
+            function completeTask() {
+                if (completedTasks < 12) {
+                    completedTasks++;
+                    localStorage.setItem('completedTasks', completedTasks);
+                    updateStatistics();
+                }
+            }
+
+            // 为测试目的添加点击事件
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    if (this.querySelector('.fa-clock')) {
+                        addStudyTime(15); // 每次点击增加15分钟
+                    } else if (this.querySelector('.fa-tasks')) {
+                        completeTask();
+                    }
+                });
+            });
+        });
+
+        // 计时器相关变量
+        let timerInterval;
+        let studyStartTime;
+        let elapsedTime = 0;
+        let isPaused = false;
+        
+        // 获取DOM元素
+        const hoursDisplay = document.getElementById('hours');
+        const minutesDisplay = document.getElementById('minutes');
+        const secondsDisplay = document.getElementById('seconds');
+        const startButton = document.getElementById('startTimer');
+        const pauseButton = document.getElementById('pauseTimer');
+        const stopButton = document.getElementById('stopTimer');
+        const statusText = document.querySelector('.status-text');
+        const timerDisplay = document.querySelector('.timer-display');
+        
+        // 计时器功能
+        function startTimer() {
+            if (!timerInterval) {
+                studyStartTime = Date.now() - elapsedTime;
+                timerInterval = setInterval(updateTimer, 1000);
+                startButton.disabled = true;
+                pauseButton.disabled = false;
+                stopButton.disabled = false;
+                statusText.textContent = '正在学习中...';
+                timerDisplay.classList.add('active');
+                
+                // 更新按钮状态
+                startButton.style.display = 'none';
+                pauseButton.style.display = 'inline-flex';
+                stopButton.style.display = 'inline-flex';
+            }
+        }
+        
+        function pauseTimer() {
+            if (timerInterval) {
+                if (!isPaused) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    isPaused = true;
+                    pauseButton.innerHTML = '<i class="fas fa-play"></i> 继续';
+                    statusText.textContent = '已暂停';
+                    timerDisplay.classList.remove('active');
+                } else {
+                    startTimer();
+                    isPaused = false;
+                    pauseButton.innerHTML = '<i class="fas fa-pause"></i> 暂停';
+                }
+            }
+        }
+        
+        function stopTimer() {
+            if (timerInterval || isPaused) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                
+                // 保存学习记录
+                const duration = Math.floor(elapsedTime / 1000 / 60); // 转换为分钟
+                saveStudyRecord(duration);
+                
+                // 重置计时器
+                elapsedTime = 0;
+                updateTimerDisplay(0);
+                startButton.disabled = false;
+                pauseButton.disabled = true;
+                stopButton.disabled = true;
+                isPaused = false;
+                
+                // 重置按钮状态
+                startButton.style.display = 'inline-flex';
+                pauseButton.style.display = 'inline-flex';
+                stopButton.style.display = 'inline-flex';
+                pauseButton.innerHTML = '<i class="fas fa-pause"></i> 暂停';
+                
+                statusText.textContent = '准备开始学习...';
+                timerDisplay.classList.remove('active');
+                
+                // 更新图表
+                updateStudyChart();
+            }
+        }
+        
+        function updateTimer() {
+            elapsedTime = Date.now() - studyStartTime;
+            updateTimerDisplay(elapsedTime);
+        }
+        
+        function updateTimerDisplay(time) {
+            const seconds = Math.floor((time / 1000) % 60);
+            const minutes = Math.floor((time / 1000 / 60) % 60);
+            const hours = Math.floor(time / 1000 / 60 / 60);
+            
+            hoursDisplay.textContent = hours.toString().padStart(2, '0');
+            minutesDisplay.textContent = minutes.toString().padStart(2, '0');
+            secondsDisplay.textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // 保存学习记录
+        function saveStudyRecord(duration) {
+            const today = new Date().toISOString().split('T')[0];
+            let studyRecords = JSON.parse(localStorage.getItem('studyRecords') || '{}');
+            
+            if (studyRecords[today]) {
+                studyRecords[today] += duration;
+            } else {
+                studyRecords[today] = duration;
+            }
+            
+            localStorage.setItem('studyRecords', JSON.stringify(studyRecords));
+            
+            // 更新总学习时间
+            const totalStudyTime = parseInt(localStorage.getItem('totalStudyTime') || '0');
+            localStorage.setItem('totalStudyTime', totalStudyTime + duration);
+            
+            // 更新UI显示
+            document.querySelector('.total-study-time').textContent = (totalStudyTime + duration).toString();
+            updateStatistics();
+        }
+        
+        // 初始化学习时长图表
+        let studyChart;
+        
+        function initStudyChart() {
+            const ctx = document.getElementById('studyChart').getContext('2d');
+            
+            // 创建渐变背景
+            const gradientFill = ctx.createLinearGradient(0, 0, 0, 200);
+            gradientFill.addColorStop(0, 'rgba(37, 99, 235, 0.2)');
+            gradientFill.addColorStop(1, 'rgba(37, 99, 235, 0)');
+            
+            studyChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: '学习时长',
+                            data: [],
+                            borderColor: 'rgb(37, 99, 235)',
+                            backgroundColor: gradientFill,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: 'rgb(37, 99, 235)',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '目标时长',
+                            data: [],
+                            borderColor: 'rgba(0, 195, 255, 0.5)',
+                            borderDash: [5, 5],
+                            tension: 0.4,
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            titleColor: '#1a1a1a',
+                            bodyColor: '#1a1a1a',
+                            borderColor: 'rgba(37, 99, 235, 0.1)',
+                            borderWidth: 1,
+                            padding: 10,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '分钟';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '分钟';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateStudyChart() {
+            const studyRecords = JSON.parse(localStorage.getItem('studyRecords') || '{}');
+            const dailyGoal = parseInt(localStorage.getItem('dailyGoal') || '120');
+            
+            // 获取最近7天的数据
+            const dates = [];
+            const durations = [];
+            const goals = [];
+            let weeklyTotal = 0;
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                const duration = studyRecords[dateStr] || 0;
+                
+                weeklyTotal += duration;
+                dates.push(date.getDate() + '日');
+                durations.push(duration);
+                goals.push(dailyGoal);
+                
+                // 更新今日学习时长
+                if (i === 0) {
+                    document.getElementById('todayStudyTime').textContent = duration + '分钟';
+                }
+            }
+            
+            // 更新本周累计时长
+            document.getElementById('weeklyStudyTime').textContent = weeklyTotal + '分钟';
+            
+            studyChart.data.labels = dates;
+            studyChart.data.datasets[0].data = durations;
+            studyChart.data.datasets[1].data = goals;
+            studyChart.update('none'); // 使用 'none' 模式来避免动画重复
+        }
+        
+        // 添加事件监听器
+        startButton.addEventListener('click', startTimer);
+        pauseButton.addEventListener('click', pauseTimer);
+        stopButton.addEventListener('click', stopTimer);
+        
+        // 页面加载时初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            initStudyChart();
+            updateStudyChart();
+        });
+    </script>
+</body>
+</html>

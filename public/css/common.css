@@ -1,0 +1,374 @@
+/* 退出按钮和用户信息样式 */
+#logoutItem, #userInfoItem {
+    display: none; /* 初始隐藏 */
+}
+
+/* 导航栏退出按钮悬停样式 */
+#logoutBtn:hover {
+    cursor: pointer;
+    color: #dc3545;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    #userPhoneDisplay {
+        display: none !important; /* 在小屏幕上隐藏手机号 */
+    }
+}
+
+/* 通用CSS样式 */
+
+/* 基础样式重置和设置 */
+:root {
+  --primary-color: #4F46E5;
+  --primary-hover: #4338CA;
+  --secondary-color: #10B981;
+  --accent-color: #F59E0B;
+  --dark-color: #1F2937;
+  --light-color: #F9FAFB;
+  --gray-color: #6B7280;
+  --light-gray: #E5E7EB;
+  --success-color: #10B981;
+  --warning-color: #F59E0B;
+  --danger-color: #EF4444;
+  --info-color: #3B82F6;
+  --body-bg: #F8F9FA;
+  --card-bg: #FFFFFF;
+  --border-radius: 0.5rem;
+  --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--body-bg);
+  color: var(--dark-color);
+  line-height: 1.6;
+}
+
+/* 导航栏样式 */
+.navbar {
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.navbar-brand img {
+  margin-right: 0.5rem;
+}
+
+.navbar .nav-link {
+  color: var(--dark-color);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  transition: var(--transition);
+  border-radius: var(--border-radius);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--primary-color);
+  background-color: rgba(79, 70, 229, 0.08);
+}
+
+.navbar .nav-link i {
+  margin-right: 0.35rem;
+}
+
+/* 用户菜单样式 */
+.user-menu {
+  display: flex;
+  align-items: center;
+}
+
+.notification-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+.notification-icon i {
+  font-size: 1.25rem;
+  color: var(--gray-color);
+}
+
+.notification-icon .badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  font-size: 0.65rem;
+  padding: 0.25rem 0.45rem;
+}
+
+.user-dropdown {
+  position: relative;
+}
+
+.user-dropdown .dropdown-toggle {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.user-dropdown .dropdown-toggle::after {
+  display: none;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 0.5rem;
+}
+
+.user-name {
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+
+.dropdown-item i {
+  margin-right: 0.5rem;
+  color: var(--gray-color);
+  width: 1rem;
+  text-align: center;
+}
+
+/* 页脚样式 */
+.footer {
+  background-color: var(--card-bg);
+  padding: 3rem 0;
+  margin-top: 4rem;
+  border-top: 1px solid var(--light-gray);
+}
+
+.footer-title {
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  color: var(--dark-color);
+}
+
+.footer-link {
+  display: block;
+  color: var(--gray-color);
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-link:hover {
+  color: var(--primary-color);
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--light-gray);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+}
+
+.social-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--light-color);
+  border-radius: 50%;
+  color: var(--dark-color);
+  margin-right: 0.75rem;
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* 页面顶部横幅 */
+.page-header {
+  background-color: var(--primary-color);
+  background-image: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  color: white;
+  padding: 3rem 0;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background-color: var(--body-bg);
+  transform: skewY(-1deg);
+  z-index: 1;
+}
+
+.page-header h1 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.page-header p {
+  opacity: 0.9;
+  font-size: 1.15rem;
+  max-width: 700px;
+}
+
+/* 表单样式 */
+.form-control {
+  border-radius: var(--border-radius);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--light-gray);
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.15);
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-text {
+  color: var(--gray-color);
+}
+
+/* 进度条样式 */
+.progress {
+  height: 0.75rem;
+  border-radius: 1rem;
+  background-color: var(--light-gray);
+}
+
+.progress-bar {
+  background-color: var(--primary-color);
+  border-radius: 1rem;
+}
+
+/* 学习卡片 */
+.learning-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.learning-card .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.learning-card .card-text {
+  flex: 1;
+}
+
+.learning-card .progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--gray-color);
+  margin-top: 0.75rem;
+}
+
+.learning-card .progress {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 技能图标 */
+.skill-icon {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .page-header {
+    padding: 2rem 0;
+  }
+  
+  .page-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .card-img-top {
+    height: 150px;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+} 

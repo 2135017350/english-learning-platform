@@ -1,0 +1,123 @@
+
+body {
+    font-family: 'Century Gothic', sans-serif;
+}
+.container-fluid {
+    max-width: 1600px;
+}
+.container_wapper {
+    width: 100%;
+    background: #c0c0c0;
+}
+
+h1 {
+    margin-top: 60px;
+    margin-bottom: 60px;
+    text-align: center;
+    font: normal normal normal 34px/60px 'Century Gothic', sans-serif;
+    color: #3b3b3b;
+}
+
+.copyrights{text-indent:-9999px;height:0;line-height:0;font-size:0;overflow:hidden;}
+/*about our organization*/
+
+/*events*/
+#templatemo_events {
+    
+    float: left;
+    overflow: hidden;
+}
+#templatemo_events h1{
+    color: black;
+}
+#templatemo_events .event_box_wap {
+    overflow:hidden;
+    margin-bottom: 30px;
+    cursor: pointer;
+    position: relative;
+}
+#templatemo_events .event_box_wap .event_box_img {
+    position: relative;
+    top: 0;
+}
+#templatemo_events .event_box_wap .event_box_caption {
+    position: relative;
+    top: 0;
+    padding-bottom: 10px;
+    background: #fff;
+    width: 100%;
+    border-top: 3px solid #3c6f8c;
+}
+#templatemo_events .event_box_wap h1,
+#templatemo_events .event_box_wap p {
+    margin: 0;
+    color: #000000;
+    text-align: left;
+}
+#templatemo_events .event_box_wap p {
+    padding: 5px 20px 15px 20px;
+}
+#templatemo_events .event_box_wap h1 {
+    padding: 20px 20px 20px 20px;
+    font-size: 24px;
+    line-height: 24px;
+}
+
+/*contact*/
+#templatemo_contact {
+    float: left;
+}
+#templatemo_contact h1 {
+    color: #fff;
+}
+#templatemo_contact h2 {
+    font-size: 24px;
+    color: #fff;
+    padding-top: 0;
+    padding-bottom: 20px;
+}
+#templatemo_contact_map {
+    width: 100%;
+    height: 320px;
+    float: left;
+    margin-bottom: 40px;
+}
+#templatemo_contact ul li a {
+    background: none;
+}
+#templatemo_contact ul li a i {
+    width: 60px;
+    padding: 20px 0;
+    font-size: 32px;
+    color: #fff;
+    text-align: center;
+}
+#templatemo_contact p {
+    color: #fff;
+    line-height: 30px;
+	margin-top: 15px;
+}
+#templatemo_contact input {
+    width: 100%;
+    height: 50px;
+    padding: 10px;
+    border: none;
+}
+#templatemo_contact textarea {
+    border: none;
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+}
+#templatemo_contact button {
+    width: 100%;
+    height: 50px;
+    float: left;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border: none;
+    background: #eaeaea;
+}
+#templatemo_contact button:hover {
+    background: #f4f4f4;
+}

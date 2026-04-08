@@ -1,0 +1,17 @@
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+.nav-link {
+    font-size: 1.1rem;
+}
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+}
+.content-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 水平居中 */
+    padding: 20px;
+}

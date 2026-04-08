@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - 基于大语言模型的英语学习平台</title>
+    <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/components/footer.css">
+    {{#each styles}}
+    <link rel="stylesheet" href="/css/{{this}}.css">
+    {{/each}}
+</head>
+<body>
+    {{#if user}}
+    {{> header}}
+    {{/if}}
+    <div class="container main-content">
+        {{{body}}}
+    </div>
+    
+    <div id="footer-container"></div>
+    
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/common/load-footer.js"></script>
+    {{#each scripts}}
+    <script src="/js/{{this}}.js"></script>
+    {{/each}}
+</body>
+</html> 

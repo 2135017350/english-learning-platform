@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语词典 - 高效学习单词</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/index.css" rel="stylesheet">
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/templatemo_style.css" rel="stylesheet">
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.css'>
+    
+    <!-- jQuery必须在其他脚本之前加载 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // 添加jQuery备份，以防CDN加载失败
+        if (typeof jQuery === 'undefined') {
+            document.write('<script src="js/jquery-3.6.0.min.js"><\/script>');
+        }
+    </script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <style>
+    /* 词典页面特定样式 */
+    .dictionary-container {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+    
+    .search-box {
+        position: relative;
+        margin-bottom: 30px;
+    }
+    
+    .search-box input {
+        padding-right: 50px;
+        border-radius: 30px;
+        height: 50px;
+        font-size: 18px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .search-box button {
+        position: absolute;
+        right: 5px;
+        top: 5px;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .word-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+    
+    .word-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .word-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    
+    .word-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+    }
+    
+    .phonetic {
+        color: #6c757d;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    
+    .definition {
+        margin-bottom: 15px;
+    }
+    
+    .part-of-speech {
+        font-weight: 600;
+        color: #007bff;
+        margin-right: 10px;
+    }
+    
+    .example {
+        background-color: #f8f9fa;
+        padding: 10px 15px;
+        border-radius: 5px;
+        margin-top: 10px;
+        font-style: italic;
+        color: #6c757d;
+    }
+    
+    .tools-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+    
+    .tool-button {
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .history-list {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    
+    .history-item {
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 5px;
+        transition: background-color 0.2s;
+    }
+    
+    .history-item:hover {
+        background-color: #f0f0f0;
+    }
+    
+    .bookmark-icon {
+        cursor: pointer;
+        font-size: 24px;
+        color: #adb5bd;
+        transition: color 0.3s;
+    }
+    
+    .bookmark-icon.active {
+        color: #ffc107;
+    }
+    
+    .pronunciation-btn {
+        background: none;
+        border: none;
+        color: #007bff;
+        cursor: pointer;
+    }
+    
+    .related-words {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    .related-word {
+        background-color: #e9ecef;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .related-word:hover {
+        background-color: #dee2e6;
+    }
+    
+    .loading-spinner {
+        display: none;
+        text-align: center;
+        padding: 30px;
+    }
+    
+    @media (max-width: 768px) {
+        .dictionary-container {
+            padding: 15px;
+        }
+        
+        .word-title {
+            font-size: 24px;
+        }
+    }
+    </style>
+</head>
+<body>
+<!-- 导航栏 -->
+<nav class="dazzling-navbar">
+    <div class="container">
+        <a class="dazzling-navbar-brand" href="#">英语学习</a>
+        <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <div class="dazzling-navbar-toggler-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+        <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/index.html">
+                        <span class="hover-effect"></span>
+                        首页
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Englishlevels.html">
+                        <span class="hover-effect"></span>
+                        英语水平
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Skills.html">
+                        <span class="hover-effect"></span>
+                        技能
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Grammer.html">
+                        <span class="hover-effect"></span>
+                        语法
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vocabulary.html">
+                        <span class="hover-effect"></span>
+                        词汇
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Onlinecourses.html">
+                        <span class="hover-effect"></span>
+                        在线课程
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/ai.html">
+                        <span class="hover-effect"></span>
+                        AI助手
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/login.html">登录</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/register.html">注册</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- 光标跟踪元素 -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+</nav>
+
+    <!-- 主要内容 -->
+                <li class="nav-item">
+                    <a class="nav-link" href="/register.html">注册</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 页面标题 -->
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4">英语词典</h1>
+            <p class="lead">快速查询单词，高效学习英语</p>
+            
+            <!-- 简化用户状态显示，不再需要登录状态 -->
+            <div id="user-status" class="mt-3">
+                <div id="info-status">
+                    <span class="badge bg-info">本地模式</span>
+                    <small class="text-muted ms-2">数据将保存在您的浏览器中</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 主要内容区域 -->
+<div class="container dictionary-container">
+    <div class="row">
+        <!-- 左侧搜索和结果区域 -->
+        <div class="col-lg-8">
+            <!-- 搜索框 -->
+            <div class="search-box">
+                <input type="text" class="form-control" id="word-search" placeholder="输入要查询的单词...">
+                <button class="btn btn-primary" id="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <!-- 加载动画 -->
+            <div class="loading-spinner" id="loading-spinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">正在查询...</p>
+            </div>
+            
+            <!-- 单词展示卡片 -->
+            <div class="word-card" id="word-result">
+                <div class="word-header">
+                    <h2 class="word-title">dictionary</h2>
+                    <i class="far fa-bookmark bookmark-icon" id="bookmark-btn"></i>
+                </div>
+                
+                <div class="phonetic">
+                    <span>/ˈdɪkʃəˌnɛri/</span>
+                    <button class="pronunciation-btn">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+                
+                <div class="definitions">
+                    <div class="definition">
+                        <span class="part-of-speech">名词</span>
+                        <span>一本收录词汇表的书籍，通常按字母顺序排列，给出词义、发音、词源等信息。</span>
+                        <div class="example">I need to look up this word in the dictionary.</div>
+                    </div>
+                    
+                    <div class="definition">
+                        <span class="part-of-speech">名词</span>
+                        <span>一种按特定顺序排列的参考资料，提供特定主题的信息。</span>
+                        <div class="example">A dictionary of science terms.</div>
+                    </div>
+                </div>
+                
+                <div class="related-words">
+                    <div class="related-word">vocabulary</div>
+                    <div class="related-word">thesaurus</div>
+                    <div class="related-word">glossary</div>
+                    <div class="related-word">lexicon</div>
+                </div>
+                
+                <div class="tools-section">
+                    <button class="btn btn-sm btn-outline-primary tool-button" id="add-to-wordbook-btn">
+                        <i class="fas fa-plus-circle"></i> 添加到生词本
+                    </button>
+                    <button class="btn btn-sm btn-outline-success tool-button">
+                        <i class="fas fa-share-alt"></i> 分享
+                    </button>
+                    <button class="btn btn-sm btn-outline-info tool-button">
+                        <i class="fas fa-print"></i> 打印
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 学习建议 -->
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">学习建议</h5>
+                </div>
+                <div class="card-body">
+                    <p>根据您的搜索历史，我们推荐您可以：</p>
+                    <ul>
+                        <li>尝试使用这个单词造句，加深记忆</li>
+                        <li>查看相关单词，扩展词汇量</li>
+                        <li>使用我们的<a href="Vocabulary.html">词汇训练</a>功能，系统性学习</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧工具栏 -->
+        <div class="col-lg-4 mt-4 mt-lg-0">
+            <!-- 历史记录 -->
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">搜索历史</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush history-list">
+                        <li class="list-group-item history-item">dictionary</li>
+                        <li class="list-group-item history-item">vocabulary</li>
+                        <li class="list-group-item history-item">grammar</li>
+                        <li class="list-group-item history-item">pronunciation</li>
+                        <li class="list-group-item history-item">fluency</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-sm btn-outline-secondary w-100" id="clear-history-btn">清除历史</button>
+                </div>
+            </div>
+            
+            <!-- 收藏夹 -->
+            <div class="card mb-4">
+                <div class="card-header bg-warning d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">收藏夹</h5>
+                    <button class="btn btn-sm btn-outline-dark" id="export-bookmarks-btn" title="导出收藏夹">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush bookmark-list">
+                        <!-- 收藏列表将通过JavaScript动态添加 -->
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-sm btn-outline-warning w-100" id="clear-bookmarks-btn">清空收藏夹</button>
+                </div>
+            </div>
+            
+            <!-- 单词本 -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">生词本</h5>
+                    <button class="btn btn-sm btn-outline-light" id="export-wordbook-btn" title="导出生词本">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush wordbook-list">
+                        <!-- 生词列表将通过JavaScript动态添加 -->
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-sm btn-outline-primary w-100" id="clear-wordbook-btn">清空生词本</button>
+                </div>
+            </div>
+            
+            <!-- 每日单词 -->
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">每日单词</h5>
+                </div>
+                <div class="card-body" id="daily-word-container">
+                    <h4 id="daily-word-title">serendipity</h4>
+                    <p class="text-muted" id="daily-word-phonetic">/ˌsɛrənˈdɪpɪti/</p>
+                    <p id="daily-word-definition">意外发现美好事物的能力；幸运；机缘巧合</p>
+                    <p class="fst-italic" id="daily-word-example">The discovery of penicillin was a serendipity.</p>
+                    <div class="d-flex justify-content-between mt-3">
+                        <button class="btn btn-sm btn-success" id="change-daily-word-btn">
+                            <i class="fas fa-sync-alt"></i> 换一个
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary" id="add-daily-to-wordbook-btn">
+                            <i class="fas fa-plus-circle"></i> 添加到生词本
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 底部区域 -->
+<footer class="bg-light py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <p>&copy; 2023 英语学习平台. 保留所有权利.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-decoration-none me-3">隐私政策</a>
+                <a href="#" class="text-decoration-none me-3">使用条款</a>
+                <a href="#" class="text-decoration-none">联系我们</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript 脚本 -->
+<script>
+    // 确保DOM加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+        // 用户数据 - 使用localStorage存储
+        let userHistory = [];
+        let userBookmarks = [];
+        let userWordbook = []; // 单词本数组
+        
+        // 加载本地存储的数据
+        loadLocalData();
+        
+        // 搜索按钮点击事件
+        $('#search-btn').click(function() {
+            searchWord();
+        });
+        
+        // 回车键搜索
+        $('#word-search').keypress(function(e) {
+            if (e.which === 13) {
+                searchWord();
+            }
+        });
+        
+        // 收藏按钮点击事件
+        $('#bookmark-btn').click(function() {
+            $(this).toggleClass('active fas');
+            
+            const word = $('.word-title').text();
+            const phonetic = $('.phonetic span').text();
+            
+            if ($(this).hasClass('active')) {
+                addToBookmarks(word, phonetic);
+                showToast('单词已添加到收藏夹');
+            } else {
+                removeFromBookmarks(word);
+                showToast('单词已从收藏夹移除');
+            }
+        });
+        
+        // 清空收藏夹按钮点击事件
+        $('#clear-bookmarks-btn').click(function() {
+            clearBookmarks();
+        });
+        
+        // 导出收藏夹按钮点击事件
+        $('#export-bookmarks-btn').click(function() {
+            exportBookmarks();
+        });
+        
+        // 添加到生词本按钮点击事件
+        $('#add-to-wordbook-btn').click(function() {
+            const word = $('.word-title').text();
+            const phonetic = $('.phonetic span').text();
+            const definitions = [];
+            
+            // 获取单词的所有释义
+            $('.definition').each(function() {
+                const partOfSpeech = $(this).find('.part-of-speech').text();
+                const definition = $(this).find('span').eq(1).text();
+                const example = $(this).find('.example').text() || '';
+                
+                definitions.push({
+                    partOfSpeech: partOfSpeech,
+                    definition: definition,
+                    example: example
+                });
+            });
+            
+            // 添加到生词本
+            addToWordbook(word, phonetic, definitions);
+        });
+        
+        // 清除历史记录按钮点击事件
+        $('#clear-history-btn').click(function() {
+            clearHistory();
+        });
+        
+        // 清空生词本按钮点击事件
+        $('#clear-wordbook-btn').click(function() {
+            clearWordbook();
+        });
+        
+        // 导出生词本按钮点击事件
+        $('#export-wordbook-btn').click(function() {
+            exportWordbook();
+        });
+        
+        // 点击相关单词事件
+        $(document).on('click', '.related-word', function() {
+            $('#word-search').val($(this).text());
+            searchWord();
+        });
+        
+        // 每日单词换一个按钮事件
+        $('#change-daily-word-btn').click(function() {
+            loadRandomDailyWord();
+        });
+        
+        // 添加每日单词到生词本按钮事件
+        $('#add-daily-to-wordbook-btn').click(function() {
+            const word = $('#daily-word-title').text();
+            const phonetic = $('#daily-word-phonetic').text();
+            const definition = $('#daily-word-definition').text();
+            
+            // 创建一个简单的definitions对象
+            const definitions = [{
+                partOfSpeech: '',
+                definition: definition,
+                example: $('#daily-word-example').text() || ''
+            }];
+            
+            // 添加到生词本
+            addToWordbook(word, phonetic, definitions);
+        });
+        
+        // 初始化每日单词
+        initDailyWord();
+        
+        // 加载本地存储的数据
+        function loadLocalData() {
+            try {
+                // 加载历史记录
+                const savedHistory = localStorage.getItem('dictionaryHistory');
+                if (savedHistory) {
+                    userHistory = JSON.parse(savedHistory);
+                    
+                    // 清空现有历史记录
+                    $('.history-list').empty();
+                    
+                    // 显示历史记录
+                    userHistory.forEach(word => {
+                        const historyItem = $('<li class="list-group-item history-item"></li>').text(word);
+                        $('.history-list').append(historyItem);
+                        
+                        // 点击事件
+                        historyItem.click(function() {
+                            $('#word-search').val($(this).text());
+                            searchWord();
+                        });
+                    });
+                }
+                
+                // 加载收藏夹
+                const savedBookmarks = localStorage.getItem('dictionaryBookmarks');
+                if (savedBookmarks) {
+                    // 尝试解析收藏夹数据
+                    const parsedBookmarks = JSON.parse(savedBookmarks);
+                    
+                    // 检查是旧版本数据（仅单词数组）还是新版本数据（对象数组）
+                    if (Array.isArray(parsedBookmarks) && parsedBookmarks.length > 0) {
+                        if (typeof parsedBookmarks[0] === 'string') {
+                            // 旧版本数据，转换为新格式
+                            userBookmarks = parsedBookmarks.map(word => ({
+                                word: word,
+                                phonetic: '',
+                                addedAt: new Date().toISOString()
+                            }));
+                        } else {
+                            // 新版本数据
+                            userBookmarks = parsedBookmarks;
+                        }
+                    }
+                    
+                    // 更新DOM
+                    updateBookmarksDisplay();
+                }
+                
+                // 加载生词本
+                const savedWordbook = localStorage.getItem('dictionaryWordbook');
+                if (savedWordbook) {
+                    userWordbook = JSON.parse(savedWordbook);
+                    
+                    // 如果存在生词本数据，显示生词本
+                    if (userWordbook.length > 0) {
+                        updateWordbookDisplay();
+                    }
+                }
+                
+                showToast('数据加载完成');
+            } catch (error) {
+                console.error('加载本地数据失败:', error);
+                showToast('加载数据失败，请重试');
+            }
+        }
+        
+        // 添加到历史记录
+        function addToHistory(word) {
+            // 如果单词已在历史记录中，先移除它（以便放到最前面）
+            const index = userHistory.indexOf(word);
+            if (index !== -1) {
+                userHistory.splice(index, 1);
+            }
+            
+            // 添加到历史记录数组的开头
+            userHistory.unshift(word);
+            
+            // 限制历史记录数量不超过10个
+            if (userHistory.length > 10) {
+                userHistory.pop();
+            }
+            
+            // 保存到localStorage
+            localStorage.setItem('dictionaryHistory', JSON.stringify(userHistory));
+            
+            // 更新DOM
+            $('.history-list').empty();
+            userHistory.forEach(w => {
+                const historyItem = $('<li class="list-group-item history-item"></li>').text(w);
+                $('.history-list').append(historyItem);
+                
+                // 点击事件
+                historyItem.click(function() {
+                    $('#word-search').val($(this).text());
+                    searchWord();
+                });
+            });
+        }
+        
+        // 添加到收藏夹
+        function addToBookmarks(word, phonetic) {
+            // 检查是否已存在
+            const existingIndex = userBookmarks.findIndex(item => {
+                return typeof item === 'string' ? item === word : item.word === word;
+            });
+            
+            if (existingIndex !== -1) {
+                // 如果已存在，直接返回
+                return;
+            }
+            
+            // 添加到收藏夹数组的开头
+            userBookmarks.unshift({
+                word: word,
+                phonetic: phonetic || '',
+                addedAt: new Date().toISOString()
+            });
+            
+            // 保存到localStorage
+            localStorage.setItem('dictionaryBookmarks', JSON.stringify(userBookmarks));
+            
+            // 更新DOM
+            updateBookmarksDisplay();
+        }
+        
+        // 从收藏夹移除
+        function removeFromBookmarks(word) {
+            // 从数组中移除
+            const index = userBookmarks.findIndex(item => {
+                return typeof item === 'string' ? item === word : item.word === word;
+            });
+            
+            if (index !== -1) {
+                userBookmarks.splice(index, 1);
+                
+                // 保存到localStorage
+                localStorage.setItem('dictionaryBookmarks', JSON.stringify(userBookmarks));
+                
+                // 更新DOM
+                updateBookmarksDisplay();
+            }
+        }
+        
+        // 更新收藏夹显示
+        function updateBookmarksDisplay() {
+            $('.bookmark-list').empty();
+            
+            userBookmarks.forEach(item => {
+                let bookmarkItem;
+                
+                if (typeof item === 'string') {
+                    // 兼容旧版数据
+                    bookmarkItem = $(`
+                        <li class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold bookmark-word">${item}</span>
+                                <button class="btn btn-sm btn-outline-danger remove-bookmark-btn" data-word="${item}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </li>
+                    `);
+                    
+                    // 点击单词事件
+                    bookmarkItem.find('.bookmark-word').click(function() {
+                        $('#word-search').val(item);
+                        searchWord();
+                    });
+                    
+                    // 移除按钮点击事件
+                    bookmarkItem.find('.remove-bookmark-btn').click(function(e) {
+                        e.stopPropagation();
+                        removeFromBookmarks(item);
+                        
+                        // 如果当前显示的单词被移除收藏，更新收藏按钮状态
+                        if ($('.word-title').text() === item) {
+                            $('#bookmark-btn').removeClass('active fas').addClass('far');
+                        }
+                    });
+                } else {
+                    // 新版数据
+                    bookmarkItem = $(`
+                        <li class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold bookmark-word">${item.word}</span>
+                                <div>
+                                    <small class="text-muted me-2">${new Date(item.addedAt).toLocaleDateString()}</small>
+                                    <button class="btn btn-sm btn-outline-danger remove-bookmark-btn" data-word="${item.word}">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            ${item.phonetic ? `<small class="text-muted d-block">${item.phonetic}</small>` : ''}
+                        </li>
+                    `);
+                    
+                    // 点击单词事件
+                    bookmarkItem.find('.bookmark-word').click(function() {
+                        $('#word-search').val(item.word);
+                        searchWord();
+                    });
+                    
+                    // 移除按钮点击事件
+                    bookmarkItem.find('.remove-bookmark-btn').click(function(e) {
+                        e.stopPropagation();
+                        removeFromBookmarks(item.word);
+                        
+                        // 如果当前显示的单词被移除收藏，更新收藏按钮状态
+                        if ($('.word-title').text() === item.word) {
+                            $('#bookmark-btn').removeClass('active fas').addClass('far');
+                        }
+                    });
+                }
+                
+                $('.bookmark-list').append(bookmarkItem);
+            });
+        }
+        
+        // 清空收藏夹
+        function clearBookmarks() {
+            if (confirm('确定要清空收藏夹吗？此操作无法撤销。')) {
+                // 清空数组
+                userBookmarks = [];
+                
+                // 清除localStorage
+                localStorage.removeItem('dictionaryBookmarks');
+                
+                // 清空DOM
+                $('.bookmark-list').empty();
+                
+                // 如果当前有单词显示，将收藏按钮重置
+                $('#bookmark-btn').removeClass('active fas').addClass('far');
+                
+                showToast('收藏夹已清空');
+            }
+        }
+        
+        // 导出收藏夹
+        function exportBookmarks() {
+            if (userBookmarks.length === 0) {
+                showToast('收藏夹为空，无法导出');
+                return;
+            }
+            
+            // 准备CSV内容
+            let csvContent = "单词,音标,添加时间\n";
+            
+            userBookmarks.forEach(item => {
+                let row;
+                if (typeof item === 'string') {
+                    row = [item, '', new Date().toLocaleString()];
+                } else {
+                    row = [
+                        item.word,
+                        item.phonetic || '',
+                        new Date(item.addedAt).toLocaleString()
+                    ];
+                }
+                
+                // 处理CSV中的特殊字符
+                const processedRow = row.map(cell => {
+                    if (cell === null || cell === undefined) return '';
+                    const cellStr = String(cell);
+                    // 如果包含逗号、引号或换行符，需要用引号包裹并处理内部引号
+                    if (cellStr.includes(',') || cellStr.includes('"') || cellStr.includes('\n')) {
+                        return '"' + cellStr.replace(/"/g, '""') + '"';
+                    }
+                    return cellStr;
+                });
+                
+                csvContent += processedRow.join(',') + '\n';
+            });
+            
+            // 创建下载链接
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `英语收藏夹_${new Date().toLocaleDateString()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('收藏夹导出成功');
+        }
+        
+        // 更新生词本显示
+        function updateWordbookDisplay() {
+            $('.wordbook-list').empty();
+            
+            userWordbook.forEach(item => {
+                const wordbookItem = createWordbookItem(item);
+                $('.wordbook-list').append(wordbookItem);
+            });
+        }
+        
+        // 创建生词本项目
+        function createWordbookItem(item) {
+            const wordbookItem = $(`
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold wordbook-word">${item.word}</span>
+                        <div>
+                            <small class="text-muted me-2">复习次数: ${item.reviewCount || 0}</small>
+                            <button class="btn btn-sm btn-outline-danger remove-wordbook-btn" data-word="${item.word}">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="text-muted d-block">${item.phonetic || ''}</small>
+                    <small class="d-block text-truncate">${item.definitions && item.definitions.length > 0 ? item.definitions[0].definition : ''}</small>
+                </li>
+            `);
+            
+            // 点击单词事件
+            wordbookItem.find('.wordbook-word').click(function() {
+                $('#word-search').val(item.word);
+                searchWord();
+                
+                // 更新复习次数
+                const index = userWordbook.findIndex(w => w.word === item.word);
+                if (index !== -1) {
+                    userWordbook[index].lastReviewed = new Date().toISOString();
+                    userWordbook[index].reviewCount = (userWordbook[index].reviewCount || 0) + 1;
+                    localStorage.setItem('dictionaryWordbook', JSON.stringify(userWordbook));
+                    
+                    // 更新显示
+                    updateWordbookDisplay();
+                }
+            });
+            
+            // 移除按钮点击事件
+            wordbookItem.find('.remove-wordbook-btn').click(function(e) {
+                e.stopPropagation();
+                const wordToRemove = $(this).data('word');
+                removeFromWordbook(wordToRemove);
+            });
+            
+            return wordbookItem;
+        }
+        
+        // 添加到生词本
+        function addToWordbook(word, phonetic, definitions) {
+            // 检查是否已存在
+            const existingIndex = userWordbook.findIndex(item => item.word === word);
+            const currentDate = new Date().toISOString();
+            
+            const wordItem = {
+                word: word,
+                phonetic: phonetic || '',
+                definitions: definitions || [],
+                addedAt: currentDate,
+                lastReviewed: currentDate,
+                reviewCount: 0
+            };
+            
+            if (existingIndex !== -1) {
+                // 如果已存在，更新信息
+                userWordbook[existingIndex] = {
+                    ...wordItem,
+                    addedAt: userWordbook[existingIndex].addedAt,
+                    reviewCount: (userWordbook[existingIndex].reviewCount || 0) + 1
+                };
+                showToast('单词已在生词本中，已更新');
+            } else {
+                // 如果不存在，添加到生词本数组的开头
+                userWordbook.unshift(wordItem);
+                showToast('单词已添加到生词本');
+            }
+            
+            // 保存到localStorage
+            localStorage.setItem('dictionaryWordbook', JSON.stringify(userWordbook));
+            
+            // 更新DOM
+            updateWordbookDisplay();
+            
+            // 更新按钮状态
+            updateAddToWordbookButtonState(word);
+        }
+        
+        // 从生词本移除
+        function removeFromWordbook(word) {
+            // 从数组中移除
+            const index = userWordbook.findIndex(item => item.word === word);
+            if (index !== -1) {
+                userWordbook.splice(index, 1);
+                
+                // 保存到localStorage
+                localStorage.setItem('dictionaryWordbook', JSON.stringify(userWordbook));
+                
+                // 更新DOM
+                updateWordbookDisplay();
+                
+                // 更新按钮状态，如果当前显示的是这个单词
+                if ($('.word-title').text() === word) {
+                    updateAddToWordbookButtonState(word);
+                }
+                
+                showToast('单词已从生词本移除');
+            }
+        }
+        
+        // 清空生词本
+        function clearWordbook() {
+            if (confirm('确定要清空生词本吗？此操作无法撤销。')) {
+                // 清空数组
+                userWordbook = [];
+                
+                // 清除localStorage
+                localStorage.removeItem('dictionaryWordbook');
+                
+                // 清空DOM
+                $('.wordbook-list').empty();
+                
+                // 更新按钮状态
+                const currentWord = $('.word-title').text();
+                if (currentWord) {
+                    updateAddToWordbookButtonState(currentWord);
+                }
+                
+                showToast('生词本已清空');
+            }
+        }
+        
+        // 导出生词本
+        function exportWordbook() {
+            if (userWordbook.length === 0) {
+                showToast('生词本为空，无法导出');
+                return;
+            }
+            
+            // 准备CSV内容
+            let csvContent = "单词,音标,词性,释义,例句,添加时间,上次复习,复习次数\n";
+            
+            userWordbook.forEach(item => {
+                if (item.definitions && item.definitions.length > 0) {
+                    item.definitions.forEach(def => {
+                        const row = [
+                            item.word,
+                            item.phonetic || '',
+                            def.partOfSpeech || '',
+                            def.definition || '',
+                            def.example || '',
+                            new Date(item.addedAt || new Date()).toLocaleString(),
+                            new Date(item.lastReviewed || new Date()).toLocaleString(),
+                            item.reviewCount || 0
+                        ];
+                        
+                        // 处理CSV中的特殊字符
+                        const processedRow = row.map(cell => {
+                            if (cell === null || cell === undefined) return '';
+                            const cellStr = String(cell);
+                            // 如果包含逗号、引号或换行符，需要用引号包裹并处理内部引号
+                            if (cellStr.includes(',') || cellStr.includes('"') || cellStr.includes('\n')) {
+                                return '"' + cellStr.replace(/"/g, '""') + '"';
+                            }
+                            return cellStr;
+                        });
+                        
+                        csvContent += processedRow.join(',') + '\n';
+                    });
+                } else {
+                    // 如果没有定义，只导出单词和音标
+                    const row = [
+                        item.word,
+                        item.phonetic || '',
+                        '', // 词性
+                        '', // 释义
+                        '', // 例句
+                        new Date(item.addedAt || new Date()).toLocaleString(),
+                        new Date(item.lastReviewed || new Date()).toLocaleString(),
+                        item.reviewCount || 0
+                    ];
+                    
+                    csvContent += row.join(',') + '\n';
+                }
+            });
+            
+            // 创建下载链接
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `英语单词本_${new Date().toLocaleDateString()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('生词本导出成功');
+        }
+        
+        // 搜索单词函数
+        function searchWord() {
+            const word = $('#word-search').val().trim();
+            
+            if (!word) {
+                showToast('请输入要查询的单词');
+                return;
+            }
+            
+            // 显示加载动画
+            $('#loading-spinner').show();
+            $('#word-result').hide();
+            
+            // 调用词典API
+            const apiUrl = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
+            
+            fetch(apiUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('未找到该单词');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // 处理API返回的数据
+                    updateWordCard(data);
+                    
+                    // 添加到历史记录
+                    addToHistory(word);
+                    
+                    // 设置收藏状态
+                    const isBookmarked = userBookmarks.some(item => {
+                        return typeof item === 'string' ? item === word : item.word === word;
+                    });
+                    
+                    if (isBookmarked) {
+                        $('#bookmark-btn').addClass('active fas').removeClass('far');
+                    } else {
+                        $('#bookmark-btn').removeClass('active fas').addClass('far');
+                    }
+                    
+                    // 设置单词本按钮状态
+                    updateAddToWordbookButtonState(word);
+                    
+                    // 隐藏加载动画，显示结果
+                    $('#loading-spinner').hide();
+                    $('#word-result').show();
+                    
+                    showToast('查询成功');
+                })
+                .catch(error => {
+                    console.error('查询单词失败:', error);
+                    
+                    // 隐藏加载动画
+                    $('#loading-spinner').hide();
+                    $('#word-result').show();
+                    
+                    // 显示错误信息
+                    $('.word-title').text(word);
+                    $('.phonetic span').text('');
+                    $('.definitions').html(`
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i> 未找到该单词的定义，请检查拼写或尝试其他单词
+                        </div>
+                    `);
+                    $('.related-words').empty();
+                    
+                    showToast('未找到该单词');
+                });
+        }
+        
+        // 更新单词卡片
+        function updateWordCard(data) {
+            if (!data || data.length === 0) {
+                showToast('未找到单词数据');
+                return;
+            }
+            
+            const wordData = data[0];
+            
+            // 更新单词
+            $('.word-title').text(wordData.word);
+            
+            // 更新音标
+            let phoneticText = '';
+            let audioUrl = '';
+            
+            if (wordData.phonetic) {
+                phoneticText = wordData.phonetic;
+            } else if (wordData.phonetics && wordData.phonetics.length > 0) {
+                // 查找有音频的音标
+                for (const phonetic of wordData.phonetics) {
+                    if (phonetic.text) {
+                        phoneticText = phonetic.text;
+                    }
+                    if (phonetic.audio && phonetic.audio.trim() !== '') {
+                        audioUrl = phonetic.audio;
+                        // 如果URL不是以http开头，添加https:
+                        if (audioUrl.startsWith('//')) {
+                            audioUrl = 'https:' + audioUrl;
+                        }
+                        break;
+                    }
+                }
+            }
+            
+            $('.phonetic span').text(phoneticText || '');
+            
+            // 更新发音按钮
+            const pronunciationBtn = $('.pronunciation-btn');
+            
+            if (audioUrl) {
+                // 存储音频URL到按钮的data属性
+                pronunciationBtn.data('audio-url', audioUrl);
+                pronunciationBtn.show();
+                
+                // 添加发音按钮点击事件
+                pronunciationBtn.off('click').on('click', function() {
+                    const audio = new Audio($(this).data('audio-url'));
+                    audio.play();
+                });
+            } else {
+                pronunciationBtn.hide();
+            }
+            
+            // 更新释义
+            let definitionsHtml = '';
+            
+            if (wordData.meanings && wordData.meanings.length > 0) {
+                wordData.meanings.forEach(meaning => {
+                    const partOfSpeech = meaning.partOfSpeech || '';
+                    
+                    meaning.definitions.forEach(def => {
+                        definitionsHtml += `
+                            <div class="definition">
+                                <span class="part-of-speech">${partOfSpeech}</span>
+                                <span>${def.definition}</span>
+                                ${def.example ? `<div class="example">${def.example}</div>` : ''}
+                            </div>
+                        `;
+                    });
+                });
+            }
+            
+            $('.definitions').html(definitionsHtml || '<div class="alert alert-info">没有找到释义</div>');
+            
+            // 更新相关词（同义词）
+            let synonyms = [];
+            if (wordData.meanings) {
+                wordData.meanings.forEach(meaning => {
+                    meaning.definitions.forEach(def => {
+                        if (def.synonyms && def.synonyms.length > 0) {
+                            synonyms = [...synonyms, ...def.synonyms];
+                        }
+                    });
+                });
+            }
+            
+            // 去重
+            synonyms = [...new Set(synonyms)].slice(0, 5);
+            
+            let relatedWordsHtml = '';
+            if (synonyms.length > 0) {
+                synonyms.forEach(synonym => {
+                    relatedWordsHtml += `<div class="related-word">${synonym}</div>`;
+                });
+            }
+            
+            $('.related-words').html(relatedWordsHtml || '');
+        }
+        
+        // 设置"添加到生词本"按钮状态
+        function updateAddToWordbookButtonState(word) {
+            const addToWordbookBtn = $('#add-to-wordbook-btn');
+            const isInWordbook = userWordbook.some(item => item.word === word);
+            
+            if (isInWordbook) {
+                addToWordbookBtn.removeClass('btn-outline-primary').addClass('btn-primary');
+                addToWordbookBtn.html('<i class="fas fa-check"></i> 已在生词本中');
+            } else {
+                addToWordbookBtn.removeClass('btn-primary').addClass('btn-outline-primary');
+                addToWordbookBtn.html('<i class="fas fa-plus-circle"></i> 添加到生词本');
+            }
+        }
+        
+        // 显示提示消息
+        function showToast(message) {
+            // 如果页面中没有toast容器，创建一个
+            if ($('#toast-container').length === 0) {
+                $('body').append(`
+                    <div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;"></div>
+                `);
+            }
+            
+            // 创建toast元素
+            const toastId = 'toast-' + Date.now();
+            const toast = $(`
+                <div id="${toastId}" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+                    <div class="toast-header">
+                        <strong class="me-auto">提示</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `);
+            
+            // 添加到容器
+            $('#toast-container').append(toast);
+            
+            // 显示toast
+            const bsToast = new bootstrap.Toast(document.getElementById(toastId));
+            bsToast.show();
+            
+            // 自动移除
+            setTimeout(() => {
+                $('#' + toastId).remove();
+            }, 3000);
+        }
+        
+        // 初始化每日单词
+        function initDailyWord() {
+            // 检查今天是否已经有每日单词
+            const today = new Date().toLocaleDateString();
+            const savedDailyWord = localStorage.getItem('dictionaryDailyWord');
+            
+            if (savedDailyWord) {
+                try {
+                    const dailyWordData = JSON.parse(savedDailyWord);
+                    
+                    // 检查是否是今天的单词
+                    if (dailyWordData.date === today) {
+                        // 显示保存的每日单词
+                        displayDailyWord(dailyWordData.word);
+                        return;
+                    }
+                } catch (error) {
+                    console.error('解析保存的每日单词数据失败:', error);
+                }
+            }
+            
+            // 如果没有今天的每日单词，加载一个新的
+            loadRandomDailyWord();
+        }
+        
+        // 加载随机每日单词
+        function loadRandomDailyWord() {
+            // 显示加载状态
+            $('#daily-word-container').html(`
+                <div class="text-center py-4">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">正在加载新单词...</p>
+                </div>
+            `);
+            
+            // 常用单词列表，当API请求失败时使用
+            const commonWords = [
+                { word: "serendipity", phonetic: "/ˌsɛrənˈdɪpɪti/", definition: "意外发现美好事物的能力；幸运；机缘巧合", example: "The discovery of penicillin was a serendipity." },
+                { word: "eloquent", phonetic: "/ˈɛləkwənt/", definition: "雄辩的；有口才的；明确的", example: "She made an eloquent speech at the conference." },
+                { word: "perseverance", phonetic: "/ˌpɜrsəˈvɪrəns/", definition: "毅力；坚持；不屈不挠", example: "Through perseverance, she finally achieved her goal." },
+                { word: "ephemeral", phonetic: "/ɪˈfɛmərəl/", definition: "短暂的；瞬间的；一天的", example: "The beauty of cherry blossoms is ephemeral." },
+                { word: "meticulous", phonetic: "/məˈtɪkjələs/", definition: "一丝不苟的；小心翼翼的；极为谨慎的", example: "He is meticulous about his work." },
+                { word: "quintessential", phonetic: "/ˌkwɪntɪˈsɛnʃəl/", definition: "精髓的；典型的；本质的", example: "This is a quintessential example of Renaissance art." },
+                { word: "benevolent", phonetic: "/bəˈnɛvələnt/", definition: "仁慈的；慈善的；善意的", example: "She is known for her benevolent work with orphans." },
+                { word: "resilience", phonetic: "/rɪˈzɪliəns/", definition: "弹性；恢复力；适应力", example: "She showed great resilience in overcoming hardship." },
+                { word: "alacrity", phonetic: "/əˈlækrɪti/", definition: "敏捷；欣然；乐意", example: "He accepted the challenge with alacrity." },
+                { word: "pragmatic", phonetic: "/præɡˈmætɪk/", definition: "实际的；实用的；务实的", example: "We need a pragmatic approach to solve this problem." },
+                { word: "mellifluous", phonetic: "/məˈlɪfluəs/", definition: "如蜜般甜美的；悦耳的", example: "She has a mellifluous voice that is perfect for singing." },
+                { word: "ethereal", phonetic: "/ɪˈθɪriəl/", definition: "轻飘的；空灵的；天上的", example: "The music created an ethereal atmosphere." },
+                { word: "verbose", phonetic: "/vɜrˈboʊs/", definition: "冗长的；啰嗦的；用词过多的", example: "His verbose explanation confused everyone." },
+                { word: "serene", phonetic: "/səˈrin/", definition: "安详的；平静的；宁静的", example: "The lake looked serene in the morning light." },
+                { word: "audacity", phonetic: "/ɔˈdæsɪti/", definition: "大胆；无畏；鲁莽", example: "She had the audacity to question the CEO's decision." },
+                { word: "ambiguous", phonetic: "/æmˈbɪɡjuəs/", definition: "模棱两可的；不明确的；含糊不清的", example: "His answer was ambiguous and difficult to interpret." },
+                { word: "meritorious", phonetic: "/ˌmɛrɪˈtɔriəs/", definition: "有功绩的；值得奖赏的", example: "She received an award for her meritorious service." },
+                { word: "dubious", phonetic: "/ˈdubiəs/", definition: "可疑的；怀疑的；不确定的", example: "I'm dubious about his explanation." },
+                { word: "felicity", phonetic: "/fəˈlɪsɪti/", definition: "幸福；快乐；恰当", example: "The newlyweds lived in perfect felicity." },
+                { word: "perspicacious", phonetic: "/ˌpɜrspɪˈkeɪʃəs/", definition: "敏锐的；有洞察力的", example: "Her perspicacious comments showed her deep understanding." }
+            ];
+            
+            // 改为直接选择随机单词再获取详情，而不是先获取字母列表
+            // 这个预定义的单词列表覆盖了各种难度水平和类型
+            const commonEnglishWords = [
+                "time", "year", "people", "way", "day", "man", "thing", "woman", "life", "child",
+                "world", "school", "state", "family", "student", "group", "country", "problem", "hand", "part",
+                "place", "case", "week", "company", "system", "program", "question", "work", "government", "number",
+                "night", "point", "home", "water", "room", "mother", "area", "money", "story", "fact",
+                "month", "lot", "right", "study", "book", "eye", "job", "word", "business", "issue",
+                "ability", "achieve", "acquire", "adapt", "affect", "appreciate", "approach", "approve", "argue", "arrange",
+                "benefit", "capacity", "challenge", "collaborate", "concentrate", "conduct", "confirm", "consider", "contribute", "create",
+                "dedicate", "define", "demonstrate", "develop", "devote", "diminish", "discover", "distinguish", "distribute", "eliminate",
+                "embrace", "emerge", "emphasize", "enhance", "ensure", "establish", "evaluate", "evolve", "exceed", "expand"
+            ];
+            
+            // 随机选择是使用API还是常用单词列表 (65%几率使用API)
+            if (Math.random() < 0.65) {
+                // 随机选择一个单词
+                const randomWord = commonEnglishWords[Math.floor(Math.random() * commonEnglishWords.length)];
+                
+                // 使用API获取单词详情
+                fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${randomWord}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('获取单词详情失败');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (Array.isArray(data) && data.length > 0) {
+                            displayDailyWord(data[0]);
+                            
+                            // 保存今日单词
+                            const today = new Date().toLocaleDateString();
+                            localStorage.setItem('dictionaryDailyWord', JSON.stringify({
+                                date: today,
+                                word: data[0]
+                            }));
+                        } else {
+                            throw new Error('单词数据格式不正确');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('获取每日单词失败:', error);
+                        
+                        // 失败时使用常用单词列表
+                        const randomWord = commonWords[Math.floor(Math.random() * commonWords.length)];
+                        displayDailyWordFallback(randomWord);
+                    });
+            } else {
+                // 直接从精选单词列表中选择
+                setTimeout(() => {
+                    const randomWord = commonWords[Math.floor(Math.random() * commonWords.length)];
+                    displayDailyWordFallback(randomWord);
+                }, 500); // 添加延迟，让加载效果更自然
+            }
+        }
+        
+        // 显示API返回的每日单词
+        function displayDailyWord(wordData) {
+            // 获取单词
+            const word = wordData.word;
+            
+            // 获取音标
+            let phonetic = '';
+            if (wordData.phonetic) {
+                phonetic = wordData.phonetic;
+            } else if (wordData.phonetics && wordData.phonetics.length > 0) {
+                for (const p of wordData.phonetics) {
+                    if (p.text) {
+                        phonetic = p.text;
+                        break;
+                    }
+                }
+            }
+            
+            // 获取定义和例句
+            let definition = '';
+            let example = '';
+            
+            if (wordData.meanings && wordData.meanings.length > 0) {
+                const firstMeaning = wordData.meanings[0];
+                if (firstMeaning.definitions && firstMeaning.definitions.length > 0) {
+                    definition = firstMeaning.definitions[0].definition;
+                    example = firstMeaning.definitions[0].example || '';
+                }
+            }
+            
+            // 更新DOM
+            $('#daily-word-container').html(`
+                <h4 id="daily-word-title">${word}</h4>
+                <p class="text-muted" id="daily-word-phonetic">${phonetic || ''}</p>
+                <p id="daily-word-definition">${definition || '无可用定义'}</p>
+                ${example ? `<p class="fst-italic" id="daily-word-example">${example}</p>` : ''}
+                <div class="d-flex justify-content-between mt-3">
+                    <button class="btn btn-sm btn-success" id="change-daily-word-btn">
+                        <i class="fas fa-sync-alt"></i> 换一个
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary" id="add-daily-to-wordbook-btn">
+                        <i class="fas fa-plus-circle"></i> 添加到生词本
+                    </button>
+                </div>
+            `);
+            
+            // 重新绑定事件
+            $('#change-daily-word-btn').click(function() {
+                loadRandomDailyWord();
+            });
+            
+            $('#add-daily-to-wordbook-btn').click(function() {
+                const word = $('#daily-word-title').text();
+                const phonetic = $('#daily-word-phonetic').text();
+                const definition = $('#daily-word-definition').text();
+                
+                // 创建一个简单的definitions对象
+                const definitions = [{
+                    partOfSpeech: wordData.meanings && wordData.meanings.length > 0 ? wordData.meanings[0].partOfSpeech : '',
+                    definition: definition,
+                    example: $('#daily-word-example').text() || ''
+                }];
+                
+                // 添加到生词本
+                addToWordbook(word, phonetic, definitions);
+            });
+        }
+        
+        // 显示备用每日单词（当API失败时）
+        function displayDailyWordFallback(wordData) {
+            // 更新DOM
+            $('#daily-word-container').html(`
+                <h4 id="daily-word-title">${wordData.word}</h4>
+                <p class="text-muted" id="daily-word-phonetic">${wordData.phonetic || ''}</p>
+                <p id="daily-word-definition">${wordData.definition || '无可用定义'}</p>
+                ${wordData.example ? `<p class="fst-italic" id="daily-word-example">${wordData.example}</p>` : ''}
+                <div class="d-flex justify-content-between mt-3">
+                    <button class="btn btn-sm btn-success" id="change-daily-word-btn">
+                        <i class="fas fa-sync-alt"></i> 换一个
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary" id="add-daily-to-wordbook-btn">
+                        <i class="fas fa-plus-circle"></i> 添加到生词本
+                    </button>
+                </div>
+            `);
+            
+            // 重新绑定事件
+            $('#change-daily-word-btn').click(function() {
+                loadRandomDailyWord();
+            });
+            
+            $('#add-daily-to-wordbook-btn').click(function() {
+                const word = $('#daily-word-title').text();
+                const phonetic = $('#daily-word-phonetic').text();
+                const definition = $('#daily-word-definition').text();
+                
+                // 创建一个简单的definitions对象
+                const definitions = [{
+                    partOfSpeech: '',
+                    definition: definition,
+                    example: $('#daily-word-example').text() || ''
+                }];
+                
+                // 添加到生词本
+                addToWordbook(word, phonetic, definitions);
+            });
+            
+            // 保存今日单词
+            const today = new Date().toLocaleDateString();
+            localStorage.setItem('dictionaryDailyWord', JSON.stringify({
+                date: today,
+                word: wordData
+            }));
+        }
+    });
+</script>
+</body>
+</html>

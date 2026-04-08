@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <title>英语学习网站 - 让学习更简单</title>
+    <!-- 引入通用头部 -->
+    <div id="include-head"></div>
+</head>
+<body>
+    <!-- 页面加载动画 -->
+    <div class="page-loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- 引入导航栏 -->
+    <div id="include-navbar"></div>
+
+    <!-- 页面内容区域开始 -->
+    <div class="content-area">
+        <!-- 这里放置各个页面的独特内容 -->
+    </div>
+    <!-- 页面内容区域结束 -->
+
+    <!-- 页脚 -->
+    <div id="templatemo_footer">
+        <div>
+            <p>Copyright &copy; 2084 Company Name | Collect from <a href="#" title="网页" target="_blank">网页</a> - <a href="#">Free Templates</a></p>
+        </div>
+    </div>
+
+    <!-- 滚动到顶部按钮 -->
+    <div class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- 引入通用脚本 -->
+    <div id="include-scripts"></div>
+
+    <!-- 包含文件加载脚本 -->
+    <script>
+        // 加载头部
+        fetch('/includes/head.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('include-head').innerHTML = data;
+            });
+
+        // 加载导航栏
+        fetch('/includes/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('include-navbar').innerHTML = data;
+            });
+
+        // 加载脚本
+        fetch('/includes/scripts.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('include-scripts').innerHTML = data;
+            });
+    </script>
+</body>
+</html> 

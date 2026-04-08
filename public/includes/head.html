@@ -1,0 +1,367 @@
+<!-- 通用头部样式和脚本 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/font-awesome.min.css" rel="stylesheet">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/templatemo_style.css" rel="stylesheet">
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.css'>
+<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+
+<!-- 备用样式加载方案 -->
+<script>
+    // 检查是否成功加载了 Bootstrap CSS
+    window.addEventListener('load', function() {
+        const styleSheets = Array.from(document.styleSheets);
+        const bootstrapLoaded = styleSheets.some(sheet =>
+            sheet.href && sheet.href.includes('bootstrap')
+        );
+
+        if (!bootstrapLoaded) {
+            const fallbackCSS = document.createElement('link');
+            fallbackCSS.rel = 'stylesheet';
+            fallbackCSS.href = 'https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css';
+            document.head.appendChild(fallbackCSS);
+        }
+    });
+</script>
+
+<!-- 导航栏样式 -->
+<style>
+    /* 超酷炫导航栏样式 */
+    .dazzling-navbar {
+        padding: 18px 0;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1030;
+    }
+
+    .dazzling-navbar .container {
+        max-width: 1200px;
+        display: flex;
+        align-items: center;
+    }
+
+    .dazzling-navbar-brand {
+        font-weight: 800;
+        font-size: 1.8rem;
+        background: linear-gradient(45deg, #007bff, #00e1ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        position: relative;
+        letter-spacing: 0.5px;
+        text-shadow: 2px 2px 4px rgba(0, 123, 255, 0.1);
+        margin-right: 2rem;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .dazzling-navbar-brand::before {
+        content: '';
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: linear-gradient(45deg, #007bff, #00e1ff);
+        border-radius: 50%;
+        left: -15px;
+        top: 50%;
+        transform: translateY(-50%);
+        box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+    }
+
+    /* 调整导航链接居中 */
+    .dazzling-navbar .navbar-nav {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .dazzling-navbar .nav-item {
+        margin: 0 5px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dazzling-navbar .nav-link {
+        color: #495057 !important;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .dazzling-navbar .nav-link::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0%;
+        background: linear-gradient(45deg, rgba(0, 123, 255, 0.15), rgba(0, 225, 255, 0.15));
+        z-index: -1;
+        transition: height 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border-radius: 8px;
+    }
+
+    .dazzling-navbar .nav-link:hover::before,
+    .dazzling-navbar .nav-link.active::before {
+        height: 100%;
+    }
+
+    .dazzling-navbar .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #007bff, #00e1ff);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    .dazzling-navbar .nav-link:hover::after,
+    .dazzling-navbar .nav-link.active::after {
+        width: 80%;
+    }
+
+    .dazzling-navbar .nav-link:hover,
+    .dazzling-navbar .nav-link.active {
+        color: #007bff !important;
+        transform: translateY(-2px);
+    }
+
+    /* 调整汉堡菜单按钮样式 */
+    .dazzling-navbar-toggler {
+        border: none;
+        background-color: transparent;
+        width: 40px;
+        height: 40px;
+        position: relative;
+        padding: 0;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        outline: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+    }
+
+    .dazzling-navbar-toggler:hover {
+        background-color: rgba(0, 123, 255, 0.1);
+    }
+
+    .dazzling-navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    }
+
+    .dazzling-navbar-toggler-icon {
+        width: 24px;
+        height: 18px;
+        position: relative;
+        margin: 0;
+        transform: rotate(0deg);
+        transition: 0.5s ease-in-out;
+        cursor: pointer;
+        display: block;
+    }
+
+    .dazzling-navbar-toggler-icon span {
+        display: block;
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        background: linear-gradient(90deg, #007bff, #00e1ff);
+        border-radius: 9px;
+        opacity: 1;
+        left: 0;
+        transform: rotate(0deg);
+        transition: 0.25s ease-in-out;
+    }
+
+    .dazzling-navbar-toggler-icon span:nth-child(1) {
+        top: 0;
+    }
+
+    .dazzling-navbar-toggler-icon span:nth-child(2),
+    .dazzling-navbar-toggler-icon span:nth-child(3) {
+        top: 8px;
+    }
+
+    .dazzling-navbar-toggler-icon span:nth-child(4) {
+        top: 16px;
+    }
+
+    .dazzling-navbar-toggler[aria-expanded="true"] .dazzling-navbar-toggler-icon span:nth-child(1) {
+        top: 8px;
+        width: 0%;
+        left: 50%;
+    }
+
+    .dazzling-navbar-toggler[aria-expanded="true"] .dazzling-navbar-toggler-icon span:nth-child(2) {
+        transform: rotate(45deg);
+    }
+
+    .dazzling-navbar-toggler[aria-expanded="true"] .dazzling-navbar-toggler-icon span:nth-child(3) {
+        transform: rotate(-45deg);
+    }
+
+    .dazzling-navbar-toggler[aria-expanded="true"] .dazzling-navbar-toggler-icon span:nth-child(4) {
+        top: 8px;
+        width: 0%;
+        left: 50%;
+    }
+
+    .dazzling-navbar.navbar-shrink {
+        padding: 12px 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .dazzling-navbar-collapse {
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* 导航链接炫酷hover特效 */
+    .dazzling-navbar .nav-link {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dazzling-navbar .nav-link .hover-effect {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 123, 255, 0.3) 0%, rgba(0, 123, 255, 0) 70%);
+        transform: scale(0);
+        transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .dazzling-navbar .nav-link:hover .hover-effect {
+        transform: scale(10);
+    }
+
+    /* 光标跟踪效果 */
+    .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #007bff;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s ease;
+    }
+
+    .cursor-outline {
+        width: 40px;
+        height: 40px;
+        border: 2px solid rgba(0, 123, 255, 0.5);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s ease, height 0.2s ease, opacity 0.3s ease;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 991.98px) {
+        .dazzling-navbar .container {
+            padding: 0 15px;
+        }
+        
+        .dazzling-navbar-brand,
+        .dazzling-navbar-toggler {
+            margin: 0;
+        }
+        
+        .dazzling-navbar-toggler {
+            margin-left: auto;
+        }
+    
+        .dazzling-navbar-collapse {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 15px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .dazzling-navbar .navbar-nav {
+            justify-content: flex-start;
+        }
+        
+        .dazzling-navbar .nav-item {
+            margin: 10px 0;
+        }
+        
+        .dazzling-navbar .nav-link {
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: block;
+        }
+        
+        .dazzling-navbar .nav-link::before {
+            display: none;
+        }
+        
+        .dazzling-navbar .nav-link::after {
+            bottom: auto;
+            left: 0;
+            width: 4px;
+            height: 0;
+            transform: none;
+        }
+        
+        .dazzling-navbar .nav-link:hover::after,
+        .dazzling-navbar .nav-link.active::after {
+            width: 4px;
+            height: 100%;
+        }
+        
+        .dazzling-navbar .nav-link:hover,
+        .dazzling-navbar .nav-link.active {
+            background-color: rgba(0, 123, 255, 0.05);
+            transform: none;
+            padding-left: 25px;
+        }
+    }
+</style> 

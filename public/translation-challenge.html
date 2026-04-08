@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>译海试炼 - 英语学习平台</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2563eb11 0%, #7c3aed11 100%);
+            padding: 40px 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: var(--light);
+            color: var(--dark);
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .challenge-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .direction-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .direction-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .translation-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .translation-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .translation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .translation-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .translation-textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            resize: none;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .word-count {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            margin-right: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .outline-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .outline-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .upload-container {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-container:hover, .upload-container.drag-over {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .history-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .history-type {
+            font-weight: 600;
+        }
+
+        .history-time {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .history-text {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-label {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .history-content {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .history-score {
+            margin-top: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="index.html">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">登录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <div class="container">
+            <div class="glass-card">
+                <h2 class="text-center mb-4">译海试炼</h2>
+                <p class="text-center mb-4">挑战各种翻译任务，提升中英文互译能力，锻炼语言转换思维</p>
+                
+                <!-- 标签页按钮 -->
+                <div class="d-flex flex-wrap mb-4">
+                    <button class="tab-btn active" data-tab="sentence-challenge" onclick="showTab('sentence-challenge')">
+                        <i class="fas fa-quote-left me-2"></i>句子翻译
+                    </button>
+                    <button class="tab-btn" data-tab="text-challenge" onclick="showTab('text-challenge')">
+                        <i class="fas fa-file-alt me-2"></i>文本翻译
+                    </button>
+                    <button class="tab-btn" data-tab="image-challenge" onclick="showTab('image-challenge')">
+                        <i class="fas fa-image me-2"></i>图片翻译
+                    </button>
+                    <button class="tab-btn" data-tab="document-challenge" onclick="showTab('document-challenge')">
+                        <i class="fas fa-file-word me-2"></i>文档翻译
+                    </button>
+                    <button class="tab-btn" data-tab="history-challenge" onclick="showTab('history-challenge')">
+                        <i class="fas fa-history me-2"></i>翻译历史
+                    </button>
+                </div>
+                
+                <!-- 句子翻译 -->
+                <div id="sentence-challenge" class="challenge-container">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4>句子翻译挑战</h4>
+                            <div>
+                                <button class="direction-btn active sentence-direction-btn" data-direction="en2zh">英译中</button>
+                                <button class="direction-btn sentence-direction-btn" data-direction="zh2en">中译英</button>
+                            </div>
+                        </div>
+                        <p>系统会随机提供一个句子，请尝试翻译它，然后提交获取评分和反馈。</p>
+                    </div>
+                    
+                    <div class="bg-light p-4 rounded mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">原句</h5>
+                            <button class="btn btn-sm btn-primary" onclick="getSentence()">
+                                <i class="fas fa-sync-alt me-2"></i>获取句子
+                            </button>
+                        </div>
+                        <p id="sentence-text" class="mb-0">点击"获取句子"按钮开始挑战</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="sentence-translation" class="form-label">你的翻译</label>
+                        <textarea id="sentence-translation" class="form-control" rows="3" oninput="updateWordCount('sentence-translation', 'sentence-word-count')"></textarea>
+                        <div class="d-flex justify-content-between mt-2">
+                            <div id="sentence-word-count" class="text-muted">0 词</div>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="clearSentenceTranslation()">
+                                <i class="fas fa-eraser me-1"></i>清空
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-center mb-4">
+                        <button class="btn btn-primary" onclick="checkSentenceTranslation()">
+                            <i class="fas fa-check-circle me-2"></i>提交翻译
+                        </button>
+                    </div>
+                    
+                    <div id="sentence-loading" class="loading-spinner">
+                        <div class="spinner"></div>
+                        <p class="mt-2">正在评估翻译...</p>
+                    </div>
+                    
+                    <div id="sentence-feedback" class="alert" style="display: none;"></div>
+                </div>
+                
+                <!-- 文本翻译 -->
+                <div id="text-challenge" class="challenge-container">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4>文本翻译</h4>
+                            <div>
+                                <button class="direction-btn active text-direction-btn" data-direction="en2zh">英译中</button>
+                                <button class="direction-btn text-direction-btn" data-direction="zh2en">中译英</button>
+                            </div>
+                        </div>
+                        <p>输入需要翻译的文本，系统将为你提供翻译结果。</p>
+                    </div>
+                    
+                    <div class="translation-container">
+                        <div class="translation-column">
+                            <div class="translation-header">
+                                <div class="translation-title">原文</div>
+                                <div id="text-original-count" class="word-count">0 词</div>
+                            </div>
+                            <textarea id="text-original" class="translation-textarea" 
+                                      placeholder="在这里输入需要翻译的文本..." 
+                                      oninput="updateWordCount('text-original', 'text-original-count')"></textarea>
+                        </div>
+                        
+                        <div class="translation-column">
+                            <div class="translation-header">
+                                <div class="translation-title">译文</div>
+                                <div id="text-translated-count" class="word-count">0 词</div>
+                            </div>
+                            <textarea id="text-translated" class="translation-textarea" 
+                                      placeholder="翻译结果将显示在这里..." readonly></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mt-4">
+                        <button class="action-btn me-2" onclick="translateText()">
+                            <i class="fas fa-language me-2"></i>翻译
+                        </button>
+                        <button class="outline-btn me-2" onclick="clearTextTranslation()">
+                            <i class="fas fa-eraser me-2"></i>清空
+                        </button>
+                        <button class="outline-btn" onclick="copyTranslation()">
+                            <i class="fas fa-copy me-2"></i>复制译文
+                        </button>
+                    </div>
+                    
+                    <div id="text-loading" class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p class="mt-2">正在翻译...</p>
+                    </div>
+                </div>
+                
+                <!-- 图片翻译 -->
+                <div id="image-challenge" class="challenge-container">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4>图片翻译</h4>
+                            <div>
+                                <button class="direction-btn active image-direction-btn" data-direction="en2zh">英译中</button>
+                                <button class="direction-btn image-direction-btn" data-direction="zh2en">中译英</button>
+                            </div>
+                        </div>
+                        <p>上传包含文字的图片，系统将识别图片中的文字并进行翻译。</p>
+                    </div>
+                    
+                    <div id="image-upload-container" class="upload-container mb-4">
+                        <i class="fas fa-image upload-icon"></i>
+                        <div class="upload-text">拖放图片到这里，或点击上传</div>
+                        <input type="file" id="image-upload" class="file-input" accept="image/*" onchange="handleImageUpload(this)">
+                        <div id="image-file-name" class="mt-2"></div>
+                    </div>
+                    
+                    <!-- 添加图片预览区域 -->
+                    <div id="image-preview-container" class="mb-4 text-center" style="display: none;">
+                        <h5 class="mb-3">图片预览</h5>
+                        <img id="image-preview" class="img-fluid rounded" style="max-height: 300px;" alt="图片预览">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <button class="action-btn" onclick="translateImage()">
+                            <i class="fas fa-language me-2"></i>翻译图片
+                        </button>
+                    </div>
+                    
+                    <div class="translation-container" id="image-result" style="display: none;">
+                        <div class="translation-column">
+                            <div class="translation-header">
+                                <div class="translation-title">识别文本</div>
+                            </div>
+                            <textarea id="image-original-text" class="translation-textarea" readonly></textarea>
+                        </div>
+                        
+                        <div class="translation-column">
+                            <div class="translation-header">
+                                <div class="translation-title">翻译结果</div>
+                            </div>
+                            <textarea id="image-translated-text" class="translation-textarea" readonly></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- 添加贴合图片显示区域 -->
+                    <div id="image-paste-container" class="mt-4 text-center" style="display: none;">
+                        <h5 class="mb-3">翻译贴合效果</h5>
+                        <img id="image-paste" class="img-fluid rounded border" style="max-height: 500px;" alt="翻译贴合效果">
+                    </div>
+                    
+                    <div id="image-loading" class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p class="mt-2">正在处理图片...</p>
+                    </div>
+                </div>
+                
+                <!-- 文档翻译 -->
+                <div id="document-challenge" class="challenge-container">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4>文档翻译</h4>
+                            <div>
+                                <button class="direction-btn active document-direction-btn" data-direction="en2zh">英译中</button>
+                                <button class="direction-btn document-direction-btn" data-direction="zh2en">中译英</button>
+                            </div>
+                        </div>
+                        <p>上传文档文件（PDF、Word、TXT等），系统将提取文本并进行翻译。</p>
+                    </div>
+                    
+                    <div id="document-upload-container" class="upload-container mb-4">
+                        <i class="fas fa-file-upload upload-icon"></i>
+                        <div class="upload-text">拖放文档到这里，或点击上传</div>
+                        <input type="file" id="document-upload" class="file-input" accept=".pdf,.doc,.docx,.txt" onchange="updateFileName(this, 'document-file-name')">
+                        <div id="document-file-name" class="mt-2"></div>
+                    </div>
+                    
+                    <div class="mt-3 text-center">
+                        <button id="translate-document-btn" class="action-btn" onclick="translateDocument()" disabled>
+                            <i class="fas fa-language me-2"></i>翻译文档
+                        </button>
+                    </div>
+                    
+                    <div id="document-result" style="display: none;" class="mt-4">
+                        <h5>翻译结果</h5>
+                        <div class="bg-light p-3 rounded">
+                            <div id="document-result-text"></div>
+                        </div>
+                        <div class="mt-3">
+                            <button class="outline-btn" onclick="downloadDocumentTranslation()">
+                                <i class="fas fa-download me-2"></i>下载翻译结果
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="document-loading" class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p class="mt-2">正在处理文档...</p>
+                    </div>
+                </div>
+                
+                <!-- 翻译历史 -->
+                <div id="history-challenge" class="challenge-container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4>翻译历史</h4>
+                        <button class="outline-btn" onclick="clearHistory()">
+                            <i class="fas fa-trash me-2"></i>清空历史
+                        </button>
+                    </div>
+                    
+                    <div id="history-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 全局变量
+        let currentDirection = 'en2zh'; // 句子翻译方向
+        let textDirection = 'en2zh';    // 文本翻译方向
+        let imageDirection = 'en2zh';   // 图片翻译方向
+        let documentDirection = 'en2zh'; // 文档翻译方向
+        let currentSentence = null;     // 当前句子数据
+        
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("页面加载完成");
+            
+            // 初始化句子翻译方向按钮
+            document.querySelectorAll('.sentence-direction-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.sentence-direction-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentDirection = this.getAttribute('data-direction');
+                    console.log("句子翻译方向改变为:", currentDirection);
+                });
+            });
+            
+            // 初始化文本翻译方向按钮
+            document.querySelectorAll('.text-direction-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.text-direction-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    textDirection = this.getAttribute('data-direction');
+                    console.log("文本翻译方向改变为:", textDirection);
+                });
+            });
+            
+            // 初始化图片翻译方向按钮
+            document.querySelectorAll('.image-direction-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.image-direction-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    imageDirection = this.getAttribute('data-direction');
+                    console.log("图片翻译方向改变为:", imageDirection);
+                });
+            });
+            
+            // 初始化文档翻译方向按钮
+            document.querySelectorAll('.document-direction-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.document-direction-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    documentDirection = this.getAttribute('data-direction');
+                    console.log("文档翻译方向改变为:", documentDirection);
+                });
+            });
+            
+            // 设置拖放上传
+            setupDragAndDrop('image-upload-container', 'image-upload');
+            setupDragAndDrop('document-upload-container', 'document-upload');
+            
+            // 加载翻译历史
+            loadTranslationHistory();
+            
+            // 显示第一个标签页
+            showTab('sentence-challenge');
+            
+            console.log("初始化完成");
+        });
+        
+        // 显示标签页
+        function showTab(tabId) {
+            console.log('显示标签页:', tabId);
+            
+            // 隐藏所有标签页
+            document.querySelectorAll('.challenge-container').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // 移除所有标签按钮的active类
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的标签页
+            const selectedTab = document.getElementById(tabId);
+            if (selectedTab) {
+                selectedTab.style.display = 'block';
+            } else {
+                console.error('找不到标签页:', tabId);
+            }
+            
+            // 添加active类到选中的标签按钮
+            const selectedBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+            if (selectedBtn) {
+                selectedBtn.classList.add('active');
+            } else {
+                console.error('找不到标签按钮:', tabId);
+            }
+            
+            // 如果是历史标签页，加载历史记录
+            if (tabId === 'history-challenge') {
+                loadTranslationHistory();
+            }
+        }
+        
+        // 获取随机句子
+        async function getSentence() {
+            // 显示加载状态
+            const loadingElement = document.getElementById('sentence-loading');
+            if (loadingElement) loadingElement.style.display = 'block';
+            
+            try {
+                // 调用API获取随机句子
+                const response = await fetch(`/api/translation/sentence?direction=${currentDirection}`);
+                
+                if (!response.ok) {
+                    throw new Error('获取句子失败: ' + response.status);
+                }
+                
+                const data = await response.json();
+                
+                // 保存当前句子
+                currentSentence = data;
+                
+                // 显示句子
+                const sentenceElement = document.getElementById('sentence-text');
+                if (sentenceElement) {
+                    sentenceElement.textContent = currentDirection === 'en2zh' ? data.sentence : data.translation;
+                }
+                
+                // 清空翻译输入和反馈
+                const translationElement = document.getElementById('sentence-translation');
+                if (translationElement) {
+                    translationElement.value = '';
+                }
+                
+                const feedbackElement = document.getElementById('sentence-feedback');
+                if (feedbackElement) {
+                    feedbackElement.style.display = 'none';
+                }
+                
+                // 更新字数统计
+                updateWordCount('sentence-translation', 'sentence-word-count');
+                
+            } catch (error) {
+                console.error('获取句子错误:', error);
+                alert('获取句子失败: ' + error.message);
+            } finally {
+                if (loadingElement) {
+                    loadingElement.style.display = 'none';
+                }
+            }
+        }
+        
+        // 清空句子翻译
+        function clearSentenceTranslation() {
+            document.getElementById('sentence-translation').value = '';
+            document.getElementById('sentence-feedback').style.display = 'none';
+            updateWordCount('sentence-translation', 'sentence-word-count');
+        }
+        
+        // 检查句子翻译
+        async function checkSentenceTranslation() {
+            const translationElement = document.getElementById('sentence-translation');
+            if (!translationElement) {
+                console.error('找不到翻译输入元素');
+                return;
+            }
+            
+            const translation = translationElement.value.trim();
+            
+            if (!translation) {
+                alert('请输入你的翻译');
+                return;
+            }
+            
+            if (!currentSentence) {
+                alert('请先获取一个句子');
+                return;
+            }
+            
+            // 显示加载状态
+            const loadingElement = document.getElementById('sentence-loading');
+            if (loadingElement) loadingElement.style.display = 'block';
+            
+            const feedbackElement = document.getElementById('sentence-feedback');
+            if (feedbackElement) feedbackElement.style.display = 'none';
+            
+            try {
+                // 获取标准翻译
+                const standardTranslation = currentDirection === 'en2zh' ? currentSentence.translation : currentSentence.sentence;
+                
+                // 调用API检查翻译
+                const response = await fetch('/api/translation/check', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userTranslation: translation,
+                        standardTranslation: standardTranslation,
+                        direction: currentDirection
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('检查翻译失败: ' + response.status);
+                }
+                
+                const result = await response.json();
+                
+                // 显示反馈
+                if (feedbackElement) {
+                    feedbackElement.innerHTML = '';
+                    
+                    if (result.score >= 80) {
+                        feedbackElement.className = 'alert alert-success';
+                        feedbackElement.innerHTML = `
+                            <h5><i class="fas fa-check-circle me-2"></i>很棒！</h5>
+                            <p>你的翻译得分: <strong>${result.score}</strong>/100</p>
+                            <p>${result.feedback}</p>
+                            <div class="mt-3">
+                                <p class="mb-1"><strong>标准翻译:</strong></p>
+                                <p class="bg-light p-2 rounded">${standardTranslation}</p>
+                            </div>
+                        `;
+                    } else if (result.score >= 60) {
+                        feedbackElement.className = 'alert alert-warning';
+                        feedbackElement.innerHTML = `
+                            <h5><i class="fas fa-exclamation-circle me-2"></i>不错的尝试！</h5>
+                            <p>你的翻译得分: <strong>${result.score}</strong>/100</p>
+                            <p>${result.feedback}</p>
+                            <div class="mt-3">
+                                <p class="mb-1"><strong>标准翻译:</strong></p>
+                                <p class="bg-light p-2 rounded">${standardTranslation}</p>
+                            </div>
+                        `;
+                    } else {
+                        feedbackElement.className = 'alert alert-danger';
+                        feedbackElement.innerHTML = `
+                            <h5><i class="fas fa-times-circle me-2"></i>需要改进</h5>
+                            <p>你的翻译得分: <strong>${result.score}</strong>/100</p>
+                            <p>${result.feedback}</p>
+                            <div class="mt-3">
+                                <p class="mb-1"><strong>标准翻译:</strong></p>
+                                <p class="bg-light p-2 rounded">${standardTranslation}</p>
+                            </div>
+                        `;
+                    }
+                    
+                    feedbackElement.style.display = 'block';
+                }
+                
+                // 保存到历史记录
+                saveTranslationHistory({
+                    type: 'sentence',
+                    original: currentDirection === 'en2zh' ? currentSentence.sentence : currentSentence.translation,
+                    translation: translation,
+                    score: result.score,
+                    timestamp: new Date().toISOString()
+                });
+                
+            } catch (error) {
+                console.error('检查翻译错误:', error);
+                alert('检查翻译失败: ' + error.message);
+            } finally {
+                if (loadingElement) {
+                    loadingElement.style.display = 'none';
+                }
+            }
+        }
+        
+        // 清空文本翻译
+        function clearTextTranslation() {
+            document.getElementById('text-original').value = '';
+            document.getElementById('text-translated').value = '';
+            updateWordCount('text-original', 'text-original-count');
+        }
+        
+        // 复制文本翻译
+        function copyTranslation() {
+            const translatedText = document.getElementById('text-translated').value.trim();
+            if (translatedText) {
+                navigator.clipboard.writeText(translatedText);
+                alert('翻译已复制到剪贴板');
+            }
+        }
+        
+        // 翻译文本
+        async function translateText() {
+            const originalText = document.getElementById('text-original').value.trim();
+            
+            if (!originalText) {
+                alert('请输入需要翻译的文本');
+                return;
+            }
+            
+            // 显示加载状态
+            const loadingElement = document.getElementById('text-loading');
+            if (loadingElement) loadingElement.style.display = 'block';
+            
+            const translatedElement = document.getElementById('text-translated');
+            if (translatedElement) translatedElement.value = '';
+            
+            try {
+                // 确定翻译方向
+                const from = textDirection === 'en2zh' ? 'en' : 'zh';
+                const to = textDirection === 'en2zh' ? 'zh' : 'en';
+                
+                // 调用API进行翻译
+                const response = await fetch('/api/translation/text', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        text: originalText,
+                        from: from,
+                        to: to
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('翻译失败: ' + response.status);
+                }
+                
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error(data.error || '翻译失败');
+                }
+                
+                // 显示翻译结果
+                if (translatedElement) {
+                    translatedElement.value = data.translatedText || '翻译结果为空';
+                    // 安全地更新字数统计
+                    updateWordCount('text-translated', 'text-translated-count');
+                }
+            } catch (error) {
+                console.error('翻译错误:', error);
+                if (translatedElement) {
+                    translatedElement.value = '翻译失败: ' + error.message;
+                }
+            } finally {
+                if (loadingElement) loadingElement.style.display = 'none';
+            }
+        }
+        
+        // 翻译图片
+        async function translateImage() {
+            console.log("开始翻译图片");
+            const fileInput = document.getElementById('image-upload');
+            
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert('请选择要翻译的图片');
+                return;
+            }
+            
+            const image = fileInput.files[0];
+            console.log("已选择图片:", image.name);
+            
+            // 显示加载状态
+            const loadingElement = document.getElementById('image-loading');
+            if (loadingElement) loadingElement.style.display = 'block';
+            
+            // 隐藏结果区域
+            const resultElement = document.getElementById('image-result');
+            if (resultElement) resultElement.style.display = 'none';
+            
+            const pasteContainer = document.getElementById('image-paste-container');
+            if (pasteContainer) pasteContainer.style.display = 'none';
+            
+            try {
+                // 创建FormData对象
+                const formData = new FormData();
+                formData.append('image', image);
+                formData.append('direction', imageDirection);
+                console.log("翻译方向:", imageDirection);
+                
+                // 调用API进行翻译
+                console.log("发送翻译请求");
+                const response = await fetch('/api/translation/image', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('翻译失败: ' + response.status);
+                }
+                
+                const data = await response.json();
+                console.log("收到翻译响应:", data);
+                
+                if (!data.success) {
+                    throw new Error(data.error || '翻译失败');
+                }
+                
+                // 显示翻译结果
+                const originalTextElement = document.getElementById('image-original-text');
+                const translatedTextElement = document.getElementById('image-translated-text');
+                
+                if (originalTextElement) {
+                    originalTextElement.value = data.originalText || '未能识别文本';
+                }
+                
+                if (translatedTextElement) {
+                    translatedTextElement.value = data.translatedText || '翻译结果为空';
+                }
+                
+                // 显示结果区域
+                if (resultElement) {
+                    resultElement.style.display = 'flex';
+                }
+                
+                // 显示贴合图片（如果有）
+                if (data.pasteImage) {
+                    const pasteImage = document.getElementById('image-paste');
+                    if (pasteImage) {
+                        pasteImage.src = 'data:image/jpeg;base64,' + data.pasteImage;
+                        
+                        if (pasteContainer) {
+                            pasteContainer.style.display = 'block';
+                        }
+                    }
+                }
+                
+                // 保存到历史记录
+                saveTranslationHistory({
+                    type: 'image',
+                    original: data.originalText || '未能识别文本',
+                    translation: data.translatedText || '翻译结果为空',
+                    timestamp: new Date().toISOString()
+                });
+                
+                console.log("翻译完成");
+            } catch (error) {
+                console.error('翻译图片错误:', error);
+                alert('翻译图片失败: ' + error.message);
+            } finally {
+                if (loadingElement) {
+                    loadingElement.style.display = 'none';
+                }
+            }
+        }
+        
+        // 翻译文档
+        async function translateDocument() {
+            console.log("开始翻译文档");
+            const fileInput = document.getElementById('document-upload');
+            
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert('请选择要翻译的文档');
+                return;
+            }
+            
+            const docFile = fileInput.files[0]; // 改名为docFile，避免与全局document冲突
+            console.log("已选择文档:", docFile.name);
+            
+            // 显示加载状态
+            const loadingElement = document.getElementById('document-loading');
+            if (loadingElement) loadingElement.style.display = 'block';
+            
+            // 隐藏结果区域
+            const resultElement = document.getElementById('document-result');
+            if (resultElement) resultElement.style.display = 'none';
+            
+            try {
+                // 创建FormData对象
+                const formData = new FormData();
+                formData.append('document', docFile); // 使用新变量名
+                formData.append('direction', documentDirection);
+                console.log("翻译方向:", documentDirection);
+                
+                // 调用API进行翻译
+                console.log("发送翻译请求");
+                const response = await fetch('/api/translation/document', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('翻译失败: ' + response.status);
+                }
+                
+                const data = await response.json();
+                console.log("收到翻译响应:", data);
+                
+                if (!data.success) {
+                    throw new Error(data.error || '翻译失败');
+                }
+                
+                // 显示翻译结果
+                const resultTextElement = document.getElementById('document-result-text');
+                if (resultTextElement) {
+                    resultTextElement.textContent = data.translatedText || '翻译结果为空';
+                }
+                
+                // 显示结果区域
+                if (resultElement) {
+                    resultElement.style.display = 'block';
+                }
+                
+                // 保存到历史记录
+                saveTranslationHistory({
+                    type: 'document',
+                    original: data.originalText || '文档内容',
+                    translation: data.translatedText || '翻译结果为空',
+                    timestamp: new Date().toISOString()
+                });
+                
+                console.log("翻译完成");
+            } catch (error) {
+                console.error('翻译文档错误:', error);
+                alert('翻译文档失败: ' + error.message);
+            } finally {
+                if (loadingElement) {
+                    loadingElement.style.display = 'none';
+                }
+            }
+        }
+        
+        // 下载翻译结果
+        function downloadDocumentTranslation() {
+            const translatedText = document.getElementById('document-result-text').textContent.trim();
+            
+            if (!translatedText) {
+                alert('翻译结果为空');
+                return;
+            }
+            
+            // 创建Blob对象
+            const blob = new Blob([translatedText], { type: 'text/plain' });
+            
+            // 创建下载链接
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = '翻译结果.txt';
+            
+            // 添加到页面并触发点击事件
+            document.body.appendChild(link);
+            link.click();
+            
+            // 清理资源
+            URL.revokeObjectURL(link.href);
+            document.body.removeChild(link);
+        }
+        
+        // 保存翻译历史
+        function saveTranslationHistory(item) {
+            let history = JSON.parse(localStorage.getItem('translationHistory') || '[]');
+            history.unshift(item); // 添加到开头
+            
+            // 限制历史记录数量
+            if (history.length > 20) {
+                history = history.slice(0, 20);
+            }
+            
+            localStorage.setItem('translationHistory', JSON.stringify(history));
+            
+            // 添加检查，确保只在历史标签页激活时更新历史记录显示
+            const historyTab = document.getElementById('history-challenge');
+            if (historyTab && historyTab.style.display !== 'none') {
+                loadTranslationHistory();
+            }
+        }
+
+        // 加载翻译历史
+        function loadTranslationHistory() {
+            const historyContainer = document.getElementById('history-list');
+            
+            // 添加检查，如果元素不存在则直接返回
+            if (!historyContainer) {
+                console.warn('历史记录容器不存在');
+                return;
+            }
+            
+            const history = JSON.parse(localStorage.getItem('translationHistory') || '[]');
+            
+            if (history.length === 0) {
+                historyContainer.innerHTML = '<div class="text-center text-muted py-4">暂无翻译历史</div>';
+                return;
+            }
+            
+            historyContainer.innerHTML = '';
+            
+            history.forEach((item, index) => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                let typeIcon = '';
+                switch (item.type) {
+                    case 'sentence':
+                        typeIcon = '<i class="fas fa-quote-left text-primary"></i>';
+                        break;
+                    case 'text':
+                        typeIcon = '<i class="fas fa-file-alt text-success"></i>';
+                        break;
+                    case 'image':
+                        typeIcon = '<i class="fas fa-image text-warning"></i>';
+                        break;
+                    case 'document':
+                        typeIcon = '<i class="fas fa-file-word text-danger"></i>';
+                        break;
+                }
+                
+                const date = new Date(item.timestamp);
+                const formattedDate = `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')} ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+                
+                historyItem.innerHTML = `
+                    <div class="history-header">
+                        <div class="history-type">${typeIcon} ${getTypeName(item.type)}</div>
+                        <div class="history-time">${formattedDate}</div>
+                    </div>
+                    <div class="history-text">
+                        <div class="history-original">
+                            <div class="history-label">原文:</div>
+                            <div class="history-content">${item.original}</div>
+                        </div>
+                        <div class="history-translation">
+                            <div class="history-label">译文:</div>
+                            <div class="history-content">${item.translation}</div>
+                        </div>
+                    </div>
+                    ${item.score ? `<div class="history-score">得分: ${item.score}</div>` : ''}
+                `;
+                
+                historyContainer.appendChild(historyItem);
+            });
+        }
+
+        // 清空历史记录
+        function clearHistory() {
+            if (confirm('确定要清空所有翻译历史吗？')) {
+                localStorage.removeItem('translationHistory');
+                loadTranslationHistory();
+            }
+        }
+
+        // 获取类型名称
+        function getTypeName(type) {
+            switch (type) {
+                case 'sentence': return '句子翻译';
+                case 'text': return '文本翻译';
+                case 'image': return '图片翻译';
+                case 'document': return '文档翻译';
+                default: return '未知类型';
+            }
+        }
+        
+        // 更新单词计数
+        function updateWordCount(textareaId, wordCountId) {
+            const textarea = document.getElementById(textareaId);
+            const wordCountElement = document.getElementById(wordCountId);
+            
+            if (!textarea || !wordCountElement) {
+                console.warn(`找不到元素: ${textareaId} 或 ${wordCountId}`);
+                return;
+            }
+            
+            const text = textarea.value.trim();
+            const words = text.split(/\s+/).filter(Boolean);
+            const wordCount = words.length;
+            wordCountElement.textContent = `${wordCount} 词`;
+        }
+        
+        // 更新文件名
+        function updateFileName(input, elementId) {
+            const fileNameElement = document.getElementById(elementId);
+            if (input.files && input.files.length > 0) {
+                fileNameElement.textContent = input.files[0].name;
+                
+                // 如果是文档上传，启用翻译按钮
+                if (elementId === 'document-file-name') {
+                    document.getElementById('translate-document-btn').disabled = false;
+                }
+            } else {
+                fileNameElement.textContent = '';
+                
+                // 如果是文档上传，禁用翻译按钮
+                if (elementId === 'document-file-name') {
+                    document.getElementById('translate-document-btn').disabled = true;
+                }
+            }
+        }
+
+        // 设置拖放上传功能
+        function setupDragAndDrop(containerId, inputId) {
+            const container = document.getElementById(containerId);
+            const input = document.getElementById(inputId);
+            
+            if (!container || !input) {
+                console.warn(`找不到元素: ${containerId} 或 ${inputId}`);
+                return;
+            }
+            
+            container.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+            
+            container.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+            });
+            
+            container.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                if (e.dataTransfer.files.length) {
+                    input.files = e.dataTransfer.files;
+                    
+                    // 显示文件名
+                    const fileName = e.dataTransfer.files[0].name;
+                    if (inputId === 'image-upload') {
+                        document.getElementById('image-file-name').textContent = fileName;
+                    } else if (inputId === 'document-upload') {
+                        document.getElementById('document-file-name').textContent = fileName;
+                    }
+                }
+            });
+            
+            container.addEventListener('click', function() {
+                input.click();
+            });
+            
+            input.addEventListener('change', function() {
+                if (this.files.length) {
+                    const fileName = this.files[0].name;
+                    if (inputId === 'image-upload') {
+                        document.getElementById('image-file-name').textContent = fileName;
+                    } else if (inputId === 'document-upload') {
+                        document.getElementById('document-file-name').textContent = fileName;
+                    }
+                }
+            });
+        }
+
+        // 处理图片上传
+        function handleImageUpload(input) {
+            // 更新文件名显示
+            if (input.files && input.files.length > 0) {
+                const fileName = input.files[0].name;
+                document.getElementById('image-file-name').textContent = fileName;
+                
+                // 显示图片预览
+                const file = input.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const preview = document.getElementById('image-preview');
+                    preview.src = e.target.result;
+                    
+                    // 显示预览容器
+                    document.getElementById('image-preview-container').style.display = 'block';
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帖子详情 - 英语学习社区</title>
+    <!-- 使用本地静态资源 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="js/routes/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .author-info {
+            display: flex;
+            align-items: center;
+        }
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .comment-item {
+            border-bottom: 1px solid #e9ecef;
+            padding: 15px 0;
+        }
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        .tag-badge {
+            font-size: 0.75rem;
+            margin-right: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="/index.html">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login.html">登录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register.html">注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+
+    <!-- 主要内容区 -->
+    <div class="container my-4">
+        <div class="mb-3">
+            <a href="/forum.html" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> 返回论坛
+            </a>
+        </div>
+        
+        <!-- 帖子详情 -->
+        <div id="postContainer">
+            <div class="text-center p-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">加载中...</p>
+            </div>
+        </div>
+        
+        <!-- 评论区 -->
+        <div class="card mt-4">
+            <div class="card-header bg-transparent">
+                <h5 class="mb-0">评论区</h5>
+            </div>
+            <div class="card-body">
+                <div id="commentsContainer">
+                    <!-- 评论将通过JavaScript动态加载 -->
+                </div>
+                
+                <!-- 添加评论表单 -->
+                <div class="mt-4">
+                    <h6>添加评论</h6>
+                    <form id="commentForm">
+                        <div class="mb-3">
+                            <textarea class="form-control" id="commentContent" rows="3" placeholder="写下你的评论..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">提交评论</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用本地JS文件 -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取帖子ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const postId = urlParams.get('id') || window.location.pathname.split('/').pop();
+            
+            // 检查是否有帖子ID
+            if (!postId || postId === 'forum-post.html') {
+                // 显示错误信息
+                document.getElementById('postContainer').innerHTML = `
+                    <div class="alert alert-danger mt-4">
+                        <h4 class="alert-heading">错误：缺少帖子ID参数！</h4>
+                        <p>您需要提供有效的帖子ID才能查看帖子详情。</p>
+                        <hr>
+                        <p class="mb-0">
+                            <a href="/forum.html" class="btn btn-primary">返回论坛首页</a>
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 加载帖子详情
+            loadPostDetail();
+            
+            // 设置评论表单提交事件
+            document.getElementById('commentForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const content = document.getElementById('commentContent').value.trim();
+                if (!content) {
+                    alert('请输入评论内容');
+                    return;
+                }
+                submitComment(postId, content);
+            });
+            
+            // 获取帖子详情
+            async function loadPostDetail() {
+                try {
+                    const response = await fetch(`/api/forum/posts/${postId}`);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (!data.success) {
+                        throw new Error(data.error || '未知错误');
+                    }
+                    
+                    displayPostDetail(data.post);
+                    displayComments(data.comments);
+                    
+                } catch (error) {
+                    console.error('加载帖子详情失败:', error);
+                    showError(`加载失败: ${error.message}`);
+                }
+            }
+            
+            // 显示帖子详情
+            function displayPostDetail(post) {
+                const postContainer = document.getElementById('postContainer');
+                
+                // 处理标签
+                let tagsHtml = '';
+                if (post.tags) {
+                    try {
+                        // 尝试解析标签
+                        let tagsArray = [];
+                        if (typeof post.tags === 'string') {
+                            tagsArray = post.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
+                        } else if (Array.isArray(post.tags)) {
+                            tagsArray = post.tags;
+                        }
+                        
+                        if (tagsArray.length > 0) {
+                            tagsHtml = `
+                                <div class="mt-3">
+                                    ${tagsArray.map(tag => `<span class="badge bg-light text-dark tag-badge">${tag}</span>`).join('')}
+                                </div>
+                            `;
+                        }
+                    } catch (e) {
+                        console.error('解析标签出错:', e);
+                    }
+                }
+                
+                postContainer.innerHTML = `
+                    <div class="card">
+                        <div class="card-header bg-transparent">
+                            <h4 class="mb-0">${post.title || '无标题'}</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="author-info mb-3">
+                                <div class="author-avatar">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                                <div>
+                                    <div>${post.username || '匿名用户'}</div>
+                                    <div class="post-meta">发布于: ${post.created_at || '未知时间'}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="post-content my-4">
+                                ${post.content.replace(/\\n/g, '<br>') || '无内容'}
+                            </div>
+                            
+                            ${tagsHtml}
+                            
+                            <div class="post-meta mt-4">
+                                <i class="bi bi-eye"></i> 浏览 ${post.views || 0}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 更新页面标题
+                document.title = `${post.title || '帖子详情'} - 英语学习社区`;
+            }
+            
+            // 显示评论
+            function displayComments(comments) {
+                const commentsContainer = document.getElementById('commentsContainer');
+                
+                if (!comments || comments.length === 0) {
+                    commentsContainer.innerHTML = `
+                        <div class="text-center py-4">
+                            <p class="text-muted">暂无评论，发表第一条评论吧！</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                commentsContainer.innerHTML = comments.map((comment, index) => `
+                    <div class="comment-item" id="comment-${comment.id}">
+                        <div class="author-info mb-2">
+                            <div class="author-avatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div>
+                                <div>${comment.username || '匿名用户'}</div>
+                                <div class="post-meta">评论于: ${comment.created_at || '未知时间'}</div>
+                            </div>
+                        </div>
+                        <div class="comment-content mt-2">
+                            ${comment.content.replace(/\\n/g, '<br>') || ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // 提交评论
+            async function submitComment(postId, content) {
+                // 在实际应用中，这里应该从登录用户中获取
+                // 这里为了演示，使用一个模拟的用户ID
+                const userId = 1; // 假设用户ID为1
+                
+                try {
+                    const response = await fetch('/api/forum/comments', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            post_id: postId,
+                            user_id: userId,
+                            content: content
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (!data.success) {
+                        throw new Error(data.error || '未知错误');
+                    }
+                    
+                    // 清空评论框
+                    document.getElementById('commentContent').value = '';
+                    
+                    // 重新加载评论
+                    loadPostDetail();
+                    
+                } catch (error) {
+                    console.error('添加评论失败:', error);
+                    alert(`添加评论失败: ${error.message}`);
+                }
+            }
+            
+            // 显示错误信息
+            function showError(message) {
+                const postContainer = document.getElementById('postContainer');
+                postContainer.innerHTML = `
+                    <div class="alert alert-danger" role="alert">
+                        <h4 class="alert-heading">出错了!</h4>
+                        <p>${message}</p>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <a href="/forum.html" class="btn btn-outline-danger">返回论坛</a>
+                            <button class="btn btn-danger" onclick="loadPostDetail()">重试</button>
+                        </div>
+                    </div>
+                `;
+                
+                // 隐藏评论区
+                const commentCard = document.querySelector('.card.mt-4');
+                if (commentCard) {
+                    commentCard.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html> 

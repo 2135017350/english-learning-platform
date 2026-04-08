@@ -1,0 +1,69 @@
+<!--
+这是一个简单的修复示例，帮助解决导航栏图标变形的问题。
+你可以将这些代码复制到你的网站相应位置。
+-->
+
+<!-- 1. 在head标签内添加这段样式 -->
+<style>
+/* 这段样式会禁止图标变形 */
+.dazzling-navbar-toggler-icon span {
+    transition: none !important;
+    transform: none !important;
+}
+
+.dazzling-navbar-toggler.active .dazzling-navbar-toggler-icon span:nth-child(1),
+.dazzling-navbar-toggler.active .dazzling-navbar-toggler-icon span:nth-child(2),
+.dazzling-navbar-toggler.active .dazzling-navbar-toggler-icon span:nth-child(3),
+.dazzling-navbar-toggler.active .dazzling-navbar-toggler-icon span:nth-child(4) {
+    transform: none !important;
+    width: 100% !important;
+    left: 0 !important;
+    top: auto !important;
+    opacity: 1 !important;
+    background: #333 !important;
+}
+</style>
+
+<!-- 2. 找到并替换你的导航栏按钮代码 -->
+<!-- 原始代码大致如下: -->
+<!--
+<button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <div class="dazzling-navbar-toggler-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</button>
+-->
+
+<!-- 替换为这段代码: -->
+<button class="dazzling-navbar-toggler" type="button">
+    <div class="dazzling-navbar-toggler-icon">
+        <span style="top: 0px;"></span>
+        <span style="top: 10px;"></span>
+        <span style="top: 10px; display: none;"></span>
+        <span style="top: 20px;"></span>
+    </div>
+</button>
+
+<!-- 3. 修改你的JavaScript代码 -->
+<script>
+// 在你的nav-helper.js文件中，修改如下:
+
+// 打开菜单函数
+function openMenu() {
+    document.querySelector('.dazzling-navbar-collapse').classList.add('show');
+    // 移除这一行: navbarToggler.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+// 关闭菜单函数  
+function closeMenu() {
+    document.querySelector('.dazzling-navbar-collapse').classList.remove('show');
+    // 移除这一行: navbarToggler.classList.remove('active');
+    document.body.style.overflow = '';
+}
+</script>
+
+<!-- 完成以上修改后，导航栏图标应该不会变形了 --> 

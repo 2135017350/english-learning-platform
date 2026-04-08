@@ -1,0 +1,35 @@
+/* 
+ * 链接样式修复
+ * 这个CSS文件用于确保glass-card中的链接文本与普通文本样式保持一致
+ */
+
+/* 确保glass-card中的h4标题链接与普通文本样式一致 */
+.glass-card h4 a {
+    color: inherit; /* 继承父元素的文本颜色 */
+    text-decoration: none; /* 移除下划线 */
+    font-weight: inherit; /* 继承父元素的字体粗细 */
+    font-size: inherit; /* 继承父元素的字体大小 */
+}
+
+/* 鼠标悬停时的效果，与普通文本保持一致 */
+.glass-card h4 a:hover {
+    color: #2563eb; /* 使用页面中蓝色系的颜色，与其他悬停效果匹配 */
+    text-decoration: none; /* 保持无下划线 */
+}
+
+/* 确保链接后不会添加任何额外元素或效果 */
+.glass-card h4 a::after,
+.glass-card h4 a::before {
+    display: none; /* 移除可能的伪元素 */
+}
+
+/* 确保特性卡片中的链接文本与普通文本保持一致 */
+.feature-icon + h4 a {
+    display: inline-block; /* 使链接行为像块级元素 */
+    width: 100%; /* 确保链接覆盖整个区域 */
+}
+
+/* 特性卡片的一致悬停效果 */
+.glass-card:hover h4 a {
+    color: #2563eb; /* 与卡片悬停效果保持一致 */
+} 

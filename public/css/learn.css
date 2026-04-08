@@ -1,0 +1,895 @@
+/* 学习页面样式 */
+
+/* 学习页面头部 */
+.learn-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--text-white);
+    padding: 6rem 0 3rem;
+}
+
+.breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.8);
+    margin-right: 0.5rem;
+}
+
+.breadcrumb span {
+    color: var(--text-white);
+}
+
+.learn-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.learn-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.learn-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.learn-stat-item {
+    display: flex;
+    align-items: center;
+}
+
+.learn-stat-item i {
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+}
+
+/* 学习模式选择 */
+.learn-modes-section {
+    padding: 3rem 0;
+    background-color: var(--bg-light);
+    min-height: 600px;
+}
+
+.modes-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.mode-tab {
+    background: none;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+}
+
+.mode-tab:hover {
+    color: var(--primary-color);
+}
+
+.mode-tab.active {
+    color: var(--primary-color);
+}
+
+.mode-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 3px 3px 0 0;
+}
+
+.mode-content {
+    display: none;
+}
+
+.mode-content.active {
+    display: block;
+}
+
+/* 词汇列表模式 */
+.mode-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.mode-search {
+    position: relative;
+    flex: 1;
+    max-width: 300px;
+}
+
+.mode-search i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+.mode-search input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.mode-filters {
+    display: flex;
+    gap: 1rem;
+}
+
+.mode-filters select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-white);
+}
+
+.vocabulary-list {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.vocabulary-list-header {
+    display: grid;
+    grid-template-columns: minmax(150px, 2fr) minmax(100px, 1fr) minmax(200px, 3fr) minmax(80px, 1fr) minmax(100px, 1fr);
+    padding: 1rem;
+    background-color: var(--bg-light);
+    font-weight: 600;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vocabulary-list-body {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.vocabulary-item {
+    display: grid;
+    grid-template-columns: minmax(150px, 2fr) minmax(100px, 1fr) minmax(200px, 3fr) minmax(80px, 1fr) minmax(100px, 1fr);
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+    transition: var(--transition);
+}
+
+.vocabulary-item:hover {
+    background-color: var(--bg-light);
+}
+
+.vocabulary-item .word {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.vocabulary-item .phonetic {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.vocabulary-item .meaning {
+    color: var(--text-dark);
+}
+
+.vocabulary-item .status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.status-dot.learned {
+    background-color: var(--success-color);
+}
+
+.status-dot.learning {
+    background-color: var(--warning-color);
+}
+
+.status-dot.not-learned {
+    background-color: var(--text-light);
+}
+
+.vocabulary-item .actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.action-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border-color: var(--primary-color);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pagination button {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-numbers {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* 学习模式 */
+.learn-mode-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.learn-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.learn-progress .progress-bar {
+    flex: 1;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.learn-progress .progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.learn-progress .progress-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.learn-settings-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.learn-settings-btn:hover {
+    background-color: var(--bg-light);
+    color: var(--primary-color);
+}
+
+.learn-card {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 3rem;
+    margin-bottom: 2rem;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-front, .card-back {
+    text-align: center;
+}
+
+.word-info {
+    margin-bottom: 2rem;
+}
+
+.word-text {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.phonetic {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.sound-btn {
+    background-color: var(--primary-light);
+    color: var(--text-white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sound-btn:hover {
+    background-color: var(--primary-color);
+}
+
+.card-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.show-meaning-btn {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.show-meaning-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.word-meaning {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.word-details {
+    margin-bottom: 1.5rem;
+}
+
+.part-of-speech {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.definition {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.example-container {
+    background-color: var(--bg-light);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    text-align: left;
+}
+
+.example {
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.example-translation {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.learn-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.response-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.response-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.difficult-btn {
+    background-color: var(--danger-color);
+    color: var(--text-white);
+}
+
+.normal-btn {
+    background-color: var(--warning-color);
+    color: var(--text-white);
+}
+
+.easy-btn {
+    background-color: var(--success-color);
+    color: var(--text-white);
+}
+
+.next-btn {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.next-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.hidden {
+    display: none;
+}
+
+/* 测试模式 */
+.test-mode-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.test-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.test-progress .progress-bar {
+    flex: 1;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.test-progress .progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.test-progress .progress-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.test-timer {
+    font-size: 1rem;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.test-container {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    min-height: 300px;
+}
+
+.test-question h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.test-question h3 span {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.test-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.test-option {
+    background-color: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.test-option:hover {
+    background-color: rgba(79, 70, 229, 0.1);
+}
+
+.test-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.test-option label {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.test-option input[type="radio"]:checked + label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.test-option input[type="radio"]:checked ~ .test-option {
+    background-color: rgba(79, 70, 229, 0.1);
+    border: 2px solid var(--primary-color);
+}
+
+.test-feedback {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.feedback-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.feedback-icon.correct {
+    color: var(--success-color);
+}
+
+.feedback-icon.incorrect {
+    color: var(--danger-color);
+}
+
+.feedback-icon p {
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+.test-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.submit-btn, .next-question-btn {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    min-width: 150px;
+}
+
+.submit-btn:hover, .next-question-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* 词汇详情模态框 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius);
+    max-width: 700px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--box-shadow);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-modal-btn:hover {
+    color: var(--danger-color);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.word-details-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.word-details-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.word-details-info .phonetic {
+    margin-bottom: 0;
+}
+
+.word-details-info .meaning {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.word-details-info .part-of-speech {
+    margin-bottom: 0;
+}
+
+.word-details-section {
+    margin-bottom: 1.5rem;
+}
+
+.word-details-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+}
+
+.example-item {
+    background-color: var(--bg-light);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 0.75rem;
+}
+
+.example-item .english {
+    margin-bottom: 0.5rem;
+}
+
+.example-item .chinese {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.synonyms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.synonym-tag {
+    background-color: rgba(79, 70, 229, 0.1);
+    color: var(--primary-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+}
+
+.phrases {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.phrase-item {
+    border-left: 3px solid var(--primary-color);
+    padding-left: 0.75rem;
+}
+
+.phrase-item .phrase {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.phrase-item .phrase-meaning {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.modal-footer {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-secondary {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+    .learn-stats {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .mode-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mode-search {
+        max-width: 100%;
+    }
+
+    .modes-tabs {
+        overflow-x: auto;
+        padding-bottom: 1rem;
+    }
+
+    .vocabulary-list-header, .vocabulary-item {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vocabulary-list-header div:nth-child(2),
+    .vocabulary-list-header div:nth-child(4),
+    .vocabulary-item .phonetic,
+    .vocabulary-item .status {
+        display: none;
+    }
+
+    .test-options {
+        grid-template-columns: 1fr;
+    }
+
+    .response-buttons {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .vocabulary-list-header, .vocabulary-item {
+        grid-template-columns: 2fr 1fr 2fr 1fr 1fr;
+    }
+}

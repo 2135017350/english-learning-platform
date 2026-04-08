@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>词汇量测试 - 英语学习平台</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2563eb11 0%, #7c3aed11 100%);
+            padding: 40px 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .action-btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .outline-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .outline-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .word-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            height: 100%;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .word-text {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .word-definition {
+            color: #666;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .progress-container {
+            height: 8px;
+            background: var(--light);
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .result-score {
+            font-size: 72px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin: 20px 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-know {
+            background-color: var(--success);
+            color: white;
+            flex: 1;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 10px;
+        }
+
+        .btn-unknown {
+            background-color: var(--danger);
+            color: white;
+            flex: 1;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 10px;
+        }
+
+        .btn-know:hover, .btn-unknown:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+
+        .example-sentence {
+            font-style: italic;
+            color: #666;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .vocab-result {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .vocab-count {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .vocab-level {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .vocab-description {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .difficulty-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .difficulty-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .glass-card {
+                padding: 20px;
+                margin: 0 15px;
+            }
+
+            .word-text {
+                font-size: 28px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="dazzling-navbar">
+        <div class="container">
+            <a class="dazzling-navbar-brand" href="index.html">英语学习</a>
+            <button class="dazzling-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <div class="dazzling-navbar-toggler-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <span class="hover-effect"></span>
+                            首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Englishlevels.html">
+                            <span class="hover-effect"></span>
+                            英语水平
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Skills.html">
+                            <span class="hover-effect"></span>
+                            技能
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Grammer.html">
+                            <span class="hover-effect"></span>
+                            语法
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Vocabulary.html">
+                            <span class="hover-effect"></span>
+                            词汇
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Onlinecourses.html">
+                            <span class="hover-effect"></span>
+                            在线课程
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ai.html">
+                            <span class="hover-effect"></span>
+                            AI助手
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">登录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 光标跟踪元素 -->
+        <div class="cursor-dot"></div>
+        <div class="cursor-outline"></div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <section class="main-content">
+        <div class="container">
+            <div class="glass-card">
+                <!-- 开始页面 -->
+                <div id="start-screen">
+                    <h2 class="text-center mb-4">词汇量测试</h2>
+                    <p class="text-center mb-4">本测试将评估您的英语词汇量水平。测试过程中，您将看到一系列英语单词，请诚实地判断您是否认识这些单词。</p>
+                    
+                    <div class="difficulty-selector">
+                        <button class="difficulty-btn active" data-level="mixed">混合难度</button>
+                        <button class="difficulty-btn" data-level="easy">简单</button>
+                        <button class="difficulty-btn" data-level="medium">中等</button>
+                        <button class="difficulty-btn" data-level="hard">困难</button>
+                    </div>
+                    
+                    <div class="text-center mb-4">
+                        <button class="action-btn" onclick="startTest()">
+                            开始测试
+                            <i class="fas fa-play ms-2"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="card p-3 bg-light">
+                        <h5><i class="fas fa-info-circle me-2 text-primary"></i>测试说明</h5>
+                        <ul class="mb-0">
+                            <li>测试包含不同难度级别的单词</li>
+                            <li>请诚实回答，这将帮助系统准确评估您的词汇量</li>
+                            <li>测试时间约为5-10分钟</li>
+                            <li>测试结果仅供参考，不代表您的实际英语水平</li>
+                        </ul>
+                    </div>
+
+                    <div id="loading-message" style="display: none;" class="text-center mt-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">加载中...</span>
+                        </div>
+                        <p class="mt-2">正在加载词汇测试数据...</p>
+                    </div>
+                </div>
+                
+                <!-- 测试页面 -->
+                <div id="test-screen" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4>词汇量测试</h4>
+                        <div>
+                            <span id="current-word">1</span> / <span id="total-words">20</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar" id="test-progress" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <div class="word-text" id="current-word-text">Apple</div>
+                        
+                        <div id="word-definition" style="display: none;">
+                            <div class="text-center mb-3">
+                                <span class="badge bg-primary px-3 py-2">中文释义</span>
+                            </div>
+                            <h5 class="text-center mb-3" id="word-meaning">苹果</h5>
+                            <div class="example-sentence" id="word-example">I eat an apple every day.</div>
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <div id="answer-buttons" class="btn-group">
+                                <button class="btn btn-know" onclick="answerWord(true)">
+                                    <i class="fas fa-check me-2"></i>认识
+                                </button>
+                                <button class="btn btn-unknown" onclick="answerWord(false)">
+                                    <i class="fas fa-times me-2"></i>不认识
+                                </button>
+                            </div>
+                            
+                            <button id="next-button" class="action-btn w-100 mt-3" style="display: none;" onclick="nextWord()">
+                                下一个
+                                <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 结果页面 -->
+                <div id="result-screen" style="display: none;">
+                    <h2 class="text-center mb-4">词汇量测试结果</h2>
+                    
+                    <div class="vocab-result">
+                        <div>
+                            <span class="badge bg-primary px-3 py-2 mb-2">测试得分</span>
+                            <div class="result-score" id="vocab-score">85%</div>
+                        </div>
+                        
+                        <div>
+                            <span class="badge bg-secondary px-3 py-2 mb-2">估计词汇量</span>
+                            <div class="vocab-count" id="vocab-count">8,500</div>
+                        </div>
+                        
+                        <div class="vocab-level" id="vocab-level">中高级水平</div>
+                        
+                        <p class="vocab-description" id="vocab-level-description">
+                            您的词汇量已经可以应对大多数日常和工作场景，可以阅读一般性英语文章。
+                        </p>
+                        
+                        <div class="d-flex gap-3">
+                            <button class="action-btn" onclick="restartTest()">
+                                重新测试
+                                <i class="fas fa-redo ms-2"></i>
+                            </button>
+                            <button class="action-btn outline-btn" onclick="window.location.href='Skills.html'">
+                                返回技能中心
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 测试配置
+        const testConfig = {
+            totalWords: 50,  // 最大单词数量
+            difficulty: 'mixed',  // 默认难度
+            wordLevels: [
+                { level: 'easy', count: 20 },
+                { level: 'medium', count: 20 },
+                { level: 'hard', count: 10 }
+            ]
+        };
+        
+        // 测试状态
+        const testState = {
+            words: [],
+            currentWordIndex: 0,
+            answers: []
+        };
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置难度选择器
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 设置总单词数
+            document.getElementById('total-words').textContent = testConfig.totalWords;
+        });
+        
+        // 开始测试
+        async function startTest() {
+            try {
+                // 获取选择的难度
+                const selectedDifficulty = document.querySelector('.difficulty-btn.active')?.dataset.level || 'mixed';
+                
+                // 设置测试配置
+                testConfig.difficulty = selectedDifficulty;
+                
+                // 显示测试界面
+                document.getElementById('start-screen').style.display = 'none';
+                document.getElementById('test-screen').style.display = 'block';
+                
+                // 初始化测试状态
+                testState.currentWordIndex = 0;
+                testState.answers = [];
+                
+                // 加载单词
+                testState.words = await loadWords();
+                
+                // 更新总单词数
+                testConfig.totalWords = testState.words.length;
+                document.getElementById('total-words').textContent = testConfig.totalWords;
+                
+                // 显示第一个单词
+                showCurrentWord();
+            } catch (error) {
+                console.error('开始测试失败:', error);
+                
+                // 返回开始界面
+                document.getElementById('test-screen').style.display = 'none';
+                document.getElementById('start-screen').style.display = 'block';
+            }
+        }
+        
+        // 加载单词
+        async function loadWords() {
+            try {
+                // 显示加载状态
+                document.getElementById('loading-message').style.display = 'block';
+                
+                // 构建API请求URL
+                let apiUrl = `/api/vocab-test/words?count=${testConfig.totalWords}`;
+                
+                // 如果选择了特定难度，添加难度参数
+                if (testConfig.difficulty && testConfig.difficulty !== 'mixed') {
+                    apiUrl += `&difficulty=${testConfig.difficulty}`;
+                }
+                
+                console.log('请求API:', apiUrl);
+                
+                // 发送请求
+                const response = await fetch(apiUrl);
+                
+                if (!response.ok) {
+                    throw new Error(`API请求失败: ${response.status} ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                console.log('API返回结果:', result);
+                
+                if (!result.success) {
+                    throw new Error(result.error || 'API返回失败');
+                }
+                
+                if (!result.data || !Array.isArray(result.data) || result.data.length === 0) {
+                    throw new Error('没有可用的词汇测试单词');
+                }
+                
+                // 处理API返回的单词
+                const words = result.data.map(word => ({
+                    english: word.english,
+                    chinese: word.chinese,
+                    level: word.difficulty,
+                    example: word.example || getExampleSentence(word.english),
+                    key: word.id.toString()
+                }));
+                
+                console.log(`成功加载 ${words.length} 个单词`);
+                
+                // 随机排序
+                return shuffleArray(words);
+            } catch (error) {
+                console.error('加载单词失败:', error);
+                alert(`加载词汇测试单词失败: ${error.message}`);
+                throw error;
+            } finally {
+                // 隐藏加载状态
+                document.getElementById('loading-message').style.display = 'none';
+            }
+        }
+        
+        // 显示当前单词
+        function showCurrentWord() {
+            if (testState.currentWordIndex >= testState.words.length) {
+                // 测试完成
+                showResults();
+                return;
+            }
+            
+            const word = testState.words[testState.currentWordIndex];
+            document.getElementById('current-word').textContent = testState.currentWordIndex + 1;
+            document.getElementById('current-word-text').textContent = word.english;
+            document.getElementById('word-meaning').textContent = word.chinese;
+            document.getElementById('word-example').textContent = word.example;
+            
+            // 重置UI状态
+            document.getElementById('word-definition').style.display = 'none';
+            document.getElementById('answer-buttons').style.display = 'flex';
+            document.getElementById('next-button').style.display = 'none';
+            
+            // 更新进度
+            updateProgress();
+        }
+        
+        // 回答单词
+        function answerWord(known) {
+            // 记录答案
+            testState.answers.push({
+                word: testState.words[testState.currentWordIndex],
+                known: known
+            });
+            
+            // 显示单词释义
+            document.getElementById('word-definition').style.display = 'block';
+            document.getElementById('answer-buttons').style.display = 'none';
+            document.getElementById('next-button').style.display = 'block';
+        }
+        
+        // 下一个单词
+        function nextWord() {
+            testState.currentWordIndex++;
+            showCurrentWord();
+        }
+        
+        // 更新进度
+        function updateProgress() {
+            const progress = (testState.currentWordIndex / testConfig.totalWords) * 100;
+            document.getElementById('test-progress').style.width = `${progress}%`;
+        }
+        
+        // 显示结果
+        function showResults() {
+            // 计算得分
+            const knownWords = testState.answers.filter(answer => answer.known).length;
+            const totalWords = testState.answers.length;
+            const score = Math.round((knownWords / totalWords) * 100);
+            
+            // 估算词汇量
+            const vocabCount = estimateVocabularySize(testState.answers);
+            
+            // 显示结果
+            document.getElementById('vocab-score').textContent = `${score}%`;
+            document.getElementById('vocab-count').textContent = vocabCount.toLocaleString();
+            document.getElementById('vocab-level-description').textContent = getVocabLevelDescription(vocabCount);
+            
+            // 设置词汇水平
+            const vocabLevel = document.getElementById('vocab-level');
+            if (vocabCount < 3000) {
+                vocabLevel.textContent = "初级水平";
+                vocabLevel.style.color = "#ef4444";
+            } else if (vocabCount < 6000) {
+                vocabLevel.textContent = "中级水平";
+                vocabLevel.style.color = "#f59e0b";
+            } else if (vocabCount < 10000) {
+                vocabLevel.textContent = "中高级水平";
+                vocabLevel.style.color = "#2563eb";
+            } else if (vocabCount < 15000) {
+                vocabLevel.textContent = "高级水平";
+                vocabLevel.style.color = "#7c3aed";
+            } else {
+                vocabLevel.textContent = "接近母语水平";
+                vocabLevel.style.color = "#10b981";
+            }
+            
+            // 切换到结果页面
+            document.getElementById('test-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+        }
+        
+        // 重新开始测试
+        function restartTest() {
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'block';
+        }
+        
+        // 估算词汇量大小
+        function estimateVocabularySize(answers) {
+            // 基础词汇量
+            const baseVocab = 1000;
+            
+            // 按难度级别计算权重
+            const levelWeights = {
+                easy: 0.6,    // 简单词汇权重
+                medium: 1.0,  // 中等词汇权重
+                hard: 1.5     // 困难词汇权重
+            };
+            
+            // 计算加权得分
+            let weightedScore = 0;
+            let totalWeight = 0;
+            
+            answers.forEach(answer => {
+                const weight = levelWeights[answer.word.level] || 1.0;
+                weightedScore += answer.known ? weight : 0;
+                totalWeight += weight;
+            });
+            
+            // 计算加权百分比
+            const weightedPercentage = weightedScore / totalWeight;
+            
+            // 估算词汇量
+            // 基础词汇量 + 加权百分比 * 可能的最大词汇量范围
+            const maxVocab = 30000;
+            const estimatedVocab = baseVocab + Math.round(weightedPercentage * (maxVocab - baseVocab));
+            
+            return estimatedVocab;
+        }
+        
+        // 获取词汇量水平描述
+        function getVocabLevelDescription(vocabCount) {
+            if (vocabCount < 3000) {
+                return "初级水平：您的词汇量相当于英语初学者，建议从基础词汇开始学习。";
+            } else if (vocabCount < 6000) {
+                return "中级水平：您掌握了日常交流所需的基本词汇，可以理解简单的英语材料。";
+            } else if (vocabCount < 10000) {
+                return "中高级水平：您的词汇量已经可以应对大多数日常和工作场景，可以阅读一般性英语文章。";
+            } else if (vocabCount < 15000) {
+                return "高级水平：您拥有丰富的词汇量，可以理解复杂的文章和专业材料。";
+            } else {
+                return "接近母语水平：您的词汇量非常丰富，接近英语母语使用者，可以理解几乎所有英语材料。";
+            }
+        }
+        
+        // 获取示例句子
+        function getExampleSentence(word) {
+            const examples = {
+                apple: "I eat an apple every day.",
+                banana: "The monkey is eating a banana.",
+                cat: "The cat is sleeping on the sofa.",
+                dog: "My dog likes to play fetch.",
+                elephant: "The elephant has a long trunk.",
+                flower: "She planted beautiful flowers in her garden.",
+                grape: "I bought a bunch of grapes from the market.",
+                house: "They built a new house last year.",
+                ice: "Please put some ice in my drink.",
+                juice: "Would you like some orange juice?",
+                book: "I'm reading an interesting book.",
+                pen: "Can I borrow your pen?",
+                computer: "My computer is not working properly.",
+                phone: "I need to charge my phone.",
+                car: "He drives a red car.",
+                bus: "The bus is late today.",
+                sun: "The sun is shining brightly.",
+                moon: "We can see the moon clearly tonight.",
+                star: "I wish upon a star.",
+                water: "Please drink plenty of water."
+            };
+            
+            return examples[word.toLowerCase()] || `This is an example sentence using the word "${word}".`;
+        }
+        
+        // 数组随机排序
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+    </script>
+</body>
+</html> 

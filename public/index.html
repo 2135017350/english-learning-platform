@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语学习网站 - 让学习更简单</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/index.css" rel="stylesheet">
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/templatemo_style.css" rel="stylesheet">
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.css'>
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/fix-navbar.css" rel="stylesheet">
+    <!-- 添加导航栏样式引用 -->
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <!-- 添加备用样式加载方案 -->
+    <script>
+        // 检查是否成功加载了 Bootstrap CSS
+        window.addEventListener('load', function() {
+            const styleSheets = Array.from(document.styleSheets);
+            const bootstrapLoaded = styleSheets.some(sheet =>
+                sheet.href && sheet.href.includes('bootstrap')
+            );
+
+            if (!bootstrapLoaded) {
+                const fallbackCSS = document.createElement('link');
+                fallbackCSS.rel = 'stylesheet';
+                fallbackCSS.href = 'https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css';
+                document.head.appendChild(fallbackCSS);
+            }
+        });
+    </script>
+</head>
+<body>
+<!-- 添加页面加载动画 - 放在body开始处 -->
+<div class="page-loader">
+    <div class="loader"></div>
+</div>
+
+<!-- 添加滚动到顶部按钮 - 放在body结束前 -->
+<div class="scroll-to-top">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- 添加页面加载和滚动到顶部功能的脚本 - 放在body结束前的脚本区域 -->
+<script>
+    // 页面加载动画
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.querySelector('.page-loader').classList.add('loaded');
+        }, 500);
+    });
+    
+    // 滚动到顶部按钮
+    window.addEventListener('scroll', function() {
+        const scrollToTop = document.querySelector('.scroll-to-top');
+        if (window.pageYOffset > 300) {
+            scrollToTop.classList.add('visible');
+        } else {
+            scrollToTop.classList.remove('visible');
+        }
+    });
+    
+    document.querySelector('.scroll-to-top').addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+<nav class="dazzling-navbar">
+    <div class="container">
+        <a class="dazzling-navbar-brand" href="#">英语学习</a>
+        <button class="dazzling-navbar-toggler" type="button">
+            <div class="dazzling-navbar-toggler-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+        <div class="navbar-collapse dazzling-navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/index.html">
+                        <span class="hover-effect"></span>
+                        首页
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Englishlevels.html">
+                        <span class="hover-effect"></span>
+                        英语水平
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Skills.html">
+                        <span class="hover-effect"></span>
+                        技能
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Grammer.html">
+                        <span class="hover-effect"></span>
+                        语法
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Vocabulary.html">
+                        <span class="hover-effect"></span>
+                        词汇
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Onlinecourses.html">
+                        <span class="hover-effect"></span>
+                        在线课程
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/ai.html">
+                        <span class="hover-effect"></span>
+                        AI助手
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/login.html">
+                        <span class="hover-effect"></span>
+                        登录
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/register.html">
+                        <span class="hover-effect"></span>
+                        注册
+                    </a>
+                </li>
+                <li class="nav-item" id="logoutItem" style="display: none;">
+                    <a class="nav-link" href="#" id="logoutBtn">
+                        <span class="hover-effect"></span>
+                        退出
+                    </a>
+                </li>
+                <li class="nav-item" id="userInfoItem" style="display: none;">
+                    <a class="nav-link" href="#">
+                        <span class="hover-effect"></span>
+                        <span id="userPhoneDisplay"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- 光标跟踪元素 -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+</nav>
+
+<!-- 添加导航栏交互效果的脚本 -->
+<script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.dazzling-navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('navbar-shrink');
+        } else {
+            navbar.classList.remove('navbar-shrink');
+        }
+    });
+    
+    // 为当前页面导航项添加active类 - 移除，已在nav-helper.js中处理
+    document.addEventListener('DOMContentLoaded', function() {
+        // 添加链接hover特效
+        const links = document.querySelectorAll('.dazzling-navbar .nav-link');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', function(e) {
+                const hoverEffect = this.querySelector('.hover-effect');
+                if (hoverEffect) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    hoverEffect.style.left = `${x}px`;
+                    hoverEffect.style.top = `${y}px`;
+                }
+            });
+        });
+        
+        // 初始化光标跟踪效果
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        if (cursorDot && cursorOutline && window.innerWidth > 991) {
+            document.addEventListener('mousemove', function(e) {
+                if (!cursorDot.style.opacity) {
+                    cursorDot.style.opacity = '1';
+                    cursorOutline.style.opacity = '1';
+                }
+                
+                // 使用requestAnimationFrame来优化性能
+                window.requestAnimationFrame(function() {
+                    cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                    cursorOutline.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                });
+            });
+            
+            // 鼠标进入链接时的效果
+            document.querySelectorAll('a, button').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorDot.style.backgroundColor = '#0056b3';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorDot.style.backgroundColor = '#007bff';
+                });
+            });
+            
+            // 鼠标离开页面时隐藏
+            document.addEventListener('mouseleave', function() {
+                cursorDot.style.opacity = '0';
+                cursorOutline.style.opacity = '0';
+            });
+            
+            // 鼠标进入页面时显示
+            document.addEventListener('mouseenter', function() {
+                cursorDot.style.opacity = '1';
+                cursorOutline.style.opacity = '1';
+            });
+        }
+    });
+</script>
+
+<!-- 轮播图 - 调整高度和间距 -->
+<div id="mainCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="image/daohanglan_2.jpg" class="d-block w-100" alt="英语学习">
+            <div class="carousel-caption">
+                <h2><strong>开启您的英语学习之旅</strong></h2>
+                <p><strong>专业教学团队，个性化学习计划</strong></p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="image/daohanglan_3.jpg" class="d-block w-100" alt="在线课程">
+            <div class="carousel-caption">
+                <h2><strong>丰富的在线课程</strong></h2>
+                <p><strong>随时随地，想学就学</strong></p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="image/daohanglan_1.jpg" class="d-block w-100" alt="学习社区">
+            <div class="carousel-caption">
+                <h2><strong>活跃的学习社区</strong></h2>
+                <p><strong>与全球学习者互动交流</strong></p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">上一个</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">下一个</span>
+    </button>
+</div>
+
+<!-- 波浪导航部分 -->
+<div class="wave-bottom mb-2">
+    <div class="looking-for-nav">
+        <em>我在寻找...</em>
+        <ul>
+            <li class="dictionary-for-learning">
+                <a href="#dictionary-for-learning">学习<strong>词典</strong></a>
+            </li>
+            <li class="improve-vocabulary">
+                <a href="Vocabulary.html">
+                    <span class="sci-fun-long">科学有趣的<br><strong>词汇提升</strong>方式</span>
+                    <span class="sci-fun-short">有趣的<br><strong>词汇提升</strong></span>
+                </a>
+            </li>
+            <li class="teach-words">
+                <a href="ai.html">更好的<br><strong>AI聊天</strong>方式</a>
+            </li>
+            <li class="qwerty-learner">
+                <a href="Skills.html"><strong>高效技能</strong><br>提升自我</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- 活动部分 -->
+<div id="templatemo_events" class="container_wapper py-5">
+    <div class="container">
+        <h1 class="text-center mb-5">即将举行</h1>
+        <div class="row">
+            <!-- 第一个事件 -->
+            <div class="col-md-6 mb-4 event-fade-in">
+                <div class="event_box_wap h-100">
+                    <div class="event_box_img">
+                        <img src="image/首页1.png" class="img-fluid" alt="英语学习趋势"/>
+                        <div class="event_date_badge">
+                            <span class="month">6月</span>
+                            <span class="date">15</span>
+                        </div>
+                    </div>
+                    <div class="event_box_caption">
+                        <h3>全球英语学习趋势解析</h3>
+                        <p class="text-muted">
+                            <i class="fas fa-map-marker-alt"></i> 数字学习空间
+                            <i class="fas fa-clock"></i> 每季度更新
+                        </p>
+                        <p>掌握最新的全球英语学习趋势。我们分析教学方法、技术和学习风格的变化，帮助您调整和优化学习方法。</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm mt-auto">了解更多</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第二个事件 -->
+            <div class="col-md-6 mb-4 event-fade-in">
+                <div class="event_box_wap h-100">
+                    <div class="event_box_img">
+                        <img src="image/首页2.png" class="img-fluid" alt="英语学习工具"/>
+                        <div class="event_date_badge">
+                            <span class="month">7月</span>
+                            <span class="date">22</span>
+                        </div>
+                    </div>
+                    <div class="event_box_caption">
+                        <h3>专属英语学习工具介绍</h3>
+                        <p class="text-muted">
+                            <i class="fas fa-map-marker-alt"></i> 工具展示区
+                            <i class="fas fa-clock"></i> 每月更新
+                        </p>
+                        <p>探索我们精选的专属英语学习工具。从高级语法检查器到智能词汇应用，了解这些资源如何加速您的语言学习进程。</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm mt-auto">探索工具</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第三个事件 -->
+            <div class="col-md-6 mb-4 event-fade-in">
+                <div class="event_box_wap h-100">
+                    <div class="event_box_img">
+                        <img src="image/首页3.png" class="img-fluid" alt="专门用途英语"/>
+                        <div class="event_date_badge">
+                            <span class="month">8月</span>
+                            <span class="date">10</span>
+                        </div>
+                    </div>
+                    <div class="event_box_caption">
+                        <h3>专门用途英语入门</h3>
+                        <p class="text-muted">
+                            <i class="fas fa-map-marker-alt"></i> 专业学习区
+                            <i class="fas fa-clock"></i> 按需学习
+                        </p>
+                        <p>深入了解专门用途英语（ESP）的世界。无论您学习商务英语、学术英语还是医疗英语，我们将为您介绍不同领域所需的专业语言要求和技能。</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm mt-auto">立即注册</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第四个事件 -->
+            <div class="col-md-6 mb-4 event-fade-in">
+                <div class="event_box_wap h-100">
+                    <div class="event_box_img">
+                        <img src="image/首页4.png" class="img-fluid" alt="英语学习文化"/>
+                        <div class="event_date_badge">
+                            <span class="month">9月</span>
+                            <span class="date">05</span>
+                        </div>
+                    </div>
+                    <div class="event_box_caption">
+                        <h3>英语学习中的文化洞察</h3>
+                        <p class="text-muted">
+                            <i class="fas fa-map-marker-alt"></i> 文化探索角
+                            <i class="fas fa-clock"></i> 持续更新
+                        </p>
+                        <p>探索文化与英语学习的交织。通过英语国家的故事、传统和社会规范，获得更深层次的文化见解，提升您对语言的理解和流利程度。</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm mt-auto">参与活动</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 分界线 -->
+<div class="events-divider">
+    <div class="divider-content">
+        <div class="divider-lines"></div>
+        <div class="divider-icon">
+            <i class="fas fa-book-reader"></i>
+        </div>
+        <div class="divider-text">探索学习资源</div>
+    </div>
+    <div class="wave"></div>
+</div>
+
+<!-- 字典学习部分 -->
+<section id="dictionary-for-learning" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="image/dictionary.png"
+                     alt="学习词典"
+                     class="img-fluid">
+            </div>
+            <div class="col-lg-6">
+                <div class="description ps-lg-4">
+                    <div class="label mb-2">适合所有人</div>
+                    <h2 class="mb-4">学习词典</h2>
+                    <p class="mb-4">"比翻书快7倍：输入首字母瞬间预测目标词，专业术语闪电释义+记忆锚点自动标记，日均省下23分钟查词时间."</p>
+                    <a class="btn btn-primary btn-lg" role="button" href="../public/dictionary.html">了解更多</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 词汇提升部分 -->
+<section id="improve-vocabulary" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="description pe-lg-4">
+                    <div class="label mb-2">适合学习者</div>
+                    <h2 class="mb-4">科学有趣的词汇提升方式</h2>
+                    <p class="mb-4">"穿越古希腊神庙解谜词根/在太空站用专业术语修复引擎——背单词=解锁新剧情。今天，您将用6个医学词汇拯救变异恐龙！"</p>
+                    <a class="btn btn-danger btn-lg" role="button" href="Vocabulary.html">立即体验</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div id="vocabtrainer_video">
+                    <div style="position: relative; width: 100%; height: 100%;">
+                        <img src="image/vocabulary.png"
+                             alt="词汇训练活动"
+                             class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI助手部分 -->
+<section id="teach-words" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="image/ai模块.jpg"
+                     alt="AI聊天"
+                     class="img-fluid" style="height: 305px;width: 507px;">
+            </div>
+            <div class="col-lg-6">
+                <div class="description ps-lg-4">
+                    <div class="label mb-2">适合教育者</div>
+                    <h2 class="mb-4">更好的AI聊天方式</h2>
+                    <p class="mb-4">
+                        "突破传统对话练习的边界，与AI进行有温度的深度交流。我们的智能语言伙伴能理解您的表达意图，实时优化措辞逻辑，在自然对话中帮您建立英语思维本能。"
+                    </p>
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="btn btn-success btn-lg" role="button" href="ai.html">开始免费试用</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- 语法部分 -->
+<section id="listening-skills" class="py-5" style="background-color: #f8f1f8;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="description pe-lg-4">
+                    <div class="label mb-2">提升理解能力</div>
+                    <h2 class="mb-4">英语语法：您在本平台流利表达的关键</h2>
+                    <p class="mb-4">英语语法是畅行英语世界的关键。我们的平台语法模块，把复杂规则拆解为趣味互动与实用示例，不管你是初学者，还是想提升语法运用能力，都能在此攻克语法难题，开启英语学习新篇.</p>
+                    <a class="btn btn-warning btn-lg" role="button" href="Grammer.html">探索语法内容</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="image/语法模块.png"
+                     alt="英语语法"
+                     class="img-fluid" style="height: 350px;width: 549px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 在线课程部分 -->
+<section id="business-english" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="image/课程模块.png"
+                     alt="在线课程"
+                     class="img-fluid" style="    height: 411px;width: 523px;">
+            </div>
+            <div class="col-lg-6">
+                <div class="description ps-lg-4">
+                    <div class="label mb-2">适合专业人士</div>
+                    <h2 class="mb-4">掌握英语：从我们的在线课程开始</h2>
+                    <p class="mb-4">想打破时空束缚，随时随地学好英语？来我们平台的在线课程模块！海量课程涵盖词汇、语法、听说读写，专业教师趣味授课。无论通勤、课间还是居家，都能开启高效学习，解锁英语新高度.</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="btn btn-secondary btn-lg" role="button" href="Onlinecourses.html">查看课程</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 技能部分 -->
+<section id="writing-skills" class="py-5" style="background-color: #f9f2f6;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="description pe-lg-4">
+                    <div class="label mb-2">适合所有人</div>
+                    <h2 class="mb-4">释放您的英语技能潜力</h2>
+                    <p class="mb-4">我们英语平台的技能模块堪称宝藏。这里汇聚了海量资源，从互动练习到专家教程，应有尽有。帮你精通语法、扩充词汇、提升理解能力。一切就绪，等你来探索，全面提升英语技能.</p>
+                    <a class="btn btn-primary btn-lg" role="button" href="Skills.html">提升写作技能</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="image/技能模块.png" alt="英语技能" class="img-fluid" style="height: 325px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 考试准备部分 -->
+<section id="exam-preparation" class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="image/水平模块 .png" alt="英语水平测试" class="img-fluid" style="   height: 324px;width: 519px;">
+            </div>
+            <div class="col-lg-6">
+                <div class="description ps-lg-4">
+                    <div class="label mb-2">适合考生</div>
+                    <h2 class="mb-4">挖掘您的英语水平潜力</h2>
+                    <p class="mb-4">想挖掘英语潜力，却不知从何开始？我们的英语水平模块，以创新测评方式，帮你找到能力突破口，解锁未知可能，迈向英语新境界。</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="btn btn-danger btn-lg" role="button" href="Englishlevels.html">开始备考</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- 联系部分 -->
+<div id="templatemo_contact" class="container_wapper py-5 fade-in-element">
+    <div class="container" style="margin-top: -65px;">
+        <h1 class="text-center mb-5" style="color: #000000;">联系我们</h1>
+        <div class="row">
+            <!-- 联系信息 -->
+            <div class="col-lg-4 mb-5 mb-lg-0">
+                <div class="contact-info p-4 h-100 rounded shadow-sm">
+                    <h2 class="mb-4" style="color: #000000;">联系方式</h2>
+                    <p class="mb-4" style="color: #000000;">有问题或建议？我们很乐意听到您的声音！我们的团队随时准备为您解答任何疑问。</p>
+                    
+                    <div class="contact-details">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-envelope me-3 text-primary"></i>
+                            <span>info@company.com</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-phone me-3 text-primary"></i>
+                            <span>010-020-0340</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-globe me-3 text-primary"></i>
+                            <span>www.company.com</span>
+                        </div>
+                        <div class="d-flex align-items-start mb-3">
+                            <i class="fas fa-map-marker-alt me-3 mt-1 text-primary"></i>
+                            <span>123 Thamine Street, Digital Estate, Yangon 10620, Myanmar</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links mt-4">
+                        <h5 class="mb-3">关注我们</h5>
+                        <ul class="list-inline">
+                            <li class="list-inline-item">
+                                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-linkedin"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-twitter"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-facebook"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-youtube"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-github"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 联系表单 -->
+            <div class="col-lg-8">
+                <div class="contact-form p-4 rounded shadow-sm">
+                    <h2 class="mb-4" style="color: #000000;">给我们留言</h2>
+                    <form action="#" method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">姓名</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="您的姓名" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">邮箱</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="您的邮箱" required>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="subject" class="form-label">主题</label>
+                                <input type="text" class="form-control" id="subject" name="subject" placeholder="主题" required>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="message" class="form-label">留言内容</label>
+                                <textarea class="form-control" id="message" name="message" rows="5" placeholder="在这里写下您的留言..." required></textarea>
+                            </div>
+                            <div class="col-12 text-end">
+                                <button type="reset" class="btn btn-outline-secondary me-2">重置</button>
+                                <button type="submit" class="btn btn-primary">发送消息</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 修改 Bootstrap JS 和依赖的引用 -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // 如果主CDN加载失败，尝试备用jQuery源
+    if (typeof jQuery === 'undefined') {
+        document.write('<script src="js/jquery.min.js"><\/script>');
+    }
+</script>
+<script src="js/jquery-ui.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+<script src="js/jquery.singlePageNav.min.js"></script>
+<script src="js/unslider.min.js"></script>
+<script src="js/templatemo_script.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<!-- 确保导航栏辅助脚本在所有其他脚本之后加载 -->
+<script src="js/logout-helper.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nav-helper.js"></script>
+
+
+<!-- 添加淡入动画的脚本 -->
+<script>
+    // 检测元素是否在视口中
+    function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+            rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.bottom >= 0
+        );
+    }
+    
+    // 添加可见性类
+    function handleScrollAnimation() {
+        const elements = document.querySelectorAll('.fade-in-element, .event-fade-in');
+        elements.forEach(element => {
+            if (isElementInViewport(element)) {
+                element.classList.add('visible');
+            }
+        });
+    }
+    
+    // 初始检查和滚动监听
+    window.addEventListener('load', handleScrollAnimation);
+    window.addEventListener('scroll', handleScrollAnimation);
+</script>
+
+<!-- 添加用户认证脚本 -->
+<script src="js/auth.js"></script>
+</body>
+</html>

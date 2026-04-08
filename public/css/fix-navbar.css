@@ -1,0 +1,82 @@
+/**
+ * 导航栏修复样式
+ * 解决导航栏关闭后自动打开的问题
+ */
+
+/* 禁止所有导航图标变换 */
+.dazzling-navbar-toggler-icon span,
+.navbar-toggler-icon span {
+    display: block;
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    background: #333;
+    border-radius: 3px;
+    opacity: 1;
+    left: 0;
+}
+
+/* 设置三条线的位置 */
+.dazzling-navbar-toggler-icon span:nth-child(1) {
+    top: 0px;
+}
+
+.dazzling-navbar-toggler-icon span:nth-child(2),
+.dazzling-navbar-toggler-icon span:nth-child(3) {
+    top: 10px;
+}
+
+.dazzling-navbar-toggler-icon span:nth-child(4) {
+    top: 20px;
+}
+
+/* 控制导航菜单的显示和隐藏 */
+.dazzling-navbar-collapse {
+    display: none;
+}
+
+.dazzling-navbar-collapse.show {
+    display: block;
+}
+
+/* 为了确保Bootstrap的折叠/展开行为不会干扰 */
+.collapse:not(.show) {
+    display: none !important;
+}
+
+.navbar-collapse.show {
+    display: block !important;
+}
+
+/* 移动设备上的样式 */
+@media (max-width: 991px) {
+    .dazzling-navbar-collapse {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: white;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        padding: 70px 20px 20px;
+        overflow-y: auto;
+        z-index: 999;
+    }
+    
+    .dazzling-navbar-collapse.show {
+        right: 0;
+    }
+    
+    /* 添加半透明背景遮罩 */
+    .dazzling-navbar-collapse.show::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: -1;
+    }
+} 

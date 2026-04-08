@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基础日常词汇 - 英语词汇学习平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/vocabulary.css">
+    <link rel="stylesheet" href="css/learn.css">
+</head>
+<body>
+<!-- 导航栏 -->
+<nav class="modern-navbar">
+    <div class="container">
+        <a href="Vocabulary.html" class="navbar-brand">VocaLearn <span>Pro</span></a>
+        <button class="navbar-toggler" id="navToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="Vocabulary.html" class="nav-link">首页</a></li>
+                <li class="nav-item"><a href="#" class="nav-link active">词汇分类</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">学习记录</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">错题集</a></li>
+                <li class="nav-item"><a href="/login.html" class="nav-link login-btn">登录</a></li>
+                <li class="nav-item"><a href="/register.html" class="nav-link signup-btn">注册</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 词汇学习区头部 -->
+<header class="learn-header">
+    <div class="container">
+        <div class="learn-header-content">
+            <nav class="breadcrumb">
+                <a href="Vocabulary.html">首页</a> / <a href="#categories">词汇分类</a> / <span>基础日常词汇</span>
+            </nav>
+            <h1>基础日常词汇</h1>
+            <p>包含日常生活中最常用的500个基础词汇</p>
+            <div class="learn-stats">
+                <div class="learn-stat-item">
+                    <i class="fas fa-book"></i>
+                    <span>500词</span>
+                </div>
+                <div class="learn-stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>初级</span>
+                </div>
+                <div class="learn-stat-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>已学75%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 学习模式选择 -->
+<section class="learn-modes-section">
+    <div class="container">
+        <div class="modes-tabs">
+            <button class="mode-tab active" data-mode="list">词汇列表</button>
+            <button class="mode-tab" data-mode="learn">学习模式</button>
+            <button class="mode-tab" data-mode="test">测试模式</button>
+        </div>
+
+        <!-- 词汇列表模式 -->
+        <div class="mode-content active" id="listMode">
+            <div class="mode-header">
+                <div class="mode-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="wordSearch" placeholder="搜索单词...">
+                </div>
+                <div class="mode-filters">
+                    <select id="wordSort">
+                        <option value="alphabetical">按字母排序</option>
+                        <option value="difficulty">按难度排序</option>
+                        <option value="progress">按学习进度排序</option>
+                    </select>
+                    <select id="wordFilter">
+                        <option value="all">所有单词</option>
+                        <option value="learned">已学习</option>
+                        <option value="unlearned">未学习</option>
+                        <option value="difficult">困难</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="vocabulary-list">
+                <div class="vocabulary-list-header">
+                    <div class="word-col">英文</div>
+                    <div class="phonetic-col">音标</div>
+                    <div class="meaning-col">中文释义</div>
+                    <div class="status-col">状态</div>
+                    <div class="actions-col">操作</div>
+                </div>
+                <div class="vocabulary-list-body" id="wordsList">
+                    <!-- 单词项将由JS动态生成 -->
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button class="pagination-prev" disabled><i class="fas fa-chevron-left"></i></button>
+                <div class="pagination-numbers">
+                    <span class="current-page">1</span> / <span class="total-pages">10</span>
+                </div>
+                <button class="pagination-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 学习模式 -->
+        <div class="mode-content" id="learnMode">
+            <div class="learn-mode-header">
+                <div class="learn-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">0/20</div>
+                </div>
+                <div class="learn-controls">
+                    <button class="learn-settings-btn"><i class="fas fa-cog"></i></button>
+                </div>
+            </div>
+
+            <div class="learn-card">
+                <div class="card-front">
+                    <div class="word-info">
+                        <h2 class="word-text" id="currentWord">apple</h2>
+                        <p class="phonetic" id="currentPhonetic">/ˈæp.əl/</p>
+                        <button class="sound-btn" id="soundBtn"><i class="fas fa-volume-up"></i></button>
+                    </div>
+                    <div class="card-actions">
+                        <button class="show-meaning-btn" id="showMeaningBtn">显示释义</button>
+                    </div>
+                </div>
+                <div class="card-back hidden" id="meaningSection">
+                    <div class="word-meaning" id="currentMeaning">苹果</div>
+                    <div class="word-details">
+                        <p class="part-of-speech">名词</p>
+                        <p class="definition" id="currentDefinition">A round fruit with firm, white flesh and a green, red, or yellow skin.</p>
+                    </div>
+                    <div class="example-container">
+                        <div class="example" id="currentExample">I like to eat an apple after lunch.</div>
+                        <div class="example-translation" id="currentExampleTranslation">我喜欢午饭后吃一个苹果。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="learn-actions">
+                <div class="response-buttons" id="responseButtons">
+                    <button class="response-btn difficult-btn"><i class="fas fa-times"></i> 困难</button>
+                    <button class="response-btn normal-btn"><i class="fas fa-check"></i> 记住了</button>
+                    <button class="response-btn easy-btn"><i class="fas fa-check-double"></i> 简单</button>
+                </div>
+                <button class="next-btn" id="nextWordBtn">下一个 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- 测试模式 -->
+        <div class="mode-content" id="testMode">
+            <div class="test-mode-header">
+                <div class="test-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">0/10</div>
+                </div>
+                <div class="test-timer">
+                    <i class="fas fa-clock"></i> <span id="testTimer">00:00</span>
+                </div>
+            </div>
+
+            <div class="test-container">
+                <div class="test-question" id="testQuestion">
+                    <h3>选择<span id="testWord">apple</span>的正确释义：</h3>
+                    <div class="test-options" id="testOptions">
+                        <div class="test-option">
+                            <input type="radio" name="answer" id="option1" value="0">
+                            <label for="option1">鸭梨</label>
+                        </div>
+                        <div class="test-option">
+                            <input type="radio" name="answer" id="option2" value="1">
+                            <label for="option2">苹果</label>
+                        </div>
+                        <div class="test-option">
+                            <input type="radio" name="answer" id="option3" value="2">
+                            <label for="option3">香蕉</label>
+                        </div>
+                        <div class="test-option">
+                            <input type="radio" name="answer" id="option4" value="3">
+                            <label for="option4">橙子</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-feedback hidden" id="testFeedback">
+                    <div class="feedback-icon correct hidden" id="correctFeedback">
+                        <i class="fas fa-check-circle"></i>
+                        <p>回答正确！</p>
+                    </div>
+                    <div class="feedback-icon incorrect hidden" id="incorrectFeedback">
+                        <i class="fas fa-times-circle"></i>
+                        <p>回答错误。正确答案是: <span id="correctAnswer">苹果</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-actions">
+                <button class="submit-btn" id="submitAnswerBtn">提交答案</button>
+                <button class="next-question-btn hidden" id="nextQuestionBtn">下一题 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 词汇详情模态框 -->
+<div class="modal" id="wordDetailsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalWordTitle">apple</h2>
+            <button class="close-modal-btn" id="closeModalBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="word-details-container">
+                <div class="word-details-info">
+                    <p class="phonetic" id="modalPhonetic">/ˈæp.əl/</p>
+                    <button class="sound-btn"><i class="fas fa-volume-up"></i></button>
+                    <p class="meaning" id="modalMeaning">苹果</p>
+                    <p class="part-of-speech" id="modalPartOfSpeech">名词</p>
+                </div>
+                <div class="word-details-section">
+                    <h3>释义</h3>
+                    <p id="modalDefinition">A round fruit with firm, white flesh and a green, red, or yellow skin.</p>
+                </div>
+                <div class="word-details-section">
+                    <h3>例句</h3>
+                    <div class="example-item">
+                        <p class="english" id="modalExample">I like to eat an apple after lunch.</p>
+                        <p class="chinese" id="modalExampleTranslation">我喜欢午饭后吃一个苹果。</p>
+                    </div>
+                </div>
+                <div class="word-details-section">
+                    <h3>同义词</h3>
+                    <div class="synonyms" id="modalSynonyms">
+                        <span class="synonym-tag">fruit</span>
+                        <span class="synonym-tag">produce</span>
+                    </div>
+                </div>
+                <div class="word-details-section">
+                    <h3>词组</h3>
+                    <div class="phrases" id="modalPhrases">
+                        <div class="phrase-item">
+                            <p class="phrase">apple pie</p>
+                            <p class="phrase-meaning">苹果派</p>
+                        </div>
+                        <div class="phrase-item">
+                            <p class="phrase">apple juice</p>
+                            <p class="phrase-meaning">苹果汁</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary mark-known-btn" id="markKnownBtn">标记为已学</button>
+            <button class="btn-primary add-to-review-btn" id="addToReviewBtn">添加到复习</button>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>VocaLearn Pro</h3>
+                <p>智能英语词汇学习平台，让学习更高效。</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div class="links-group">
+                    <h4>学习资源</h4>
+                    <ul>
+                        <li><a href="#">词汇分类</a></li>
+                        <li><a href="#">学习方法</a></li>
+                        <li><a href="#">英语测试</a></li>
+                        <li><a href="#">学习计划</a></li>
+                    </ul>
+                </div>
+
+                <div class="links-group">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">公司介绍</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">加入我们</a></li>
+                        <li><a href="#">用户反馈</a></li>
+                    </ul>
+                </div>
+
+                <div class="links-group">
+                    <h4>支持</h4>
+                    <ul>
+                        <li><a href="#">帮助中心</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">用户指南</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 VocaLearn Pro. 保留所有权利。</p>
+            <div class="footer-bottom-links">
+                <a href="#">隐私政策</a>
+                <a href="#">服务条款</a>
+                <a href="#">Cookie 设置</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- 回到顶部按钮 -->
+<button class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- JavaScript -->
+<script src="js/vocabulary.js"></script>
+<script src="js/basic-vocabulary.js"></script>
+</body>
+</html>

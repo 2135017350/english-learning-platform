@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 英语学习平台</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 15px;
+            margin: auto;
+        }
+        .login-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-logo img {
+            width: 120px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form">
+            <div class="login-logo">
+                <h3>英语学习平台</h3>
+                <p class="text-muted">欢迎回来，请登录您的账号</p>
+            </div>
+            
+            <!-- 登录表单 -->
+            <form id="loginForm">
+                <!-- 提示消息区域 -->
+                <div class="alert alert-danger d-none" id="loginError"></div>
+                <div class="alert alert-success d-none" id="loginSuccess"></div>
+                
+                <div class="mb-3">
+                    <label for="username" class="form-label">用户名/手机号/邮箱</label>
+                    <input type="text" class="form-control" id="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">密码</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">记住我</label>
+                    <a href="#" class="float-end text-decoration-none">忘记密码?</a>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary" id="loginButton">登录</button>
+                </div>
+                <div class="text-center mt-3">
+                    <p>还没有账号? <a href="register.html" class="text-decoration-none">立即注册</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('登录页面加载完成');
+            
+            const loginForm = document.getElementById('loginForm');
+            const loginButton = document.getElementById('loginButton');
+            const loginError = document.getElementById('loginError');
+            const loginSuccess = document.getElementById('loginSuccess');
+            
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // 隐藏之前的提示
+                loginError.classList.add('d-none');
+                loginSuccess.classList.add('d-none');
+                
+                // 获取表单数据
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+                
+                // 简单的客户端验证
+                if (!username || !password) {
+                    loginError.textContent = '请输入用户名和密码';
+                    loginError.classList.remove('d-none');
+                    return;
+                }
+                
+                // 显示加载状态
+                const originalButtonText = loginButton.textContent;
+                loginButton.disabled = true;
+                loginButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> 登录中...';
+                
+                try {
+                    console.log('发送登录请求...');
+                    
+                    // 发送登录请求
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+                    
+                    console.log('收到登录响应:', response.status);
+                    
+                    // 解析响应
+                    const data = await response.json();
+                    console.log('响应数据:', data);
+                    
+                    if (!response.ok) {
+                        throw new Error(data.message || '登录失败');
+                    }
+                    
+                    if (!data.success) {
+                        throw new Error(data.message || '登录失败');
+                    }
+                    
+                    // 登录成功
+                    loginSuccess.textContent = '登录成功，正在跳转...';
+                    loginSuccess.classList.remove('d-none');
+                    
+                    // 存储用户信息
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('token', data.token);
+                    
+                    // 跳转到首页
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                    
+                } catch (error) {
+                    console.error('登录失败:', error);
+                    
+                    // 显示错误信息
+                    loginError.textContent = error.message || '登录失败，请稍后再试';
+                    loginError.classList.remove('d-none');
+                    
+                    // 可以在这里添加更多的错误处理逻辑
+                    if (error.message.includes('404') || error.message.includes('Not Found')) {
+                        loginError.textContent = '登录API未找到，请联系管理员';
+                    }
+                    
+                } finally {
+                    // 恢复按钮状态
+                    loginButton.disabled = false;
+                    loginButton.textContent = originalButtonText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
